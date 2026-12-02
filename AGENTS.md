@@ -52,9 +52,11 @@ APIM_USERNAME=admin APIM_PASSWORD=admin APIM_SERVER_URL=http://localhost:30083/a
 # Run a single unit test
 go test -count=1 -v -run TestSomething ./internal/...
 
-# Local Kind cluster for APIM (pulls from graviteeio.azurecr.io, which needs a `docker login` first)
-make start-cluster                          # full mode
-APIM_MINIMAL=true make start-cluster        # minimal (faster, management API only)
+# Local kind cluster created with gck: APIM, AM as its DCR provider, the MCP server the catalog tests register
+# (versions: hack/apim.yaml, hack/am.yaml, GCK_VERSION in the Makefile; licence: LICENSE_FILE, default
+# ~/opt/gravitee/license.key). Pulls from graviteeio.azurecr.io, which needs a `docker login` first
+make start-cluster
+APIM_UI=true make start-cluster             # with the APIM and AM consoles
 make stop-cluster
 ```
 
@@ -207,6 +209,6 @@ Do not hand-edit `templates/guides/docgen_*.md` or `docs/` — they are generate
 - Generated code is the majority of the codebase — extend via overlays, hand-maintained files, or marked regions
 - Import IDs are JSON-encoded composite keys (see acceptance test files for format)
 - APIM compatibility: 4.9+
-- CircleCI runs the acceptance and example tests on every push, across a matrix of Terraform versions (1.9.x, latest) × APIM versions (4.10.x, 4.11.x, 4.12.x, 4.13.x, master-latest). They need Docker, and the ACR credentials and APIM license come from Keeper. A CircleCI scheduled trigger on `main` (`trigger=acceptance`, `notify=true`) runs them nightly and posts to Slack. Unit tests and the base OAS check stay on GitHub Actions
+- CircleCI runs the acceptance and example tests on every push, across a matrix of Terraform versions (1.9.x, latest) × APIM versions (4.10.x, 4.11.x, 4.12.x, 4.13.x, master-latest). They need Docker, and the ACR credentials and APIM license come from Keeper. Every matrix entry runs the AM of `hack/am.yaml` as APIM's DCR provider, whatever its APIM line. A CircleCI scheduled trigger on `main` (`trigger=acceptance`, `notify=true`) runs them nightly and posts to Slack. Unit tests and the base OAS check stay on GitHub Actions
 - CI re-fetches the three OpenAPI inputs and fails on a diff: the base document against APIM `APIM_OAS_BRANCH` (`make verify-oas`), the AI Management fragment against the tag in `AIM_OAS_REF` (`make verify-aim-oas`), the AuthZ fragment against `AUTHZ_OAS_REF` (`make verify-authz-oas`). Each runs in CircleCI, triggered by `hack/scripts/verify-oas.mjs --check apim|aim|authz`: every input is read through the GitHub API with a token, which CircleCI holds in Keeper, so a source repository turning private keeps working. No input is edited by hand; a PR does not sync the base document unless it implements what the sync brings
 - Issues tracked at github.com/gravitee-io/issues with tag `project: GKO`
