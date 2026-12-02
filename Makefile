@@ -130,7 +130,7 @@ LICENSE_FILE ?= $(HOME)/opt/gravitee/license.key
 
 .PHONY: start-cluster
 start-cluster: ## Create the test kind cluster with gck: APIM, AM as DCR provider, MCP server (APIM_UI=true: consoles)
-	@cd hack/scripts && GCK="$(GCK)" GCK_VERSION=$(GCK_VERSION) LICENSE_FILE=$(LICENSE_FILE) npx zx start-cluster.mjs
+	@cd hack/scripts && GCK="$(GCK)" GCK_VERSION=$(GCK_VERSION) LICENSE_FILE="$(abspath $(LICENSE_FILE))" npx zx start-cluster.mjs
 
 .PHONY: stop-cluster
 stop-cluster: ## Delete the test cluster, with the gck mirrors and preload registry
