@@ -206,4 +206,4 @@ kubectl describe pod -n gravitee <pod-name>
 docker stats --no-stream gravitee-control-plane
 ```
 
-Kind clusters share resources with your Docker daemon. The cluster runs four JVMs (the APIM and AM Management APIs and gateways) next to MongoDB: give Docker enough memory for all of them.
+Kind clusters share resources with your Docker daemon. The cluster runs four JVMs (the APIM and AM Management APIs and gateways) next to MongoDB. Once started, it takes 3.3 to 3.5 GiB (`docker stats` in CI, APIM 4.10.x and master): give Docker at least 6 GB.
