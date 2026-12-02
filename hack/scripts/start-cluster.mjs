@@ -141,6 +141,11 @@ function scopedSets(scope, build) {
 }
 
 async function createCluster() {
+  const existing =
+    await $`docker ps -a --filter name=^gravitee-control-plane$ --format {{.Names}}`;
+  if (existing.stdout.trim()) {
+    throw new Error("cluster gravitee already exists: run make stop-cluster");
+  }
   // Outside this module, so go.mod and go.sum stay as they are.
   const download = await $({
     cwd: os.tmpdir(),
@@ -159,11 +164,6 @@ async function createCluster() {
     "--set",
     `licenseFile=${LICENSE_FILE}`,
   ];
-  const existing =
-    await $`docker ps -a --filter name=^gravitee-control-plane$ --format {{.Names}}`;
-  if (existing.stdout.trim()) {
-    throw new Error("cluster gravitee already exists: run make stop-cluster");
-  }
   await $({ stdio: "inherit" })`${GCK} ${args}`;
 }
 
@@ -258,19 +258,28 @@ async function waitForAMGateway() {
   });
 }
 
-async function configureAPIM() {
-  const admin = basic("admin", "admin");
-  const env = `${APIM_MAPI}/environments/DEFAULT`;
+const APIM_ENV = `${APIM_MAPI}/environments/DEFAULT`;
+const APIM_ADMIN = basic("admin", "admin");
+
+async function applyAPIMSettings() {
   const settings = await fs.readJson(
     path.join(PROJECT_DIR, "hack", "gck", "apim-settings.json"),
   );
+  await call(
+    "POST APIM settings",
+    "POST",
+    `${APIM_ENV}/settings`,
+    APIM_ADMIN,
+    settings,
+  );
+}
 
-  await call("POST APIM settings", "POST", `${env}/settings`, admin, settings);
+async function createDCRProvider() {
   const provider = await call(
     "POST APIM DCR provider",
     "POST",
-    `${env}/configuration/applications/registration/providers`,
-    admin,
+    `${APIM_ENV}/configuration/applications/registration/providers`,
+    APIM_ADMIN,
     {
       name: "DCR",
       description: `AM of the test cluster, domain ${DCR_DOMAIN}`,
@@ -323,13 +332,18 @@ LOG.blue(`
 `);
 await time(checkUsers);
 
+LOG.blue(`
+  ⚙ Applying the APIM settings
+`);
+await time(applyAPIMSettings);
+
 if (licensed) {
   LOG.blue(`
   🔑 Making AM the DCR provider of APIM
 `);
   await time(seedAM);
   await time(waitForAMGateway);
-  await time(configureAPIM);
+  await time(createDCRProvider);
 } else {
   LOG.yellow(`
   LICENSE_FILE ${LICENSE_FILE} is missing or empty: APIM has no DCR provider, the OAuth examples will fail.
