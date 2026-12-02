@@ -4,7 +4,6 @@ orbs:
   gravitee: gravitee-io/gravitee@4.22.0
   keeper: gravitee-io/keeper@0.7.1
   kubernetes: circleci/kubernetes@2.0.2
-  helm: circleci/helm@3.2.0
   slack: circleci/slack@6.1.1
   gh: circleci/github-cli@2.7.2
 
@@ -361,7 +360,8 @@ jobs:
         type: string
     machine:
       image: ubuntu-2204:2024.01.2
-    resource_class: medium
+    # The cluster runs APIM, AM and MongoDB side by side.
+    resource_class: large
     environment:
       APIM_SERVER_URL: http://localhost:30083/automation
       APIM_USERNAME: admin
@@ -382,19 +382,19 @@ jobs:
             sudo rm -rf /usr/local/go
             curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" | sudo tar -C /usr/local -xz
             echo 'export PATH="/usr/local/go/bin:$HOME/go/bin:$PATH"' >> "$BASH_ENV"
+      # gck embeds kind and Helm; kubectl serves the cluster dump.
       - kubernetes/install_kubectl
-      - helm/install_helm_client:
-          version: v3.19.4
-      - run:
-          name: Install kind
-          command: |
-            curl -Lo /tmp/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.29.0/kind-linux-amd64
-            chmod +x /tmp/kind
-            sudo mv /tmp/kind /usr/local/bin/
       - keeper/env-export:
           secret-url: keeper://YeSlq7aKxJaAFSQupb-rkA/custom_field/base64
           var-name: APIM_GRAVITEE_LICENSE
-      # graviteeio.azurecr.io refuses anonymous pulls, for images and the APIM chart alike
+      - run:
+          name: Write licence file
+          command: |
+            mkdir -p "$HOME/.gravitee"
+            echo "$APIM_GRAVITEE_LICENSE" | base64 -d > "$HOME/.gravitee/license.key"
+            echo 'export LICENSE_FILE=$HOME/.gravitee/license.key' >> "$BASH_ENV"
+      # graviteeio.azurecr.io refuses anonymous pulls, for images and the APIM chart alike.
+      # Before Create test cluster: gck preloads the APIM and AM nightlies with the host's Docker credentials.
       - gravitee/docker-login:
           registry: graviteeio.azurecr.io
           username: keeper://Q721P2LSOPJ9qiXLuf5AHQ/field/login
@@ -403,9 +403,11 @@ jobs:
           name: Create test cluster
           no_output_timeout: 30m
           environment:
-            APIM_MINIMAL: "true"
             APIM_CHART_VERSION: << parameters.apim-chart-version >>
-          command: make start-cluster
+          command: |
+            make start-cluster
+            # Memory the stack takes on this APIM line, to size the executor.
+            docker stats --no-stream gravitee-control-plane
       - run:
           name: Install Terraform << parameters.terraform-version >>
           command: hack/scripts/install-terraform.sh << parameters.terraform-version >>
@@ -431,6 +433,24 @@ jobs:
                 name: Run example tests
                 no_output_timeout: 30m
                 command: make examples-tests
+      - run:
+          name: Dump cluster
+          when: on_fail
+          command: |
+            dump=/tmp/cluster
+            mkdir -p "$dump"
+            kubectl get pods -A -o wide > "$dump/pods.txt" 2>&1 || true
+            # gravitee: APIM, AM, MongoDB. default: the MCP server the catalog tests register.
+            for ns in gravitee default; do
+              kubectl describe pods -n "$ns" > "$dump/describe-$ns.txt" 2>&1 || true
+              for pod in $(kubectl get pods -n "$ns" -o name 2>/dev/null); do
+                kubectl logs -n "$ns" "$pod" --all-containers --prefix > "$dump/$ns-$(basename "$pod").log" 2>&1 || true
+              done
+            done
+            cp -r "$HOME/.gck/logs" "$dump/gck-logs" 2>/dev/null || true
+      - store_artifacts:
+          path: /tmp/cluster
+          destination: cluster
       - when:
           condition: << pipeline.parameters.notify >>
           steps:

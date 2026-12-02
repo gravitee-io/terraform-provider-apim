@@ -105,10 +105,16 @@ doc-gen: ## Generate Terraform examples docs
 help: ## Display this help.
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?##/ { printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
+# gck creates the test cluster. Its registry contexts are read from the same module version, so a bump moves
+# the binary and the APIM, AM and MongoDB definitions together. GCK names another binary when set (e.g. GCK=gck).
+GCK_VERSION ?= v1.6.0
+GCK ?= go run github.com/gravitee-io-labs/gck@$(GCK_VERSION)
+LICENSE_FILE ?= $(HOME)/opt/gravitee/license.key
+
 .PHONY: start-cluster
-start-cluster: ## Init and start a local cluster
-	@cd hack/scripts && npx zx run-kind.mjs
+start-cluster: ## Create the test kind cluster with gck: APIM, AM as DCR provider, MCP server (APIM_UI=true: consoles)
+	@cd hack/scripts && GCK="$(GCK)" GCK_VERSION=$(GCK_VERSION) LICENSE_FILE=$(LICENSE_FILE) npx zx start-cluster.mjs
 
 .PHONY: stop-cluster
-stop-cluster: ## Delete the local kind cluster
-	@kind delete cluster --name gravitee
+stop-cluster: ## Delete the test cluster, with the gck mirrors and preload registry
+	@$(GCK) delete gravitee
