@@ -131,6 +131,8 @@ actions:
   # APIM 4.13 refuses an unknown property, so a default would make every plan
   # or studio send a field 4.13 rejects. Without one, an unset field is left
   # out of the request; computed, it takes the value 4.14 reports.
+  # Computed without a default, a flag turns unknown whenever anything else in
+  # the proxy differs from the state: KeepStoredValue plans the stored value.
   - target: $.components.schemas.AimMcpProxyOAuth2PlanSecurity.allOf[*].properties.requireSubscription.default
     description: Sent only when declared, refused by APIM 4.13
     remove: true
@@ -138,6 +140,7 @@ actions:
     description: Reported false by APIM 4.14 when left out
     update:
       x-speakeasy-param-computed: true
+      x-speakeasy-plan-modifiers: KeepStoredValue
   - target: $.components.schemas.AimMcpProxyStudio.properties.filterToolsList.default
     description: Sent only when declared, refused by APIM 4.13
     remove: true
@@ -145,6 +148,7 @@ actions:
     description: Reported false by APIM 4.14 when left out
     update:
       x-speakeasy-param-computed: true
+      x-speakeasy-plan-modifiers: KeepStoredValue
 
   # Lists the platform reports empty, or leaves out, when none is declared
   - target: $.components.schemas.AimMcpProxyStatus.allOf[*].properties.tools
