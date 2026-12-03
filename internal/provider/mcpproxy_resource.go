@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	custom_boolplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/boolplanmodifier"
 	custom_listplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/listplanmodifier"
 	custom_stringplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/stringplanmodifier"
 	speakeasy_stringplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/stringplanmodifier"
@@ -878,6 +879,9 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 										"require_subscription": schema.BoolAttribute{
 											Computed: true,
 											Optional: true,
+											PlanModifiers: []planmodifier.Bool{
+												custom_boolplanmodifier.KeepStoredValue(),
+											},
 											MarkdownDescription: `Accept only tokens of clients holding an accepted subscription to this plan. Off, any valid` + "\n" +
 												`token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,` + "\n" +
 												`cannot cut an agent at this plan. Unlike the rest of ` + "`" + `security` + "`" + `, it changes in place on the` + "\n" +
@@ -1187,6 +1191,9 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 					"filter_tools_list": schema.BoolAttribute{
 						Computed: true,
 						Optional: true,
+						PlanModifiers: []planmodifier.Bool{
+							custom_boolplanmodifier.KeepStoredValue(),
+						},
 						MarkdownDescription: `Inserts the platform's tools list filter flow, which runs the ` + "`" + `authz-list-filter` + "`" + ` policy on` + "\n" +
 							`` + "`" + `tools/list` + "`" + ` so each caller sees only the tools the ` + "`" + `authz-pep` + "`" + ` policy lets them call; ` + "`" + `false` + "`" + `` + "\n" +
 							`removes it. Needs ` + "`" + `enableFGA` + "`" + `. Like the authorization flow, it belongs to the platform: ` + "`" + `flows` + "`" + ` may` + "\n" +
