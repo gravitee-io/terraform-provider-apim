@@ -5960,8 +5960,7 @@ components:
             removes it. Needs `enableFGA`. Like the authorization flow, it belongs to the platform: `flows` may
             not carry an `authz-list-filter` step themselves, and the state reports the declared flows
             without it.
-          default: false
-          x-speakeasy-param-computed: false
+          x-speakeasy-param-computed: true
       required:
         - tools
         - upstreamAuth
@@ -6307,8 +6306,7 @@ components:
                 token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,
                 cannot cut an agent at this plan. Unlike the rest of `security`, it changes in place on the
                 published plan, without closing it.
-              default: false
-              x-speakeasy-param-computed: false
+              x-speakeasy-param-computed: true
             type:
               type: string
               description: Type of plan security
@@ -6627,6 +6625,7 @@ components:
                 For a `STUDIO`, the tools it exposes, in the order of `studio.tools`, each with the identifiers the
                 platform derives for it. Absent for a `PROXY`.
               readOnly: true
+              x-speakeasy-plan-modifiers: IgnoreEmptyList
       description: Platform-derived facts about an MCP proxy; read-only.
     AimMcpProxyToolStatus:
       type: object

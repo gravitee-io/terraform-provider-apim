@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: b5451c3d-2473-444c-bd62-9bf8987cd90b
 management:
-  docChecksum: 702cef6ee68c500fbd8d047b4b89af44
+  docChecksum: 004fb3ecb37e0ca2d534fd3f28a47c6b
   docVersion: 1.0.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
   releaseVersion: 1.2.3
   configChecksum: 0a8b2bfc58e5cff692bb88988dceb3c7
 persistentEdits:
-  generation_id: e0dbd80e-6d43-45e7-9829-46cacb47a04e
-  pristine_commit_hash: 72df9d7d17500edb8b6c855a2e060da211443b26
-  pristine_tree_hash: d4b36589bcd22bdceb1094c017ba6dfdbd58b598
+  generation_id: 320e2906-04ca-4e2f-b8b1-7788d15dbb99
+  pristine_commit_hash: 83d4595ed24d44acd3503366fbe33236480ff1c6
+  pristine_tree_hash: b695b0f5ddcbb5a9cf39fba2227c7cb8fb1c71e1
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -294,7 +294,7 @@ trackedFiles:
     pristine_git_object: 3cd958437116f9dcf447c280f6ac1978130b97a3
   internal/provider/apilink_resource.go:
     id: 0c8dc009b54c
-    last_write_checksum: sha1:24c7f19aa26802ff0ec23f23512a98ee562cba5c
+    last_write_checksum: sha1:1a81fc4e897a6c80453a05ec7a289cef6cded379
     pristine_git_object: 556556d78e14da73735c24354c902ecdf00f32cc
   internal/provider/apilink_resource_sdk.go:
     id: a05230176d8c
@@ -422,7 +422,7 @@ trackedFiles:
     pristine_git_object: aca0384890c29be748ea0a00e4a970b1e120dd05
   internal/provider/dictionary_resource.go:
     id: 4e5315a19546
-    last_write_checksum: sha1:4b00cc2f26ce38e9b270a61efa69ab072cb68770
+    last_write_checksum: sha1:5d9cc8a262923b34c7e0db8ddbf09af9d1974066
     pristine_git_object: 368d498448db3f69dc56bbb96e07a3294b4d94b0
   internal/provider/dictionary_resource_sdk.go:
     id: 1dc3aa1cf6a1
@@ -438,7 +438,7 @@ trackedFiles:
     pristine_git_object: 4425256ad541d1326673852c6380f174dd256ce0
   internal/provider/documentationapi_resource.go:
     id: e0aeb0644e7f
-    last_write_checksum: sha1:380524f8b412848d3622e7f1c2fb2454e4b2b67f
+    last_write_checksum: sha1:bad1f46119b82d1858d9084877744ee9a3eb396d
     pristine_git_object: baecb358cc2aa61bdc8f210bcf692d8ee081e8fd
   internal/provider/documentationapi_resource_sdk.go:
     id: 2d0673ec07dc
@@ -454,7 +454,7 @@ trackedFiles:
     pristine_git_object: e258b7b4828bb2b531931566062bb237458da701
   internal/provider/documentationportal_resource.go:
     id: d9cf7504aa9a
-    last_write_checksum: sha1:5e3749e5c7739987fb4b80d53f940c4ca99bb656
+    last_write_checksum: sha1:73d362312ba573837a55b5456e4b7a64c0c1a765
     pristine_git_object: a4bc88097151c228dc77f0d643a61e5a65a6a6c5
   internal/provider/documentationportal_resource_sdk.go:
     id: b9dc2ecf5542
@@ -486,8 +486,8 @@ trackedFiles:
     pristine_git_object: 810507d979533137c8842a90a67ddaaa428b2945
   internal/provider/mcpproxy_resource.go:
     id: 1fbc95b04bd5
-    last_write_checksum: sha1:0cc37ef3c5e6f9c00ebc992fe1f5c5c165274acb
-    pristine_git_object: 94053af46781751ddc98880eef70c8b9ad085cc2
+    last_write_checksum: sha1:18a698f562620b8d8474774546a890b4521918bb
+    pristine_git_object: 0b5214b0632dfd7c4836808dc98f69409cd434b7
   internal/provider/mcpproxy_resource_sdk.go:
     id: 381350ac9576
     last_write_checksum: sha1:f5f498b0d2dc36bccc1330697556300eb8e33ea8
@@ -502,7 +502,7 @@ trackedFiles:
     pristine_git_object: 1a66b8faaa9b26326555124550dd7363ce8dc021
   internal/provider/portal_resource.go:
     id: a15e85b54f08
-    last_write_checksum: sha1:01fe2eb0f81850c81c3b8fe2a8d27f9ce93613d6
+    last_write_checksum: sha1:1ce795a14a8037bf55f496da20b7db81d0f9508e
     pristine_git_object: 93f676ff22ca9ee335342cbd14c1db9fa60b6f14
   internal/provider/portal_resource_sdk.go:
     id: 6dd876308f89
@@ -518,7 +518,7 @@ trackedFiles:
     pristine_git_object: 873f5a5c8bef1f89a645b28fa97a5f2fa9812fb0
   internal/provider/portallink_resource.go:
     id: 841094b74781
-    last_write_checksum: sha1:99bef71744f96c352883b5625e857522216b06c5
+    last_write_checksum: sha1:d65f1eacdcdc751f18da04648d4a20f3d54ceb72
     pristine_git_object: 299ddf5e4b79a7e401dd014dded7d14ee3870711
   internal/provider/portallink_resource_sdk.go:
     id: 9cf769a6ad97
@@ -558,7 +558,7 @@ trackedFiles:
     pristine_git_object: b53072f4b1bde1f58beef04bca97d6d26d678dfe
   internal/provider/provider.go:
     id: 1e7e86841cf3
-    last_write_checksum: sha1:ee98b70870754d488d4e2a892f77f33b85c5a57d
+    last_write_checksum: sha1:1cf62881f0eafe3768f0e5de92195d1015f970b4
     pristine_git_object: 783717b39794563625ec450b83f864ddf9636ae7
   internal/provider/reflect/diags.go:
     id: 35b6b44972e2
@@ -1608,16 +1608,16 @@ trackedFiles:
     pristine_git_object: fab21ec1ffeea8256794fe3982218b88302b5fb2
   internal/sdk/models/shared/aimmcpproxyplansecurity.go:
     id: 1d70d56180eb
-    last_write_checksum: sha1:93399238a4bb55b30dad1cd25dec5313557158b5
-    pristine_git_object: f2a33d9c0404a9a251b578f6d3912146fea2bf0c
+    last_write_checksum: sha1:dc273ebbdc9edec61d84bad5d10fb9fa32c5bbf7
+    pristine_git_object: 31d2241cc61bc284129a645bbae85c102c8da2cf
   internal/sdk/models/shared/aimmcpproxyspec.go:
     id: 0871dda72466
-    last_write_checksum: sha1:c150daa38511ab9b27b64c9b559de064f97014a4
-    pristine_git_object: 9a6825f2000c8aa1a6d56f287b16d298d292f122
+    last_write_checksum: sha1:0b59b1522f4e68f87b121579b3dcf2ca9a842409
+    pristine_git_object: 57f7ab74befab9498db23d6a82f41eacf3ca0387
   internal/sdk/models/shared/aimmcpproxystate.go:
     id: d5ed73b5cc2c
-    last_write_checksum: sha1:dfe7beceae71e45170f33879630f74fcc159c934
-    pristine_git_object: dc04019607920dfd8e69ac159934630c2aee5f54
+    last_write_checksum: sha1:0e7c9526e43d125d4c7210d7fd5fdb5f9f2dc040
+    pristine_git_object: 9a7992f47752b26e987947203bcdb70c5765bef9
   internal/sdk/models/shared/aimmcpproxystudiotool.go:
     id: 0e946641e1f1
     last_write_checksum: sha1:061b3dbd80a9e679d6ac67e6c28782f2de8d3689
@@ -3021,7 +3021,7 @@ examples:
         application/json: {"hrid": "github-mcp-proxy", "entityId": "mcp-proxy.github", "name": "GitHub", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/", "upstreamAuth": {"token": "secret://kubernetes/github-mcp:token", "type": "BEARER"}}, "state": "STARTED", "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
       responses:
         "200":
-          application/json: {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "enableFGA": false, "filterToolsList": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
+          application/json: {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "enableFGA": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
         "401":
           application/json: {"httpStatus": 400, "message": "entityId [mcp-server.github] is already used by another MCP server", "technicalCode": "mcp-server.already-exists"}
         default:
@@ -3034,10 +3034,10 @@ examples:
         query:
           dryRun: true
       requestBody:
-        application/json: {"hrid": "github-mcp-proxy", "entityId": "mcp-proxy.github", "name": "GitHub", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}, {"issuerUrl": "https://kc.example.com/realms/acme", "introspectionEndpoint": "/protocol/openid-connect/token/introspect", "introspectionEndpointMethod": "POST", "clientId": "gateway", "clientSecret": "secret://kubernetes/keycloak-gateway:client-secret", "userInfoEndpoint": "/userinfo", "name": "keycloak", "type": "OAUTH2_GENERIC"}], "plans": [{"name": "gold", "security": {"provider": "am", "scopes": ["repo:read"], "requireSubscription": false, "type": "OAUTH2"}, "flows": [{"name": "Gold rate limit", "enabled": true, "selectors": [{"methods": ["tools/call"], "type": "MCP"}], "request": [{"name": "Rate limit", "enabled": true, "policy": "rate-limit", "configuration": {"rate": {"limit": 100, "periodTime": 1, "periodTimeUnit": "MINUTES"}}}]}]}, {"name": "partners", "security": {"provider": "keycloak", "requireSubscription": true, "type": "OAUTH2"}}]}
+        application/json: {"hrid": "github-mcp-proxy", "entityId": "mcp-proxy.github", "name": "GitHub", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}, {"issuerUrl": "https://kc.example.com/realms/acme", "introspectionEndpoint": "/protocol/openid-connect/token/introspect", "introspectionEndpointMethod": "POST", "clientId": "gateway", "clientSecret": "secret://kubernetes/keycloak-gateway:client-secret", "userInfoEndpoint": "/userinfo", "name": "keycloak", "type": "OAUTH2_GENERIC"}], "plans": [{"name": "gold", "security": {"provider": "am", "scopes": ["repo:read"], "type": "OAUTH2"}, "flows": [{"name": "Gold rate limit", "enabled": true, "selectors": [{"methods": ["tools/call"], "type": "MCP"}], "request": [{"name": "Rate limit", "enabled": true, "policy": "rate-limit", "configuration": {"rate": {"limit": 100, "periodTime": 1, "periodTimeUnit": "MINUTES"}}}]}]}, {"name": "partners", "security": {"provider": "keycloak", "requireSubscription": true, "type": "OAUTH2"}}]}
       responses:
         "200":
-          application/json: {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "enableFGA": false, "filterToolsList": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
+          application/json: {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "enableFGA": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
         "401":
           application/json: {"httpStatus": 400, "message": "entityId [mcp-server.github] is already used by another MCP server", "technicalCode": "mcp-server.already-exists"}
         default:
@@ -3050,10 +3050,10 @@ examples:
         query:
           dryRun: true
       requestBody:
-        application/json: {"hrid": "support-studio", "entityId": "mcp-proxy.support-studio", "name": "Support Studio", "contextPath": "/mcp/support", "mode": "STUDIO", "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue"}, {"server": "github-mcp", "tool": "search_issues", "alias": "gh_search"}, {"server": "jira-mcp", "tool": "create_ticket"}], "upstreamAuth": [{"server": "github-mcp", "auth": {"token": "secret://kubernetes/github-mcp:token", "type": "BEARER"}}, {"server": "jira-mcp", "auth": {"type": "NONE"}}], "enableFGA": true, "filterToolsList": false}, "state": "STARTED", "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
+        application/json: {"hrid": "support-studio", "entityId": "mcp-proxy.support-studio", "name": "Support Studio", "contextPath": "/mcp/support", "mode": "STUDIO", "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue"}, {"server": "github-mcp", "tool": "search_issues", "alias": "gh_search"}, {"server": "jira-mcp", "tool": "create_ticket"}], "upstreamAuth": [{"server": "github-mcp", "auth": {"token": "secret://kubernetes/github-mcp:token", "type": "BEARER"}}, {"server": "jira-mcp", "auth": {"type": "NONE"}}], "enableFGA": true}, "state": "STARTED", "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
       responses:
         "200":
-          application/json: {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "enableFGA": false, "filterToolsList": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
+          application/json: {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "enableFGA": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
         "401":
           application/json: {"httpStatus": 400, "message": "entityId [mcp-server.github] is already used by another MCP server", "technicalCode": "mcp-server.already-exists"}
         default:
@@ -3066,7 +3066,7 @@ examples:
         query:
           dryRun: true
       requestBody:
-        application/json: {"hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "STUDIO", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/", "upstreamAuth": {"apiKeyHeader": "X-Api-Key", "apiKey": "_mOgWfkSlk57ZEA", "type": "API_KEY"}}, "studio": {"tools": [], "upstreamAuth": [{"server": "github-mcp", "auth": {"token": "jqpoZ1ARk0Uqxk1", "type": "BEARER"}}], "enableFGA": false, "filterToolsList": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
+        application/json: {"hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "STUDIO", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/", "upstreamAuth": {"apiKeyHeader": "X-Api-Key", "apiKey": "_mOgWfkSlk57ZEA", "type": "API_KEY"}}, "studio": {"tools": [], "upstreamAuth": [{"server": "github-mcp", "auth": {"token": "jqpoZ1ARk0Uqxk1", "type": "BEARER"}}], "enableFGA": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
       responses:
         "200":
           application/json: {"id": "2a5bce95-bd0c-4bc0-a30d-72e299047a09", "environmentId": "DEFAULT", "organizationId": "DEFAULT", "hrid": "github-mcp-proxy", "entityId": "mcp-proxy.github", "name": "GitHub", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "state": "STARTED", "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}

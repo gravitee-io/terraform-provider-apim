@@ -45,7 +45,7 @@ type AimMcpProxyStateStudio struct {
 	// not carry an `authz-list-filter` step themselves, and the state reports the declared flows
 	// without it.
 	//
-	FilterToolsList *bool `default:"false" json:"filterToolsList"`
+	FilterToolsList *bool `json:"filterToolsList,omitempty"`
 }
 
 func (a AimMcpProxyStateStudio) MarshalJSON() ([]byte, error) {
