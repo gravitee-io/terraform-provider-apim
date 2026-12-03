@@ -191,10 +191,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *GraviteeApim {
 	sdk := &GraviteeApim{
-		SDKVersion: "1.2.1",
+		SDKVersion: "1.2.2",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 1.2.1 2.969.4 1.0.0 github.com/gravitee-io/terraform-provider-apim/internal/sdk",
-			SDKVersion:        "1.2.1",
+			UserAgent:         "speakeasy-sdk/terraform 1.2.2 2.969.4 1.0.0 github.com/gravitee-io/terraform-provider-apim/internal/sdk",
+			SDKVersion:        "1.2.2",
 			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "1.0.0",
 			Globals:           globals.Globals{},
