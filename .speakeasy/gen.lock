@@ -5,12 +5,12 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 1.2.3
-  configChecksum: 0a8b2bfc58e5cff692bb88988dceb3c7
+  releaseVersion: 1.3.0
+  configChecksum: 20e745b599dd0c942fc79ebd09dbf82e
 persistentEdits:
-  generation_id: f3727d22-5f55-4d5a-a3f9-5af64738eb3b
-  pristine_commit_hash: 1653ef28da7f994ac167c4b77b556e0d78ba834b
-  pristine_tree_hash: ad8058c233ff6e5aa8e2205c2d6ab202a49852ec
+  generation_id: 8fda2970-dcdf-4d46-93a4-4732e224204a
+  pristine_commit_hash: 046891c1831fa73eba816b71312fcd4bd3416cf9
+  pristine_tree_hash: 965ff7c64d8bb450f39f5f1e877ddf36aeb4651d
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -138,8 +138,8 @@ trackedFiles:
     deleted: true
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:98a664e2ed576eb9c5a59fbcfe1a0d7b4a10a80c
-    pristine_git_object: 15ea14736afcc31b7583ca1be859acec09360d3f
+    last_write_checksum: sha1:305e9f6994ac1c9e9278febffdad7e66c35ae4b0
+    pristine_git_object: 2556f7bb0b497ce808611acb8476e03a68104486
   go.mod:
     id: c47645c391ad
     last_write_checksum: sha1:175db0e4b8ceb7006b09e554ec55a2fd25a0679b
@@ -1224,8 +1224,8 @@ trackedFiles:
     pristine_git_object: 748c4bab704e399fd73706ce2a0478fc4a298117
   internal/sdk/graviteeapim.go:
     id: 1f2cf575c2fd
-    last_write_checksum: sha1:f649d30b0964eeee078ea31142eecbcdc56d057d
-    pristine_git_object: 733f939d971e7064b65eaee411005eb4da0cdad0
+    last_write_checksum: sha1:0e4cd1f3d49e39ee7cf02bf4e0550e5a6a4aea40
+    pristine_git_object: 23ed095e6658c49934595ce9bb77d7e6e2c394e6
   internal/sdk/groups.go:
     id: 2bfe17bcb000
     last_write_checksum: sha1:709108650e6e2f0612bad64fe38a49f88aefd495
