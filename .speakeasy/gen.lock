@@ -35,42 +35,52 @@ trackedFiles:
     id: 3aed33ce6e6f
     last_write_checksum: sha1:02c32c9430f37507b3eacd41cdc36f080809e92d
     pristine_git_object: 8e707bb129af1da185ba30b4c289b0160819c437
+    deleted: true
   examples/data-sources/apim_api_link/data-source.tf:
     id: b5793ea80a3b
     last_write_checksum: sha1:861b452b7fdfc290c8b38e48837e1891c9b093a6
     pristine_git_object: be7a90bfaa1d894712bee255380e55e71d548cf0
+    deleted: true
   examples/data-sources/apim_apiv4/data-source.tf:
     id: ebd7d6a2592b
     last_write_checksum: sha1:eabfeec280eb508836119ce625dd98628f384cea
     pristine_git_object: 14b02ca74ffdf5035f36eb69b1aaac159d892164
+    deleted: true
   examples/data-sources/apim_application/data-source.tf:
     id: 65546ae3c074
     last_write_checksum: sha1:f3b11d3ade11050fefff8d6699c54a42983bafcc
     pristine_git_object: d2ea716c15de1fac55acce7b93ea58ad29be1568
+    deleted: true
   examples/data-sources/apim_authz_entity/data-source.tf:
     id: 13892bec1053
     last_write_checksum: sha1:811baf35b80b68c8353d6e43c7d7eb9487f76004
     pristine_git_object: a317dd07f275fba85228b52d7a22bfd8c6951be6
+    deleted: true
   examples/data-sources/apim_authz_pdp/data-source.tf:
     id: 3e1310240280
     last_write_checksum: sha1:8bc374979490633459509af438925f0059b1ab80
     pristine_git_object: 3b5f2ecbb96d9780a333359049f53ffa15581232
+    deleted: true
   examples/data-sources/apim_authz_policy/data-source.tf:
     id: 5e584d4ada97
     last_write_checksum: sha1:da4d672d1dfeddcca3151184407909b854514e41
     pristine_git_object: 6313c72f6e294ea7f3c3ade266c4568079967e4b
+    deleted: true
   examples/data-sources/apim_authz_schema/data-source.tf:
     id: bcbd4a3ab161
     last_write_checksum: sha1:927d2b646651bcee65adc5c71ddec550c4460195
     pristine_git_object: 73aa65c6cc0ff6a01391a494dab6092bd44ef4fb
+    deleted: true
   examples/data-sources/apim_catalog_mcp_server/data-source.tf:
     id: 53a31f294f50
     last_write_checksum: sha1:f5ceb26e235ed8b2307dd69aab46795e6913ae06
     pristine_git_object: e158e6b5f66a965c3cd5e4e79302d02f633e661e
+    deleted: true
   examples/data-sources/apim_dictionary/data-source.tf:
     id: 6c7733ed26d6
     last_write_checksum: sha1:701c3445663ec80c9140e153fa2280fd80aadae1
     pristine_git_object: 57bd460758ad87bb4d314eca7398971e25f4b7c9
+    deleted: true
   examples/data-sources/apim_documentation/data-source.tf:
     id: b696fe692ba9
     last_write_checksum: sha1:f9ed9398a1d6a4de9e17d2c19932f5ef3869edf9
@@ -80,42 +90,52 @@ trackedFiles:
     id: 7e13a815d5a3
     last_write_checksum: sha1:279141e3c196dcbb7267e468856a874c5c15ea98
     pristine_git_object: bd46f98a96428597bad0e0ff406251b81d128917
+    deleted: true
   examples/data-sources/apim_documentation_portal/data-source.tf:
     id: 17c2ed0526b5
     last_write_checksum: sha1:c162ede101449509ba246305953a37bbf2a0e2bb
     pristine_git_object: d41daf83391bf317e791726929ef6b6bcdfc8a40
+    deleted: true
   examples/data-sources/apim_group/data-source.tf:
     id: 98b93d66233a
     last_write_checksum: sha1:89a08eb7ad4ea01cb4c4b494a44a674f8eae13c2
     pristine_git_object: be23cd970d1399aea1c9b10af16ec0331e2f6b19
+    deleted: true
   examples/data-sources/apim_mcp_proxy/data-source.tf:
     id: 0302d1ad14d0
     last_write_checksum: sha1:67c3eefa24b7e528442bc74c5d696fb9314a153f
     pristine_git_object: 1cfe65b0a7762cffc42fd49445c9f526b0d9c9ff
+    deleted: true
   examples/data-sources/apim_portal/data-source.tf:
     id: c9a23644cbb2
     last_write_checksum: sha1:830bdef7d13ea5913c12b349bca45941e1bd1762
     pristine_git_object: 71ab826ac7a3588a2b65498d2195a68ead52481b
+    deleted: true
   examples/data-sources/apim_portal_link/data-source.tf:
     id: 4524bde03ee2
     last_write_checksum: sha1:7c91158313cee10b45e60eff3065c4263d8b17b9
     pristine_git_object: 5c0a4644a51af3a448cb48fb4916448d05e14c77
+    deleted: true
   examples/data-sources/apim_portal_listing/data-source.tf:
     id: 5431e08dcab6
     last_write_checksum: sha1:762e134aa813504d9d5f97620cac328b18929173
     pristine_git_object: ec1460ea8cf724c7d47000e13cc41b3a650e2134
+    deleted: true
   examples/data-sources/apim_portal_theme/data-source.tf:
     id: da77c1bfb501
     last_write_checksum: sha1:324da1944e5af070f10c10e047c313386369b5cb
     pristine_git_object: eb92c4e389044de4505b35c66cad515aab1497d6
+    deleted: true
   examples/data-sources/apim_shared_policy_group/data-source.tf:
     id: 8014342c8075
     last_write_checksum: sha1:ab550120d7500431354a81905a426b1d5399ac24
     pristine_git_object: ba16f5e0f384411778387b6bdc25a05494a83b68
+    deleted: true
   examples/data-sources/apim_subscription/data-source.tf:
     id: 7d222c50b5e5
     last_write_checksum: sha1:99fa082e08e2447307208b6a47349b92294eadee
     pristine_git_object: 7b6d309036caadf342e220760efa8897491c94cd
+    deleted: true
   examples/provider/provider.tf:
     id: 954e955c0240
     last_write_checksum: sha1:98a664e2ed576eb9c5a59fbcfe1a0d7b4a10a80c
@@ -274,7 +294,7 @@ trackedFiles:
     pristine_git_object: 3cd958437116f9dcf447c280f6ac1978130b97a3
   internal/provider/apilink_resource.go:
     id: 0c8dc009b54c
-    last_write_checksum: sha1:1a81fc4e897a6c80453a05ec7a289cef6cded379
+    last_write_checksum: sha1:24c7f19aa26802ff0ec23f23512a98ee562cba5c
     pristine_git_object: 556556d78e14da73735c24354c902ecdf00f32cc
   internal/provider/apilink_resource_sdk.go:
     id: a05230176d8c
@@ -402,7 +422,7 @@ trackedFiles:
     pristine_git_object: aca0384890c29be748ea0a00e4a970b1e120dd05
   internal/provider/dictionary_resource.go:
     id: 4e5315a19546
-    last_write_checksum: sha1:5d9cc8a262923b34c7e0db8ddbf09af9d1974066
+    last_write_checksum: sha1:4b00cc2f26ce38e9b270a61efa69ab072cb68770
     pristine_git_object: 368d498448db3f69dc56bbb96e07a3294b4d94b0
   internal/provider/dictionary_resource_sdk.go:
     id: 1dc3aa1cf6a1
@@ -418,7 +438,7 @@ trackedFiles:
     pristine_git_object: 4425256ad541d1326673852c6380f174dd256ce0
   internal/provider/documentationapi_resource.go:
     id: e0aeb0644e7f
-    last_write_checksum: sha1:bad1f46119b82d1858d9084877744ee9a3eb396d
+    last_write_checksum: sha1:380524f8b412848d3622e7f1c2fb2454e4b2b67f
     pristine_git_object: baecb358cc2aa61bdc8f210bcf692d8ee081e8fd
   internal/provider/documentationapi_resource_sdk.go:
     id: 2d0673ec07dc
@@ -434,7 +454,7 @@ trackedFiles:
     pristine_git_object: e258b7b4828bb2b531931566062bb237458da701
   internal/provider/documentationportal_resource.go:
     id: d9cf7504aa9a
-    last_write_checksum: sha1:73d362312ba573837a55b5456e4b7a64c0c1a765
+    last_write_checksum: sha1:5e3749e5c7739987fb4b80d53f940c4ca99bb656
     pristine_git_object: a4bc88097151c228dc77f0d643a61e5a65a6a6c5
   internal/provider/documentationportal_resource_sdk.go:
     id: b9dc2ecf5542
@@ -482,7 +502,7 @@ trackedFiles:
     pristine_git_object: 1a66b8faaa9b26326555124550dd7363ce8dc021
   internal/provider/portal_resource.go:
     id: a15e85b54f08
-    last_write_checksum: sha1:1ce795a14a8037bf55f496da20b7db81d0f9508e
+    last_write_checksum: sha1:01fe2eb0f81850c81c3b8fe2a8d27f9ce93613d6
     pristine_git_object: 93f676ff22ca9ee335342cbd14c1db9fa60b6f14
   internal/provider/portal_resource_sdk.go:
     id: 6dd876308f89
@@ -498,7 +518,7 @@ trackedFiles:
     pristine_git_object: 873f5a5c8bef1f89a645b28fa97a5f2fa9812fb0
   internal/provider/portallink_resource.go:
     id: 841094b74781
-    last_write_checksum: sha1:d65f1eacdcdc751f18da04648d4a20f3d54ceb72
+    last_write_checksum: sha1:99bef71744f96c352883b5625e857522216b06c5
     pristine_git_object: 299ddf5e4b79a7e401dd014dded7d14ee3870711
   internal/provider/portallink_resource_sdk.go:
     id: 9cf769a6ad97
@@ -538,7 +558,7 @@ trackedFiles:
     pristine_git_object: b53072f4b1bde1f58beef04bca97d6d26d678dfe
   internal/provider/provider.go:
     id: 1e7e86841cf3
-    last_write_checksum: sha1:1cf62881f0eafe3768f0e5de92195d1015f970b4
+    last_write_checksum: sha1:ee98b70870754d488d4e2a892f77f33b85c5a57d
     pristine_git_object: 783717b39794563625ec450b83f864ddf9636ae7
   internal/provider/reflect/diags.go:
     id: 35b6b44972e2
