@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: b5451c3d-2473-444c-bd62-9bf8987cd90b
 management:
-  docChecksum: a15cbed182c59beb7a08f13c8a0478f1
+  docChecksum: 3a861bb704a3cdf381759deb8d6a5a1e
   docVersion: 1.0.0
   speakeasyVersion: 1.806.0
   generationVersion: 2.956.1
   releaseVersion: 1.2.0
   configChecksum: cdc5cdf1e8857328e4e0628ec0e1eb01
 persistentEdits:
-  generation_id: f413dcde-0bdc-43ce-aeca-8f0c4e298edf
-  pristine_commit_hash: 789d2efdd2ab412f9c89a19af5d1d2817ece76db
-  pristine_tree_hash: 6182e2ada6d897314bc19fb730c1bcde88bd78dc
+  generation_id: 987945ff-1c9e-4aef-a560-e2713f9afb7a
+  pristine_commit_hash: e38b8019dc59adabc1634c00f2f538a073a5ce8c
+  pristine_tree_hash: 96ad85c979eb2ed703f01473b701f49f67692351
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -122,8 +122,8 @@ trackedFiles:
     pristine_git_object: 937b4d23b399a8a5c972a907756ff5a50868e50e
   go.mod:
     id: c47645c391ad
-    last_write_checksum: sha1:00600dfe83354f1196e739dbb544c5d334e761df
-    pristine_git_object: c92fa44936bd33eddf286e32fcd28d177d39441b
+    last_write_checksum: sha1:e35fb53aeb571a5fac3b0a6f6e33a7937c77df4c
+    pristine_git_object: 9cf40868cc29d87f9ed092afaf77bc423b937321
   internal/planmodifiers/boolplanmodifier/suppress_diff.go:
     id: 3cf85b98963e
     last_write_checksum: sha1:70b2947d6f36ee573a1b8668684abf94304b7ba7
@@ -282,16 +282,16 @@ trackedFiles:
     pristine_git_object: 23a636dfe9c1ea5c7098c3b1e23d9201ad94f069
   internal/provider/apiv4_data_source.go:
     id: 1b5cb67c37e9
-    last_write_checksum: sha1:07dc632f3742fadd8816e37e5769829bae6a04ab
-    pristine_git_object: 1bd4b8d335e7b313afd0307a5fc658d72bc7cc87
+    last_write_checksum: sha1:dee55b77a35cb6f5d266b1241e235c4b26249b67
+    pristine_git_object: 835d744c268a20324c68af5b25d090a964d76f65
   internal/provider/apiv4_data_source_sdk.go:
     id: 0f327fef7ee2
     last_write_checksum: sha1:8f9ef8ef8c979fde1a17d52c39a1794db90c3c76
     pristine_git_object: 83efd9bcb98bb486d574b397c195a6555c5d5d51
   internal/provider/apiv4_resource.go:
     id: 333e3a57e1ff
-    last_write_checksum: sha1:6cc0bb63b08b98e62a64419a0ffe0c81fdfda2e7
-    pristine_git_object: e94e42a89b91aca7eb79541a6771a962f0a4a1a8
+    last_write_checksum: sha1:7049f41721b911885d7a10ca34bb244a561fadc7
+    pristine_git_object: e977bd82d5f9a9b7f431eb916aeadf6136999155
   internal/provider/apiv4_resource_sdk.go:
     id: ba8026d69f87
     last_write_checksum: sha1:55f4ee299d1616a18cb84a7740a469e99c6505dd
@@ -394,16 +394,16 @@ trackedFiles:
     pristine_git_object: d3b45ed816f4cc67957b83bbb5772f26dae81ae7
   internal/provider/mcpproxy_data_source.go:
     id: 843bedf73467
-    last_write_checksum: sha1:7fb59812210f39488ae93700f24321242892665e
-    pristine_git_object: 12abc28dc6150eb3baf37015a4e5e0d31091ec3f
+    last_write_checksum: sha1:c88631a07ce056235ce81a420284d29f7ac48462
+    pristine_git_object: 15cd34b4b1ef3e776f1c85303ffa3274209e5f7a
   internal/provider/mcpproxy_data_source_sdk.go:
     id: 2958c39fc585
     last_write_checksum: sha1:5ea9b04fe0a5cc8be3a68a9a3a239b1f143f41a8
     pristine_git_object: 32927ba5e28aa9b70afb5e1b3ad2dae077e1a807
   internal/provider/mcpproxy_resource.go:
     id: 1fbc95b04bd5
-    last_write_checksum: sha1:ab9bbc118e9da8989ab4956c2e7f931f25c328c2
-    pristine_git_object: f642f68d677d10ed07d56f347987a1965bb2bb42
+    last_write_checksum: sha1:abede27d2cda303dd8815098c32c8b02e1fcfd08
+    pristine_git_object: a48dc1b2aa24cc2eef6f9a9036bc1639f9799854
   internal/provider/mcpproxy_resource_sdk.go:
     id: 381350ac9576
     last_write_checksum: sha1:5efe89414492b72cf0eea9ac94125be8b5f579cf
@@ -538,32 +538,32 @@ trackedFiles:
     pristine_git_object: f8fe6e0d2ee93c3aaf7d690e8ffa901d80997d63
   internal/provider/sharedpolicygroup_data_source.go:
     id: 46320b35e95c
-    last_write_checksum: sha1:8db8725d5dd0d8a4636767355bdbd9fc95d9f68a
-    pristine_git_object: 5c6c936e8659dbf38b6fa026323848a6c5b9b6b0
+    last_write_checksum: sha1:21ec5b5ca14f55ae3599fa7a76403b1ffaa8373f
+    pristine_git_object: df548896e05c962caa707eb31972749b47e0bc10
   internal/provider/sharedpolicygroup_data_source_sdk.go:
     id: 7431f78d34d8
     last_write_checksum: sha1:dc94897c4ae5509d3c01fad0a413f7c041fb9095
     pristine_git_object: bac7bf763b4395f5e0a689fc2390ce72a8940a98
   internal/provider/sharedpolicygroup_resource.go:
     id: b8d307a6ab72
-    last_write_checksum: sha1:118c8ebe89219dbc160aad68bfed5c1987b36315
-    pristine_git_object: 6c8878e2536859bebd83f473c678f4b7fa3078b7
+    last_write_checksum: sha1:8bb784978b24eefb9000459eb6187dfefceca372
+    pristine_git_object: 82faa57030949c91779831b1b1aa65138bd9b73d
   internal/provider/sharedpolicygroup_resource_sdk.go:
     id: d0406f2ae70c
     last_write_checksum: sha1:b82d6fa67258f3176e7a5dcafabe93084f3d239e
     pristine_git_object: 03b6a225fe3875902bb1eb4dbd04ce8b58d851ca
   internal/provider/subscription_data_source.go:
     id: 228db6b8d459
-    last_write_checksum: sha1:e56bd46d36a8f8708a664c21cad8baa1a39ccc42
-    pristine_git_object: 0164f8e202e92140abf314322d7da37bde739bce
+    last_write_checksum: sha1:fb9d4482c1d6f9f69df902c2b6c063f6829f1d09
+    pristine_git_object: 6fe177ee2949d487d2dd5b7fee170c0fb1fbf900
   internal/provider/subscription_data_source_sdk.go:
     id: 7861a4c1da39
     last_write_checksum: sha1:ef0dcc7f60e1315fbb70cebbe72d7bdd42d5d5f4
     pristine_git_object: b8e49e0ec32e45f0a5bd4f85569dfa799c1eaf3c
   internal/provider/subscription_resource.go:
     id: 466e40c89aec
-    last_write_checksum: sha1:5595cd93a2d116b4aa1945c70932edf1f630af6e
-    pristine_git_object: a5111cc3586c45e3f377ca686d1daf58d5167289
+    last_write_checksum: sha1:46656b42d4fa9befd247b764090e094e8f9be32f
+    pristine_git_object: a8d5d13f9b453391d137d23cd9748f35469b4735
   internal/provider/subscription_resource_sdk.go:
     id: 9ba4a8b00592
     last_write_checksum: sha1:4fd3fe99379aced058625abe50e23c5cfdc4558c
@@ -1424,12 +1424,12 @@ trackedFiles:
     pristine_git_object: 5d4fcf91ea8982fe2e3882b5c1a0cfc0ca526fbe
   internal/sdk/models/shared/aimmcpproxyflowstep.go:
     id: 785ee705096f
-    last_write_checksum: sha1:1779605d299ca638357cd4a4a4580f012df37baf
-    pristine_git_object: 02b4f754ed0865565ea294c63ced0ef04569c1dc
+    last_write_checksum: sha1:6e7f4689a3d7ed8eac3301708fbe06deea3353f9
+    pristine_git_object: 8405dcf8bf1baa4a2139b5fe3f059fd145a01571
   internal/sdk/models/shared/aimmcpproxyidentityprovideroutput.go:
     id: 82ce441e1ce5
-    last_write_checksum: sha1:6eea0207eba6416c4a137d5fac3ce17e7318341e
-    pristine_git_object: 6d98ba5ad9de1d4b607829666b6f0d4d4bb8e263
+    last_write_checksum: sha1:1447ce1ddcca561137120b89679d6b283a170c34
+    pristine_git_object: fbe22926f8f043d2aa557df57d078fa15b29f961
   internal/sdk/models/shared/aimmcpproxylifecyclestate.go:
     id: 58401f65299e
     last_write_checksum: sha1:3db7fca2cf137beb61f1f066605025d250e6d740
@@ -1488,8 +1488,8 @@ trackedFiles:
     pristine_git_object: 93d6bf8e49d566c463d421ee2556f26dcba9f6ed
   internal/sdk/models/shared/apiresource.go:
     id: b50be2eb1707
-    last_write_checksum: sha1:f924505824bf576ea711ffa2a44b65e8dad8f190
-    pristine_git_object: e61666e32d5b8758bec5d03f7299d7dacb47e31f
+    last_write_checksum: sha1:66b279d45c310ad866fb564762274523909cd097
+    pristine_git_object: b4b0cb60a98fb5cbf50eafc3c7af0cb29864135b
   internal/sdk/models/shared/apiservices.go:
     id: f0195ead7396
     last_write_checksum: sha1:4f7a3860dbf42f8f242677cc79787555973b923b
@@ -1605,20 +1605,20 @@ trackedFiles:
     pristine_git_object: 385de54dfcd764c28e88a5c02fac4ffbecb35bd2
   internal/sdk/models/shared/endpointgroupv4.go:
     id: 92903450e4ac
-    last_write_checksum: sha1:0a7ceba4f6f71af6358d45651cd16cb084f14e93
-    pristine_git_object: 82236950f736dc915cbfb47988508c684ae35d3d
+    last_write_checksum: sha1:ed5ef7ce8009ca207108bfc12808fa69f104bae2
+    pristine_git_object: b774714abce6964ef3cf0977d6a97d8f3f552990
   internal/sdk/models/shared/endpointservices.go:
     id: e0a032bc8da9
     last_write_checksum: sha1:7628f1747b62eb7bf9eae78409c1eb260d4218ac
     pristine_git_object: 9b79c7fbf6790041bf67915b32ba0b7f60100e6e
   internal/sdk/models/shared/endpointv4.go:
     id: ded632ea6b2c
-    last_write_checksum: sha1:35c4d068dcd1ba452fdd959108eb330f9b0782b1
-    pristine_git_object: eedbade8089b644d2b1b9bb92b7a2920a3c0c0fa
+    last_write_checksum: sha1:8da0b03ab51c3db7a4de8ff6e8d264eb1911f806
+    pristine_git_object: 4dab61d5677762495bdef27fb9641b2c7a2e0602
   internal/sdk/models/shared/entrypoint.go:
     id: 5d4efdd50121
-    last_write_checksum: sha1:f8e5f0d80ff7600a64aac38d7884b5cc840d949d
-    pristine_git_object: 67193048d684e7f92ab88cc4ae9dd70cfd0ae8da
+    last_write_checksum: sha1:7c7dbdcabab1e87b28d65b1835893e608ca5f019
+    pristine_git_object: 856cc47b27b9a507d59aa2f7f8b0cb347ce62c16
   internal/sdk/models/shared/error.go:
     id: a388f67481aa
     last_write_checksum: sha1:be8a47262d53bbc20a7fd85803cc0d1f2fdc07a2
@@ -1761,8 +1761,8 @@ trackedFiles:
     pristine_git_object: b336bcddb975e56ed276b6e0ce669bf1be8ad619
   internal/sdk/models/shared/pagesource.go:
     id: 2e065044b394
-    last_write_checksum: sha1:34b619fffb5ab663718e7a977ead2a9ce9405f12
-    pristine_git_object: 4142eb66c6a0ab8f60fd3591bbb9ebc35e644705
+    last_write_checksum: sha1:9c49549936b57ffd9d8e7899aec25996f64b6650
+    pristine_git_object: 9d08471506adffdf10dcbed795d67240ffba75dc
   internal/sdk/models/shared/pagetype.go:
     id: 5e47b818ccaa
     last_write_checksum: sha1:6f631e43e6eb7532d66bbe2490673f7dc903ec6e
@@ -1785,8 +1785,8 @@ trackedFiles:
     pristine_git_object: ffe63af23afff187ba44c9c1812b86dd6f8c1ff6
   internal/sdk/models/shared/plansecurity.go:
     id: d87d300648a2
-    last_write_checksum: sha1:6ba89b5356cf12314d142ac2bc4d3457fbc737c5
-    pristine_git_object: 78850194355f166e21466cd1427c5052dd8d14a0
+    last_write_checksum: sha1:996b5dd3e36edc83e0edf7ddd3f937d5fcd6ff5a
+    pristine_git_object: 514ac8dae8b3d38c24ce03eb87b4069960d40158
   internal/sdk/models/shared/plansecuritytype.go:
     id: dfdbf70dd35c
     last_write_checksum: sha1:d072901271aaeb3173ecf62de5c0e67b0235852b
@@ -1913,8 +1913,8 @@ trackedFiles:
     pristine_git_object: 8cb4d9f94e6b7d133acc5e48a7fbcfcc61eab8cd
   internal/sdk/models/shared/servicev4.go:
     id: 02c134ec8b53
-    last_write_checksum: sha1:f299af44a0408647bc675372fce00463c0d83efd
-    pristine_git_object: 4aee8f7d29c1dc833d7bbbdf84a07f1385a9aea8
+    last_write_checksum: sha1:ebfd7a235de57afb22a46b57eb12e9f47815a7a2
+    pristine_git_object: 9cfac3ba88790225544703c8ca522933c19629bb
   internal/sdk/models/shared/sharedpolicygroupapitype.go:
     id: 46c2eacc7d77
     last_write_checksum: sha1:5625aebb0669a245fbf1421ddf439c1714ec98c8
@@ -1934,12 +1934,12 @@ trackedFiles:
     deleted: true
   internal/sdk/models/shared/stepv4.go:
     id: d2b48d84a43e
-    last_write_checksum: sha1:95c539911059ed3c85a483068cc77351c6b341cc
-    pristine_git_object: 7a638c59df61076b6f12081c68a6a08e7ef3ae27
+    last_write_checksum: sha1:13d2b455ec68acb85d5db70f4f5924fd9ef141ba
+    pristine_git_object: d9abd0b32a38ecac15e67ce74c211637fad157b6
   internal/sdk/models/shared/subscriptionconsumerconfiguration.go:
     id: 763235b27f61
-    last_write_checksum: sha1:8a5905e3033b5706d52a0a561eb099edc84bbec0
-    pristine_git_object: 60aab846afc010c65eaf800ffd3d8e48923e8ea0
+    last_write_checksum: sha1:cbe3b61e22f850063638ef8dd2807f86f8e6e821
+    pristine_git_object: d56fc754a2132304ddd25393a1fe9032cb294f46
   internal/sdk/models/shared/subscriptionlistener.go:
     id: 667f75529609
     last_write_checksum: sha1:ac215fc8b2e7238725bf7dc0998eb5ff2f569102
@@ -2822,7 +2822,7 @@ examples:
         query:
           dryRun: true
       requestBody:
-        application/json: {"hrid": "github-mcp-proxy", "entityId": "mcp-proxy.github", "name": "GitHub", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}, {"issuerUrl": "https://kc.example.com/realms/acme", "introspectionEndpoint": "/protocol/openid-connect/token/introspect", "introspectionEndpointMethod": "POST", "clientId": "gateway", "clientSecret": "secret://kubernetes/keycloak-gateway:client-secret", "name": "keycloak", "type": "OAUTH2_GENERIC"}], "plans": [{"name": "gold", "security": {"provider": "am", "scopes": ["repo:read"], "type": "OAUTH2"}, "flows": [{"name": "Gold rate limit", "enabled": true, "selectors": [{"methods": ["tools/call"], "type": "MCP"}], "request": [{"name": "Rate limit", "enabled": true, "policy": "rate-limit", "configuration": {"rate": {"limit": 100, "periodTime": 1, "periodTimeUnit": "MINUTES"}}}]}]}, {"name": "partners", "security": {"provider": "keycloak", "type": "OAUTH2"}}]}
+        application/json: {"hrid": "github-mcp-proxy", "entityId": "mcp-proxy.github", "name": "GitHub", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}, {"issuerUrl": "https://kc.example.com/realms/acme", "introspectionEndpoint": "/protocol/openid-connect/token/introspect", "introspectionEndpointMethod": "POST", "clientId": "gateway", "clientSecret": "secret://kubernetes/keycloak-gateway:client-secret", "userInfoEndpoint": "/userinfo", "name": "keycloak", "type": "OAUTH2_GENERIC"}], "plans": [{"name": "gold", "security": {"provider": "am", "scopes": ["repo:read"], "type": "OAUTH2"}, "flows": [{"name": "Gold rate limit", "enabled": true, "selectors": [{"methods": ["tools/call"], "type": "MCP"}], "request": [{"name": "Rate limit", "enabled": true, "policy": "rate-limit", "configuration": {"rate": {"limit": 100, "periodTime": 1, "periodTimeUnit": "MINUTES"}}}]}]}, {"name": "partners", "security": {"provider": "keycloak", "type": "OAUTH2"}}]}
       responses:
         "200":
           application/json: {"hrid": "github-mcp", "entityId": "mcp-proxy.github", "name": "GitHub", "description": "GitHub tools proxied through the gateway", "contextPath": "/mcp/github", "mode": "PROXY", "proxy": {"serverUrl": "https://api.githubcopilot.com/mcp/"}, "studio": {"tools": [{"server": "github-mcp", "tool": "create_issue", "alias": "gh_create_issue"}], "enableFGA": false}, "state": "STARTED", "flows": [{"name": "Tools ACL", "enabled": true, "selectors": [{"methods": ["tools/list", "tools/call"], "type": "MCP"}], "request": [{"name": "MCP ACL", "enabled": true, "policy": "mcp-acl", "configuration": {"authorizations": [{"authorizedFeatures": [{"type": "TOOLS", "methods": ["TOOLS_LIST", "TOOLS_CALL"], "patternType": "ANY"}]}]}}]}], "identityProviders": [{"name": "am", "type": "GRAVITEE_AM"}], "plans": [{"name": "gold", "security": {"source": "HEADER", "type": "API_KEY"}}]}
