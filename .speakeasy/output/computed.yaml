@@ -5961,6 +5961,7 @@ components:
             not carry an `authz-list-filter` step themselves, and the state reports the declared flows
             without it.
           x-speakeasy-param-computed: true
+          x-speakeasy-plan-modifiers: KeepStoredValue
       required:
         - tools
         - upstreamAuth
@@ -6307,6 +6308,7 @@ components:
                 cannot cut an agent at this plan. Unlike the rest of `security`, it changes in place on the
                 published plan, without closing it.
               x-speakeasy-param-computed: true
+              x-speakeasy-plan-modifiers: KeepStoredValue
             type:
               type: string
               description: Type of plan security
