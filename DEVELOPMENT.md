@@ -62,10 +62,10 @@ The default APIM build is defined in `hack/apim.yaml`, the AM build in `hack/am.
 apim:
   image:
     registry: graviteeio.azurecr.io
-    version: master-latest
+    version: 4.13.x-latest
   chart:
     registry: oci://graviteeio.azurecr.io/helm/apim3
-    version: 4.14.*
+    version: 4.13.*
 ```
 
 To change the default version for all local runs, edit these files directly.
