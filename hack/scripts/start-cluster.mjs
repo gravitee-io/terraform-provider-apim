@@ -178,14 +178,26 @@ async function checkUsers() {
   }
 }
 
+// AM can answer 401 to its admin for a while after gck sees it ready: wait for the token.
+async function amAdminToken() {
+  let token;
+  await waitFor("an AM admin token", async () => {
+    const resp = await fetch(`${AM_MAPI}/auth/token`, {
+      method: "POST",
+      headers: { Authorization: basic("admin", "adminadmin") },
+    });
+    const text = await resp.text();
+    if (resp.status !== 200) {
+      return `HTTP ${resp.status}: ${text}`;
+    }
+    token = JSON.parse(text).access_token;
+    return true;
+  });
+  return token;
+}
+
 async function seedAM() {
-  const { access_token: token } = await call(
-    "POST AM token",
-    "POST",
-    `${AM_MAPI}/auth/token`,
-    basic("admin", "adminadmin"),
-  );
-  const bearer = `Bearer ${token}`;
+  const bearer = `Bearer ${await amAdminToken()}`;
   const domains = `${AM_MAPI}/organizations/DEFAULT/environments/DEFAULT/domains`;
 
   const domain = await call("POST AM domain", "POST", domains, bearer, {
