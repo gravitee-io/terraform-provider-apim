@@ -59,6 +59,7 @@ const AM_BUILD = {
 const APIM_MAPI = "http://localhost:30083/management/organizations/DEFAULT";
 const AM_MAPI = "http://localhost:30093/management";
 const AM_GATEWAY = "http://localhost:30092";
+const AM_ADMIN = basic("admin", "adminadmin");
 
 // The DCR provider: a domain whose service client may register clients (scope dcr_admin).
 // APIM reaches it on the in-cluster service; AM builds every discovery URL from the request host.
@@ -184,14 +185,14 @@ async function amAdminToken() {
   await waitFor("an AM admin token", async () => {
     const resp = await fetch(`${AM_MAPI}/auth/token`, {
       method: "POST",
-      headers: { Authorization: basic("admin", "adminadmin") },
+      headers: { Authorization: AM_ADMIN },
     });
     const text = await resp.text();
     if (resp.status !== 200) {
       return `HTTP ${resp.status}: ${text}`;
     }
     token = JSON.parse(text).access_token;
-    return true;
+    return Boolean(token) || `no access_token in ${text}`;
   });
   return token;
 }
