@@ -62,7 +62,7 @@ The default APIM build is defined in `hack/apim.yaml`, the AM build in `hack/am.
 apim:
   image:
     registry: graviteeio.azurecr.io
-    version: master-latest
+    version: 4.14.x-latest
   chart:
     registry: oci://graviteeio.azurecr.io/helm/apim3
     version: 4.14.*
@@ -107,7 +107,7 @@ APIM_IMAGE_TAG=4.12.x-latest APIM_CHART_VERSION="4.12.*" make start-cluster
 Run the latest development build:
 
 ```bash
-APIM_IMAGE_TAG=master-latest APIM_CHART_VERSION="4.14.*" make start-cluster
+APIM_IMAGE_TAG=master-latest APIM_CHART_VERSION="4.15.*" make start-cluster
 ```
 
 ## Running Tests
