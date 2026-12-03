@@ -58,6 +58,18 @@ actions:
       required: ["type"]
   - target: $.components.schemas.AimMcpProxyNoUpstreamAuth.allOf[?@['$ref']]
     remove: true
+  - target: $.components.schemas.AimMcpProxyPassthroughUpstreamAuth.allOf[?@.type == 'object']
+    update:
+      properties:
+        type:
+          type: string
+          description: Type of upstream authentication
+          enum:
+            - PASSTHROUGH
+          default: PASSTHROUGH
+      required: ["type"]
+  - target: $.components.schemas.AimMcpProxyPassthroughUpstreamAuth.allOf[?@['$ref']]
+    remove: true
   - target: $.components.schemas.AimMcpProxyApiKeyUpstreamAuth.allOf[?@.type == 'object']
     update:
       properties:
@@ -119,6 +131,7 @@ actions:
     update:
       oneOf:
         - $ref: '#/components/schemas/AimMcpProxyNoUpstreamAuth'
+        - $ref: '#/components/schemas/AimMcpProxyPassthroughUpstreamAuth'
         - $ref: '#/components/schemas/AimMcpProxyApiKeyUpstreamAuth'
         - $ref: '#/components/schemas/AimMcpProxyBearerUpstreamAuth'
         - $ref: '#/components/schemas/AimMcpProxyBasicUpstreamAuth'

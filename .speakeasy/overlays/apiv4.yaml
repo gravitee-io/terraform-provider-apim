@@ -49,6 +49,11 @@ actions:
         - APIV4#read
         - APIV4#create#2
         - APIV4#update#2
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{hrid}"].get.parameters[?@['$ref'] == '#/components/parameters/hridContainsUUIDQueryParam' || @['$ref'] == '#/components/parameters/setHridHeaderParam']
+    description: >-
+      Already ignored by Terraform, but listed on the read that also serves as update#2: Speakeasy warns
+      they are missing from the create and get requests
+    remove: true
   - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{hrid}"].delete
     update:
       x-speakeasy-entity-operation: APIV4#delete

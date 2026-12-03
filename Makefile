@@ -3,13 +3,13 @@ APIM_PASSWORD ?= admin
 APIM_API1_USERNAME ?= api1
 APIM_API1_PASSWORD ?= api1
 APIM_SERVER_URL ?= http://localhost:30083/automation
-APIM_OAS_BRANCH=4.13.x
+APIM_OAS_BRANCH=4.14.x
 # Tag of gravitee-gamma-module-aim the AI Management fragment is taken from. Bumped by hand:
 # APIM master may pin an older aim than the one this provider is generated against.
-AIM_OAS_REF ?= 5.0.0-alpha.39
+AIM_OAS_REF ?= 6.0.0
 # Tag of gravitee-gamma-module-authz the AuthZ fragment is taken from. Bumped by hand, as
 # AIM_OAS_REF.
-AUTHZ_OAS_REF ?= 3.21.0
+AUTHZ_OAS_REF ?= 3.25.3
 
 .PHONY: speakeasy
 speakeasy: ## Run speakeasy generation with curated examples and docs
