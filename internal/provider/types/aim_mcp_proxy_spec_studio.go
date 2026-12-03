@@ -8,7 +8,8 @@ import (
 )
 
 type AimMcpProxySpecStudio struct {
-	EnableFGA    types.Bool                      `tfsdk:"enable_fga"`
-	Tools        []AimMcpProxyStudioTool         `tfsdk:"tools"`
-	UpstreamAuth []AimMcpProxyStudioUpstreamAuth `tfsdk:"upstream_auth"`
+	EnableFGA       types.Bool                      `tfsdk:"enable_fga"`
+	FilterToolsList types.Bool                      `tfsdk:"filter_tools_list"`
+	Tools           []AimMcpProxyStudioTool         `tfsdk:"tools"`
+	UpstreamAuth    []AimMcpProxyStudioUpstreamAuth `tfsdk:"upstream_auth"`
 }

@@ -19,6 +19,14 @@ const (
 func (e SharedPolicyGroupAPIType) ToPointer() *SharedPolicyGroupAPIType {
 	return &e
 }
+
+// SharedPolicyGroupAPITypeValues returns every known SharedPolicyGroupAPIType value in schema order.
+func SharedPolicyGroupAPITypeValues() []SharedPolicyGroupAPIType {
+	return []SharedPolicyGroupAPIType{
+		SharedPolicyGroupAPITypeProxy,
+		SharedPolicyGroupAPITypeMessage,
+	}
+}
 func (e *SharedPolicyGroupAPIType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

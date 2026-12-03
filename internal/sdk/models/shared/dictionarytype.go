@@ -19,6 +19,14 @@ const (
 func (e DictionaryType) ToPointer() *DictionaryType {
 	return &e
 }
+
+// DictionaryTypeValues returns every known DictionaryType value in schema order.
+func DictionaryTypeValues() []DictionaryType {
+	return []DictionaryType{
+		DictionaryTypeManual,
+		DictionaryTypeDynamic,
+	}
+}
 func (e *DictionaryType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

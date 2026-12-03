@@ -46,11 +46,12 @@ output "github_tools" {
 
 ### Required
 
-- `entity_id` (String) Stable catalog identity of the server, the name authorization policies reference: lowercase, dot-separated
-segments, first segment `mcp-server`. Validated, never repaired: an invalid value, or a value already used by
-another server of the environment, is rejected. Immutable once the server exists — declaring a different value
-is rejected rather than applied, since nothing re-points the policies naming the old one. Delete the server and
-declare it again to give it another identity.
+- `entity_id` (String) Stable catalog identity of the server: lowercase, dot-separated segments, first segment `mcp-server`.
+Policies name the server by the `authPolicyRef` the state derives from it. Validated, never repaired: an
+invalid value, or a value already used by another server of the environment, is rejected.
+Immutable once the server exists — declaring a different value is rejected rather than applied, since nothing
+re-points the policies naming the old reference. Delete the server and declare it again to give it another
+identity.
 - `hrid` (String) A unique human readable id identifying this resource. Requires replacement if changed.
 - `server_connection` (Attributes) How the platform reaches the upstream MCP server (see [below for nested schema](#nestedatt--server_connection))
 
@@ -62,6 +63,8 @@ declare it again to give it another identity.
 
 ### Read-Only
 
+- `auth_policy_ref` (String) What an authorization policy names the server by: its engine type and the slug of `entityId`, e.g.
+`MCPServer::"github"`. Derived from `entityId`; a spec carrying it is rejected.
 - `id` (String) Resource UUID
 - `last_synced_at` (String) When the server's tools, prompts and resources were last synced; a registered server has synced at least once
 - `prompts` (Attributes List) (see [below for nested schema](#nestedatt--prompts))
@@ -138,7 +141,7 @@ Optional:
 
 Read-Only:
 
-- `entity_id` (String) Composed entity id of the prompt, e.g. `mcp-prompt.github.summarize`
+- `entity_id` (String) Composed catalog identity of the prompt, e.g. `mcp-prompt.github.summarize`
 - `name` (String)
 
 
@@ -147,7 +150,7 @@ Read-Only:
 
 Read-Only:
 
-- `entity_id` (String) Composed entity id of the resource, e.g. `mcp-resource.github.readme`
+- `entity_id` (String) Composed catalog identity of the resource, e.g. `mcp-resource.github.readme`
 - `name` (String)
 - `uri` (String)
 
@@ -166,7 +169,9 @@ Read-Only:
 
 Read-Only:
 
-- `entity_id` (String) Composed entity id of the tool, the name an authorization policy references, e.g. `mcp-tool.github.create_issue`
+- `auth_policy_ref` (String) What an authorization policy names the tool by, e.g. `MCPTool::"github.create_issue"`: the resource the
+gateway checks on `tools/call` when a studio exposing the tool enables `enableFGA`, whatever its alias
+- `entity_id` (String) Composed catalog identity of the tool, e.g. `mcp-tool.github.create_issue`
 - `name` (String)
 
 ## Import

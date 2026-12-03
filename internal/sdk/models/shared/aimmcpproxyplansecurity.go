@@ -20,6 +20,13 @@ const (
 func (e AimMcpProxyPlanSecurityTypeOauth2) ToPointer() *AimMcpProxyPlanSecurityTypeOauth2 {
 	return &e
 }
+
+// AimMcpProxyPlanSecurityTypeOauth2Values returns every known AimMcpProxyPlanSecurityTypeOauth2 value in schema order.
+func AimMcpProxyPlanSecurityTypeOauth2Values() []AimMcpProxyPlanSecurityTypeOauth2 {
+	return []AimMcpProxyPlanSecurityTypeOauth2{
+		AimMcpProxyPlanSecurityTypeOauth2Oauth2,
+	}
+}
 func (e *AimMcpProxyPlanSecurityTypeOauth2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,12 @@ type AimMcpProxyOAuth2PlanSecurity struct {
 	// scopes cannot be registered on the domain and are rejected.
 	//
 	Scopes []string `json:"scopes,omitempty"`
+	// Accept only tokens of clients holding an accepted subscription to this plan. Off, any valid
+	// token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,
+	// cannot cut an agent at this plan. Unlike the rest of `security`, it changes in place on the
+	// published plan, without closing it.
+	//
+	RequireSubscription *bool `default:"false" json:"requireSubscription"`
 	// Type of plan security
 	Type *AimMcpProxyPlanSecurityTypeOauth2 `default:"OAUTH2" json:"type"`
 }
@@ -73,6 +86,13 @@ func (a *AimMcpProxyOAuth2PlanSecurity) GetScopes() []string {
 	return a.Scopes
 }
 
+func (a *AimMcpProxyOAuth2PlanSecurity) GetRequireSubscription() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.RequireSubscription
+}
+
 func (a *AimMcpProxyOAuth2PlanSecurity) GetType() *AimMcpProxyPlanSecurityTypeOauth2 {
 	if a == nil {
 		return nil
@@ -94,6 +114,15 @@ const (
 
 func (e Source) ToPointer() *Source {
 	return &e
+}
+
+// SourceValues returns every known Source value in schema order.
+func SourceValues() []Source {
+	return []Source{
+		SourceHeader,
+		SourceBearer,
+		SourceQueryParameter,
+	}
 }
 func (e *Source) UnmarshalJSON(data []byte) error {
 	var v string
@@ -122,6 +151,13 @@ const (
 
 func (e AimMcpProxyPlanSecurityTypeAPIKey) ToPointer() *AimMcpProxyPlanSecurityTypeAPIKey {
 	return &e
+}
+
+// AimMcpProxyPlanSecurityTypeAPIKeyValues returns every known AimMcpProxyPlanSecurityTypeAPIKey value in schema order.
+func AimMcpProxyPlanSecurityTypeAPIKeyValues() []AimMcpProxyPlanSecurityTypeAPIKey {
+	return []AimMcpProxyPlanSecurityTypeAPIKey{
+		AimMcpProxyPlanSecurityTypeAPIKeyAPIKey,
+	}
 }
 func (e *AimMcpProxyPlanSecurityTypeAPIKey) UnmarshalJSON(data []byte) error {
 	var v string
@@ -197,6 +233,13 @@ const (
 
 func (e TypeKeyLess) ToPointer() *TypeKeyLess {
 	return &e
+}
+
+// TypeKeyLessValues returns every known TypeKeyLess value in schema order.
+func TypeKeyLessValues() []TypeKeyLess {
+	return []TypeKeyLess{
+		TypeKeyLessKeyLess,
+	}
 }
 func (e *TypeKeyLess) UnmarshalJSON(data []byte) error {
 	var v string

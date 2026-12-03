@@ -21,6 +21,16 @@ const (
 func (e ListenerType) ToPointer() *ListenerType {
 	return &e
 }
+
+// ListenerTypeValues returns every known ListenerType value in schema order.
+func ListenerTypeValues() []ListenerType {
+	return []ListenerType{
+		ListenerTypeHTTP,
+		ListenerTypeSubscription,
+		ListenerTypeTCP,
+		ListenerTypeKafka,
+	}
+}
 func (e *ListenerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

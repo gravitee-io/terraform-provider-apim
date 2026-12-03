@@ -22,6 +22,16 @@ const (
 func (e ChannelSelectorType) ToPointer() *ChannelSelectorType {
 	return &e
 }
+
+// ChannelSelectorTypeValues returns every known ChannelSelectorType value in schema order.
+func ChannelSelectorTypeValues() []ChannelSelectorType {
+	return []ChannelSelectorType{
+		ChannelSelectorTypeHTTP,
+		ChannelSelectorTypeChannel,
+		ChannelSelectorTypeCondition,
+		ChannelSelectorTypeMcp,
+	}
+}
 func (e *ChannelSelectorType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -52,6 +62,14 @@ const (
 
 func (e Operation) ToPointer() *Operation {
 	return &e
+}
+
+// OperationValues returns every known Operation value in schema order.
+func OperationValues() []Operation {
+	return []Operation{
+		OperationPublish,
+		OperationSubscribe,
+	}
 }
 func (e *Operation) UnmarshalJSON(data []byte) error {
 	var v string

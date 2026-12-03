@@ -20,6 +20,14 @@ const (
 func (e PlanValidation) ToPointer() *PlanValidation {
 	return &e
 }
+
+// PlanValidationValues returns every known PlanValidation value in schema order.
+func PlanValidationValues() []PlanValidation {
+	return []PlanValidation{
+		PlanValidationAuto,
+		PlanValidationManual,
+	}
+}
 func (e *PlanValidation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -48,12 +48,15 @@ func newMCPProxies(rootSDK *GraviteeApim, sdkConfig config.SDKConfiguration, hoo
 // the proxy does not have is created and published, a plan the proxy holds in staging is published, a plan
 // the declaration no longer carries is closed — closing terminates its subscriptions — and a deprecated plan
 // is rejected, as APIM cannot publish it again. `entityId` is fixed at creation, and a plan cannot be changed
-// in place under the same name: declaring a different value is rejected rather than applied. The upstream
-// server is not contacted — the gateway reaches it at runtime.
+// in place under the same name: declaring a different value is rejected rather than applied. The one
+// exception is an OAUTH2 plan's `requireSubscription`, which is written on the published plan in place,
+// keeping the plan and its subscriptions. The upstream server is not contacted — the gateway reaches it at
+// runtime.
 // A `STUDIO` (`mode: STUDIO`) is declared from servers registered under `catalog/mcp-servers`: `studio.tools`
 // names each tool by its server's HRID and runtime name, converges as a set and replaces the studio's tool
 // surface when it changes; `studio.upstreamAuth` converges per server; `studio.enableFGA` inserts or removes
-// the platform's authorization flow. `mode` is fixed at creation.
+// the platform's authorization flow, and `studio.filterToolsList` its tools list filter. `mode` is fixed at
+// creation.
 // Findings that prevent the apply are reported in `errors.severe` with a `400`, and nothing is persisted or
 // destroyed. A dry run performs the same checks. A start or a deploy the gateway side refuses answers `500`
 // with the technical code `gamma.mcp.lifecycle.failed`: the declaration is stored and the next apply retries,

@@ -286,6 +286,7 @@ func (r *McpProxyResourceModel) RefreshFromSharedAimMcpProxyState(ctx context.Co
 			if plansItem.Security.AimMcpProxyOAuth2PlanSecurity != nil {
 				plans.Security.Oauth2 = &tfTypes.AimMcpProxyOAuth2PlanSecurity{}
 				plans.Security.Oauth2.Provider = types.StringValue(plansItem.Security.AimMcpProxyOAuth2PlanSecurity.Provider)
+				plans.Security.Oauth2.RequireSubscription = types.BoolPointerValue(plansItem.Security.AimMcpProxyOAuth2PlanSecurity.RequireSubscription)
 				plans.Security.Oauth2.Scopes = make([]types.String, 0, len(plansItem.Security.AimMcpProxyOAuth2PlanSecurity.Scopes))
 				for _, v := range plansItem.Security.AimMcpProxyOAuth2PlanSecurity.Scopes {
 					plans.Security.Oauth2.Scopes = append(plans.Security.Oauth2.Scopes, types.StringValue(v))
@@ -320,6 +321,7 @@ func (r *McpProxyResourceModel) RefreshFromSharedAimMcpProxyState(ctx context.Co
 			studioPriorData := r.Studio
 			r.Studio = &tfTypes.AimMcpProxySpecStudio{}
 			r.Studio.EnableFGA = types.BoolPointerValue(resp.Studio.EnableFGA)
+			r.Studio.FilterToolsList = types.BoolPointerValue(resp.Studio.FilterToolsList)
 			r.Studio.Tools = []tfTypes.AimMcpProxyStudioTool{}
 
 			for _, toolsItem := range resp.Studio.Tools {
@@ -335,6 +337,19 @@ func (r *McpProxyResourceModel) RefreshFromSharedAimMcpProxyState(ctx context.Co
 			if studioPriorData != nil {
 				r.Studio.UpstreamAuth = studioPriorData.UpstreamAuth
 			}
+		}
+		r.Tools = []tfTypes.AimMcpProxyToolStatus{}
+
+		for _, toolsItem1 := range resp.Tools {
+			var tools1 tfTypes.AimMcpProxyToolStatus
+
+			tools1.Alias = types.StringPointerValue(toolsItem1.Alias)
+			tools1.AuthPolicyRef = types.StringPointerValue(toolsItem1.AuthPolicyRef)
+			tools1.EntityID = types.StringPointerValue(toolsItem1.EntityID)
+			tools1.Server = types.StringPointerValue(toolsItem1.Server)
+			tools1.Tool = types.StringPointerValue(toolsItem1.Tool)
+
+			r.Tools = append(r.Tools, tools1)
 		}
 	}
 
@@ -472,6 +487,23 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 					AimMcpProxySpecAimMcpProxyNoUpstreamAuth: aimMcpProxySpecAimMcpProxyNoUpstreamAuth,
 				}
 			}
+			var aimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth *shared.AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth
+			if r.Proxy.UpstreamAuth.Passthrough != nil {
+				typeVar1 := new(shared.AimMcpProxySpecTypePassthrough)
+				if !r.Proxy.UpstreamAuth.Passthrough.Type.IsUnknown() && !r.Proxy.UpstreamAuth.Passthrough.Type.IsNull() {
+					*typeVar1 = shared.AimMcpProxySpecTypePassthrough(r.Proxy.UpstreamAuth.Passthrough.Type.ValueString())
+				} else {
+					typeVar1 = nil
+				}
+				aimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth = &shared.AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth{
+					Type: typeVar1,
+				}
+			}
+			if aimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth != nil {
+				upstreamAuth = &shared.UpstreamAuth{
+					AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth: aimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth,
+				}
+			}
 			var aimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth *shared.AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth
 			if r.Proxy.UpstreamAuth.APIKey != nil {
 				var apiKeyHeader string
@@ -480,16 +512,16 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				var apiKey string
 				apiKey = r.Proxy.UpstreamAuth.APIKey.APIKey.ValueString()
 
-				typeVar1 := new(shared.AimMcpProxySpecTypeAPIKey)
+				typeVar2 := new(shared.AimMcpProxySpecTypeAPIKey)
 				if !r.Proxy.UpstreamAuth.APIKey.Type.IsUnknown() && !r.Proxy.UpstreamAuth.APIKey.Type.IsNull() {
-					*typeVar1 = shared.AimMcpProxySpecTypeAPIKey(r.Proxy.UpstreamAuth.APIKey.Type.ValueString())
+					*typeVar2 = shared.AimMcpProxySpecTypeAPIKey(r.Proxy.UpstreamAuth.APIKey.Type.ValueString())
 				} else {
-					typeVar1 = nil
+					typeVar2 = nil
 				}
 				aimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth = &shared.AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth{
 					APIKeyHeader: apiKeyHeader,
 					APIKey:       apiKey,
-					Type:         typeVar1,
+					Type:         typeVar2,
 				}
 			}
 			if aimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth != nil {
@@ -502,15 +534,15 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				var token string
 				token = r.Proxy.UpstreamAuth.Bearer.Token.ValueString()
 
-				typeVar2 := new(shared.AimMcpProxySpecTypeBearer)
+				typeVar3 := new(shared.AimMcpProxySpecTypeBearer)
 				if !r.Proxy.UpstreamAuth.Bearer.Type.IsUnknown() && !r.Proxy.UpstreamAuth.Bearer.Type.IsNull() {
-					*typeVar2 = shared.AimMcpProxySpecTypeBearer(r.Proxy.UpstreamAuth.Bearer.Type.ValueString())
+					*typeVar3 = shared.AimMcpProxySpecTypeBearer(r.Proxy.UpstreamAuth.Bearer.Type.ValueString())
 				} else {
-					typeVar2 = nil
+					typeVar3 = nil
 				}
 				aimMcpProxySpecAimMcpProxyBearerUpstreamAuth = &shared.AimMcpProxySpecAimMcpProxyBearerUpstreamAuth{
 					Token: token,
-					Type:  typeVar2,
+					Type:  typeVar3,
 				}
 			}
 			if aimMcpProxySpecAimMcpProxyBearerUpstreamAuth != nil {
@@ -526,16 +558,16 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				var password string
 				password = r.Proxy.UpstreamAuth.Basic.Password.ValueString()
 
-				typeVar3 := new(shared.AimMcpProxySpecTypeBasic)
+				typeVar4 := new(shared.AimMcpProxySpecTypeBasic)
 				if !r.Proxy.UpstreamAuth.Basic.Type.IsUnknown() && !r.Proxy.UpstreamAuth.Basic.Type.IsNull() {
-					*typeVar3 = shared.AimMcpProxySpecTypeBasic(r.Proxy.UpstreamAuth.Basic.Type.ValueString())
+					*typeVar4 = shared.AimMcpProxySpecTypeBasic(r.Proxy.UpstreamAuth.Basic.Type.ValueString())
 				} else {
-					typeVar3 = nil
+					typeVar4 = nil
 				}
 				aimMcpProxySpecAimMcpProxyBasicUpstreamAuth = &shared.AimMcpProxySpecAimMcpProxyBasicUpstreamAuth{
 					Username: username,
 					Password: password,
-					Type:     typeVar3,
+					Type:     typeVar4,
 				}
 			}
 			if aimMcpProxySpecAimMcpProxyBasicUpstreamAuth != nil {
@@ -561,11 +593,11 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				for scopesIndex := range r.Proxy.UpstreamAuth.Oauth2.Scopes {
 					scopes = append(scopes, r.Proxy.UpstreamAuth.Oauth2.Scopes[scopesIndex].ValueString())
 				}
-				typeVar4 := new(shared.AimMcpProxySpecTypeOauth2)
+				typeVar5 := new(shared.AimMcpProxySpecTypeOauth2)
 				if !r.Proxy.UpstreamAuth.Oauth2.Type.IsUnknown() && !r.Proxy.UpstreamAuth.Oauth2.Type.IsNull() {
-					*typeVar4 = shared.AimMcpProxySpecTypeOauth2(r.Proxy.UpstreamAuth.Oauth2.Type.ValueString())
+					*typeVar5 = shared.AimMcpProxySpecTypeOauth2(r.Proxy.UpstreamAuth.Oauth2.Type.ValueString())
 				} else {
-					typeVar4 = nil
+					typeVar5 = nil
 				}
 				aimMcpProxySpecAimMcpProxyOAuth2UpstreamAuth = &shared.AimMcpProxySpecAimMcpProxyOAuth2UpstreamAuth{
 					AuthorizeURL: authorizeURL,
@@ -573,7 +605,7 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 					ClientID:     clientID,
 					ClientSecret: clientSecret,
 					Scopes:       scopes,
-					Type:         typeVar4,
+					Type:         typeVar5,
 				}
 			}
 			if aimMcpProxySpecAimMcpProxyOAuth2UpstreamAuth != nil {
@@ -617,19 +649,36 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 			var auth shared.AimMcpProxyUpstreamAuth
 			var aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth *shared.AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth
 			if r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.None != nil {
-				typeVar5 := new(shared.AimMcpProxyUpstreamAuthTypeNone)
+				typeVar6 := new(shared.AimMcpProxyUpstreamAuthTypeNone)
 				if !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.None.Type.IsUnknown() && !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.None.Type.IsNull() {
-					*typeVar5 = shared.AimMcpProxyUpstreamAuthTypeNone(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.None.Type.ValueString())
+					*typeVar6 = shared.AimMcpProxyUpstreamAuthTypeNone(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.None.Type.ValueString())
 				} else {
-					typeVar5 = nil
+					typeVar6 = nil
 				}
 				aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth = &shared.AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth{
-					Type: typeVar5,
+					Type: typeVar6,
 				}
 			}
 			if aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth != nil {
 				auth = shared.AimMcpProxyUpstreamAuth{
 					AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth: aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth,
+				}
+			}
+			var aimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth *shared.AimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth
+			if r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Passthrough != nil {
+				typeVar7 := new(shared.AimMcpProxyUpstreamAuthTypePassthrough)
+				if !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Passthrough.Type.IsUnknown() && !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Passthrough.Type.IsNull() {
+					*typeVar7 = shared.AimMcpProxyUpstreamAuthTypePassthrough(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Passthrough.Type.ValueString())
+				} else {
+					typeVar7 = nil
+				}
+				aimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth = &shared.AimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth{
+					Type: typeVar7,
+				}
+			}
+			if aimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth != nil {
+				auth = shared.AimMcpProxyUpstreamAuth{
+					AimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth: aimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth,
 				}
 			}
 			var aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth *shared.AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth
@@ -640,16 +689,16 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				var apiKey1 string
 				apiKey1 = r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.APIKey.APIKey.ValueString()
 
-				typeVar6 := new(shared.AimMcpProxyUpstreamAuthTypeAPIKey)
+				typeVar8 := new(shared.AimMcpProxyUpstreamAuthTypeAPIKey)
 				if !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.APIKey.Type.IsUnknown() && !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.APIKey.Type.IsNull() {
-					*typeVar6 = shared.AimMcpProxyUpstreamAuthTypeAPIKey(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.APIKey.Type.ValueString())
+					*typeVar8 = shared.AimMcpProxyUpstreamAuthTypeAPIKey(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.APIKey.Type.ValueString())
 				} else {
-					typeVar6 = nil
+					typeVar8 = nil
 				}
 				aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth = &shared.AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth{
 					APIKeyHeader: apiKeyHeader1,
 					APIKey:       apiKey1,
-					Type:         typeVar6,
+					Type:         typeVar8,
 				}
 			}
 			if aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth != nil {
@@ -662,15 +711,15 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				var token1 string
 				token1 = r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Bearer.Token.ValueString()
 
-				typeVar7 := new(shared.AimMcpProxyUpstreamAuthTypeBearer)
+				typeVar9 := new(shared.AimMcpProxyUpstreamAuthTypeBearer)
 				if !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Bearer.Type.IsUnknown() && !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Bearer.Type.IsNull() {
-					*typeVar7 = shared.AimMcpProxyUpstreamAuthTypeBearer(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Bearer.Type.ValueString())
+					*typeVar9 = shared.AimMcpProxyUpstreamAuthTypeBearer(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Bearer.Type.ValueString())
 				} else {
-					typeVar7 = nil
+					typeVar9 = nil
 				}
 				aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth = &shared.AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth{
 					Token: token1,
-					Type:  typeVar7,
+					Type:  typeVar9,
 				}
 			}
 			if aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth != nil {
@@ -686,16 +735,16 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				var password1 string
 				password1 = r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Basic.Password.ValueString()
 
-				typeVar8 := new(shared.AimMcpProxyUpstreamAuthTypeBasic)
+				typeVar10 := new(shared.AimMcpProxyUpstreamAuthTypeBasic)
 				if !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Basic.Type.IsUnknown() && !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Basic.Type.IsNull() {
-					*typeVar8 = shared.AimMcpProxyUpstreamAuthTypeBasic(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Basic.Type.ValueString())
+					*typeVar10 = shared.AimMcpProxyUpstreamAuthTypeBasic(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Basic.Type.ValueString())
 				} else {
-					typeVar8 = nil
+					typeVar10 = nil
 				}
 				aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth = &shared.AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth{
 					Username: username1,
 					Password: password1,
-					Type:     typeVar8,
+					Type:     typeVar10,
 				}
 			}
 			if aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth != nil {
@@ -721,11 +770,11 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				for scopesIndex1 := range r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Oauth2.Scopes {
 					scopes1 = append(scopes1, r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Oauth2.Scopes[scopesIndex1].ValueString())
 				}
-				typeVar9 := new(shared.AimMcpProxyUpstreamAuthTypeOauth2)
+				typeVar11 := new(shared.AimMcpProxyUpstreamAuthTypeOauth2)
 				if !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Oauth2.Type.IsUnknown() && !r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Oauth2.Type.IsNull() {
-					*typeVar9 = shared.AimMcpProxyUpstreamAuthTypeOauth2(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Oauth2.Type.ValueString())
+					*typeVar11 = shared.AimMcpProxyUpstreamAuthTypeOauth2(r.Studio.UpstreamAuth[upstreamAuthIndex].Auth.Oauth2.Type.ValueString())
 				} else {
-					typeVar9 = nil
+					typeVar11 = nil
 				}
 				aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth = &shared.AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth{
 					AuthorizeURL: authorizeUrl1,
@@ -733,7 +782,7 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 					ClientID:     clientId1,
 					ClientSecret: clientSecret1,
 					Scopes:       scopes1,
-					Type:         typeVar9,
+					Type:         typeVar11,
 				}
 			}
 			if aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth != nil {
@@ -752,10 +801,17 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 		} else {
 			enableFGA = nil
 		}
+		filterToolsList := new(bool)
+		if !r.Studio.FilterToolsList.IsUnknown() && !r.Studio.FilterToolsList.IsNull() {
+			*filterToolsList = r.Studio.FilterToolsList.ValueBool()
+		} else {
+			filterToolsList = nil
+		}
 		studio = &shared.AimMcpProxySpecStudio{
-			Tools:        tools,
-			UpstreamAuth: upstreamAuth1,
-			EnableFGA:    enableFGA,
+			Tools:           tools,
+			UpstreamAuth:    upstreamAuth1,
+			EnableFGA:       enableFGA,
+			FilterToolsList: filterToolsList,
 		}
 	}
 	state := new(shared.AimMcpProxyLifecycleState)
@@ -801,15 +857,15 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				for methodsIndex := range r.Flows[flowsIndex].Selectors[selectorsItem].Mcp.Methods {
 					methods = append(methods, r.Flows[flowsIndex].Selectors[selectorsItem].Mcp.Methods[methodsIndex].ValueString())
 				}
-				typeVar10 := new(shared.TypeMcp)
+				typeVar12 := new(shared.TypeMcp)
 				if !r.Flows[flowsIndex].Selectors[selectorsItem].Mcp.Type.IsUnknown() && !r.Flows[flowsIndex].Selectors[selectorsItem].Mcp.Type.IsNull() {
-					*typeVar10 = shared.TypeMcp(r.Flows[flowsIndex].Selectors[selectorsItem].Mcp.Type.ValueString())
+					*typeVar12 = shared.TypeMcp(r.Flows[flowsIndex].Selectors[selectorsItem].Mcp.Type.ValueString())
 				} else {
-					typeVar10 = nil
+					typeVar12 = nil
 				}
 				aimMcpProxyFlowSelectorTrue := shared.AimMcpProxyFlowSelectorTrue{
 					Methods: methods,
-					Type:    typeVar10,
+					Type:    typeVar12,
 				}
 				selectors = append(selectors, shared.AimMcpProxyFlowSelector{
 					AimMcpProxyFlowSelectorTrue: &aimMcpProxyFlowSelectorTrue,
@@ -819,15 +875,15 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				var condition string
 				condition = r.Flows[flowsIndex].Selectors[selectorsItem].Condition.Condition.ValueString()
 
-				typeVar11 := new(shared.TypeCondition)
+				typeVar13 := new(shared.TypeCondition)
 				if !r.Flows[flowsIndex].Selectors[selectorsItem].Condition.Type.IsUnknown() && !r.Flows[flowsIndex].Selectors[selectorsItem].Condition.Type.IsNull() {
-					*typeVar11 = shared.TypeCondition(r.Flows[flowsIndex].Selectors[selectorsItem].Condition.Type.ValueString())
+					*typeVar13 = shared.TypeCondition(r.Flows[flowsIndex].Selectors[selectorsItem].Condition.Type.ValueString())
 				} else {
-					typeVar11 = nil
+					typeVar13 = nil
 				}
 				mcp := shared.Mcp{
 					Condition: condition,
-					Type:      typeVar11,
+					Type:      typeVar13,
 				}
 				selectors = append(selectors, shared.AimMcpProxyFlowSelector{
 					Mcp: &mcp,
@@ -931,15 +987,15 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 			var name4 string
 			name4 = r.IdentityProviders[identityProvidersItem].GraviteeAm.Name.ValueString()
 
-			typeVar12 := new(shared.TypeGraviteeAm)
+			typeVar14 := new(shared.TypeGraviteeAm)
 			if !r.IdentityProviders[identityProvidersItem].GraviteeAm.Type.IsUnknown() && !r.IdentityProviders[identityProvidersItem].GraviteeAm.Type.IsNull() {
-				*typeVar12 = shared.TypeGraviteeAm(r.IdentityProviders[identityProvidersItem].GraviteeAm.Type.ValueString())
+				*typeVar14 = shared.TypeGraviteeAm(r.IdentityProviders[identityProvidersItem].GraviteeAm.Type.ValueString())
 			} else {
-				typeVar12 = nil
+				typeVar14 = nil
 			}
 			aimMcpProxyIdentityProviderTrue := shared.AimMcpProxyIdentityProviderTrue{
 				Name: name4,
-				Type: typeVar12,
+				Type: typeVar14,
 			}
 			identityProviders = append(identityProviders, shared.AimMcpProxyIdentityProvider{
 				AimMcpProxyIdentityProviderTrue: &aimMcpProxyIdentityProviderTrue,
@@ -974,11 +1030,11 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 			var name5 string
 			name5 = r.IdentityProviders[identityProvidersItem].Oauth2Generic.Name.ValueString()
 
-			typeVar13 := new(shared.TypeOauth2Generic)
+			typeVar15 := new(shared.TypeOauth2Generic)
 			if !r.IdentityProviders[identityProvidersItem].Oauth2Generic.Type.IsUnknown() && !r.IdentityProviders[identityProvidersItem].Oauth2Generic.Type.IsNull() {
-				*typeVar13 = shared.TypeOauth2Generic(r.IdentityProviders[identityProvidersItem].Oauth2Generic.Type.ValueString())
+				*typeVar15 = shared.TypeOauth2Generic(r.IdentityProviders[identityProvidersItem].Oauth2Generic.Type.ValueString())
 			} else {
-				typeVar13 = nil
+				typeVar15 = nil
 			}
 			graviteeAm := shared.GraviteeAm{
 				IssuerURL:                   issuerURL,
@@ -988,7 +1044,7 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 				ClientSecret:                clientSecret2,
 				UserInfoEndpoint:            userInfoEndpoint,
 				Name:                        name5,
-				Type:                        typeVar13,
+				Type:                        typeVar15,
 			}
 			identityProviders = append(identityProviders, shared.AimMcpProxyIdentityProvider{
 				GraviteeAm: &graviteeAm,
@@ -1004,17 +1060,17 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 			var name6 string
 			name6 = r.IdentityProviders[identityProvidersItem].Oauth2Auth0.Name.ValueString()
 
-			typeVar14 := new(shared.TypeOauth2Auth0)
+			typeVar16 := new(shared.TypeOauth2Auth0)
 			if !r.IdentityProviders[identityProvidersItem].Oauth2Auth0.Type.IsUnknown() && !r.IdentityProviders[identityProvidersItem].Oauth2Auth0.Type.IsNull() {
-				*typeVar14 = shared.TypeOauth2Auth0(r.IdentityProviders[identityProvidersItem].Oauth2Auth0.Type.ValueString())
+				*typeVar16 = shared.TypeOauth2Auth0(r.IdentityProviders[identityProvidersItem].Oauth2Auth0.Type.ValueString())
 			} else {
-				typeVar14 = nil
+				typeVar16 = nil
 			}
 			oauth2Generic := shared.Oauth2Generic{
 				Domain:   domain,
 				Audience: audience,
 				Name:     name6,
-				Type:     typeVar14,
+				Type:     typeVar16,
 			}
 			identityProviders = append(identityProviders, shared.AimMcpProxyIdentityProvider{
 				Oauth2Generic: &oauth2Generic,
@@ -1029,14 +1085,14 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 		var security shared.AimMcpProxyPlanSecurity
 		var aimMcpProxyKeyLessPlanSecurity *shared.AimMcpProxyKeyLessPlanSecurity
 		if r.Plans[plansIndex].Security.KeyLess != nil {
-			typeVar15 := new(shared.TypeKeyLess)
+			typeVar17 := new(shared.TypeKeyLess)
 			if !r.Plans[plansIndex].Security.KeyLess.Type.IsUnknown() && !r.Plans[plansIndex].Security.KeyLess.Type.IsNull() {
-				*typeVar15 = shared.TypeKeyLess(r.Plans[plansIndex].Security.KeyLess.Type.ValueString())
+				*typeVar17 = shared.TypeKeyLess(r.Plans[plansIndex].Security.KeyLess.Type.ValueString())
 			} else {
-				typeVar15 = nil
+				typeVar17 = nil
 			}
 			aimMcpProxyKeyLessPlanSecurity = &shared.AimMcpProxyKeyLessPlanSecurity{
-				Type: typeVar15,
+				Type: typeVar17,
 			}
 		}
 		if aimMcpProxyKeyLessPlanSecurity != nil {
@@ -1059,17 +1115,17 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 			} else {
 				propagateAPIKey = nil
 			}
-			typeVar16 := new(shared.AimMcpProxyPlanSecurityTypeAPIKey)
+			typeVar18 := new(shared.AimMcpProxyPlanSecurityTypeAPIKey)
 			if !r.Plans[plansIndex].Security.APIKey.Type.IsUnknown() && !r.Plans[plansIndex].Security.APIKey.Type.IsNull() {
-				*typeVar16 = shared.AimMcpProxyPlanSecurityTypeAPIKey(r.Plans[plansIndex].Security.APIKey.Type.ValueString())
+				*typeVar18 = shared.AimMcpProxyPlanSecurityTypeAPIKey(r.Plans[plansIndex].Security.APIKey.Type.ValueString())
 			} else {
-				typeVar16 = nil
+				typeVar18 = nil
 			}
 			aimMcpProxyAPIKeyPlanSecurity = &shared.AimMcpProxyAPIKeyPlanSecurity{
 				Source:          source,
 				APIKeyHeader:    apiKeyHeader2,
 				PropagateAPIKey: propagateAPIKey,
-				Type:            typeVar16,
+				Type:            typeVar18,
 			}
 		}
 		if aimMcpProxyAPIKeyPlanSecurity != nil {
@@ -1086,16 +1142,23 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 			for scopesIndex2 := range r.Plans[plansIndex].Security.Oauth2.Scopes {
 				scopes2 = append(scopes2, r.Plans[plansIndex].Security.Oauth2.Scopes[scopesIndex2].ValueString())
 			}
-			typeVar17 := new(shared.AimMcpProxyPlanSecurityTypeOauth2)
-			if !r.Plans[plansIndex].Security.Oauth2.Type.IsUnknown() && !r.Plans[plansIndex].Security.Oauth2.Type.IsNull() {
-				*typeVar17 = shared.AimMcpProxyPlanSecurityTypeOauth2(r.Plans[plansIndex].Security.Oauth2.Type.ValueString())
+			requireSubscription := new(bool)
+			if !r.Plans[plansIndex].Security.Oauth2.RequireSubscription.IsUnknown() && !r.Plans[plansIndex].Security.Oauth2.RequireSubscription.IsNull() {
+				*requireSubscription = r.Plans[plansIndex].Security.Oauth2.RequireSubscription.ValueBool()
 			} else {
-				typeVar17 = nil
+				requireSubscription = nil
+			}
+			typeVar19 := new(shared.AimMcpProxyPlanSecurityTypeOauth2)
+			if !r.Plans[plansIndex].Security.Oauth2.Type.IsUnknown() && !r.Plans[plansIndex].Security.Oauth2.Type.IsNull() {
+				*typeVar19 = shared.AimMcpProxyPlanSecurityTypeOauth2(r.Plans[plansIndex].Security.Oauth2.Type.ValueString())
+			} else {
+				typeVar19 = nil
 			}
 			aimMcpProxyOAuth2PlanSecurity = &shared.AimMcpProxyOAuth2PlanSecurity{
-				Provider: provider,
-				Scopes:   scopes2,
-				Type:     typeVar17,
+				Provider:            provider,
+				Scopes:              scopes2,
+				RequireSubscription: requireSubscription,
+				Type:                typeVar19,
 			}
 		}
 		if aimMcpProxyOAuth2PlanSecurity != nil {
@@ -1121,15 +1184,15 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 					for methodsIndex1 := range r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Mcp.Methods {
 						methods1 = append(methods1, r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Mcp.Methods[methodsIndex1].ValueString())
 					}
-					typeVar18 := new(shared.TypeMcp)
+					typeVar20 := new(shared.TypeMcp)
 					if !r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Mcp.Type.IsUnknown() && !r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Mcp.Type.IsNull() {
-						*typeVar18 = shared.TypeMcp(r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Mcp.Type.ValueString())
+						*typeVar20 = shared.TypeMcp(r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Mcp.Type.ValueString())
 					} else {
-						typeVar18 = nil
+						typeVar20 = nil
 					}
 					aimMcpProxyFlowSelectorTrue1 := shared.AimMcpProxyFlowSelectorTrue{
 						Methods: methods1,
-						Type:    typeVar18,
+						Type:    typeVar20,
 					}
 					selectors1 = append(selectors1, shared.AimMcpProxyFlowSelector{
 						AimMcpProxyFlowSelectorTrue: &aimMcpProxyFlowSelectorTrue1,
@@ -1139,15 +1202,15 @@ func (r *McpProxyResourceModel) ToSharedAimMcpProxySpec(ctx context.Context) (*s
 					var condition3 string
 					condition3 = r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Condition.Condition.ValueString()
 
-					typeVar19 := new(shared.TypeCondition)
+					typeVar21 := new(shared.TypeCondition)
 					if !r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Condition.Type.IsUnknown() && !r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Condition.Type.IsNull() {
-						*typeVar19 = shared.TypeCondition(r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Condition.Type.ValueString())
+						*typeVar21 = shared.TypeCondition(r.Plans[plansIndex].Flows[flowsIndex1].Selectors[selectorsItem1].Condition.Type.ValueString())
 					} else {
-						typeVar19 = nil
+						typeVar21 = nil
 					}
 					mcp1 := shared.Mcp{
 						Condition: condition3,
-						Type:      typeVar19,
+						Type:      typeVar21,
 					}
 					selectors1 = append(selectors1, shared.AimMcpProxyFlowSelector{
 						Mcp: &mcp1,

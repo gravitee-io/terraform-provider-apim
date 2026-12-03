@@ -19,6 +19,14 @@ const (
 func (e PlanMode) ToPointer() *PlanMode {
 	return &e
 }
+
+// PlanModeValues returns every known PlanMode value in schema order.
+func PlanModeValues() []PlanMode {
+	return []PlanMode{
+		PlanModeStandard,
+		PlanModePush,
+	}
+}
 func (e *PlanMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

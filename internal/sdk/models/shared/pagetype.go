@@ -27,6 +27,22 @@ const (
 func (e PageType) ToPointer() *PageType {
 	return &e
 }
+
+// PageTypeValues returns every known PageType value in schema order.
+func PageTypeValues() []PageType {
+	return []PageType{
+		PageTypeAsciidoc,
+		PageTypeAsyncapi,
+		PageTypeMarkdown,
+		PageTypeMarkdownTemplate,
+		PageTypeSwagger,
+		PageTypeFolder,
+		PageTypeLink,
+		PageTypeRoot,
+		PageTypeSystemFolder,
+		PageTypeTranslation,
+	}
+}
 func (e *PageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

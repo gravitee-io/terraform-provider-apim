@@ -21,6 +21,16 @@ const (
 func (e Qos) ToPointer() *Qos {
 	return &e
 }
+
+// QosValues returns every known Qos value in schema order.
+func QosValues() []Qos {
+	return []Qos{
+		QosNone,
+		QosAuto,
+		QosAtMostOnce,
+		QosAtLeastOnce,
+	}
+}
 func (e *Qos) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -8,6 +8,7 @@ import (
 )
 
 type AimCatalogMcpToolStatus struct {
-	EntityID types.String `tfsdk:"entity_id"`
-	Name     types.String `tfsdk:"name"`
+	AuthPolicyRef types.String `tfsdk:"auth_policy_ref"`
+	EntityID      types.String `tfsdk:"entity_id"`
+	Name          types.String `tfsdk:"name"`
 }

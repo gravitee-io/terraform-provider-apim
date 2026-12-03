@@ -19,6 +19,13 @@ const (
 func (e HTTPDictionaryProviderType) ToPointer() *HTTPDictionaryProviderType {
 	return &e
 }
+
+// HTTPDictionaryProviderTypeValues returns every known HTTPDictionaryProviderType value in schema order.
+func HTTPDictionaryProviderTypeValues() []HTTPDictionaryProviderType {
+	return []HTTPDictionaryProviderType{
+		HTTPDictionaryProviderTypeHTTP,
+	}
+}
 func (e *HTTPDictionaryProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -81,6 +88,21 @@ const (
 
 func (e HTTPDictionaryProviderHTTPMethod) ToPointer() *HTTPDictionaryProviderHTTPMethod {
 	return &e
+}
+
+// HTTPDictionaryProviderHTTPMethodValues returns every known HTTPDictionaryProviderHTTPMethod value in schema order.
+func HTTPDictionaryProviderHTTPMethodValues() []HTTPDictionaryProviderHTTPMethod {
+	return []HTTPDictionaryProviderHTTPMethod{
+		HTTPDictionaryProviderHTTPMethodGet,
+		HTTPDictionaryProviderHTTPMethodPost,
+		HTTPDictionaryProviderHTTPMethodPut,
+		HTTPDictionaryProviderHTTPMethodPatch,
+		HTTPDictionaryProviderHTTPMethodDelete,
+		HTTPDictionaryProviderHTTPMethodHead,
+		HTTPDictionaryProviderHTTPMethodOptions,
+		HTTPDictionaryProviderHTTPMethodTrace,
+		HTTPDictionaryProviderHTTPMethodConnect,
+	}
 }
 func (e *HTTPDictionaryProviderHTTPMethod) UnmarshalJSON(data []byte) error {
 	var v string

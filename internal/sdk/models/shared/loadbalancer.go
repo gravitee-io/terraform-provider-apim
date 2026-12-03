@@ -22,6 +22,16 @@ const (
 func (e LoadBalancerType) ToPointer() *LoadBalancerType {
 	return &e
 }
+
+// LoadBalancerTypeValues returns every known LoadBalancerType value in schema order.
+func LoadBalancerTypeValues() []LoadBalancerType {
+	return []LoadBalancerType{
+		LoadBalancerTypeRandom,
+		LoadBalancerTypeRoundRobin,
+		LoadBalancerTypeWeightedRandom,
+		LoadBalancerTypeWeightedRoundRobin,
+	}
+}
 func (e *LoadBalancerType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

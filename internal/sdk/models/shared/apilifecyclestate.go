@@ -22,6 +22,17 @@ const (
 func (e APILifecycleState) ToPointer() *APILifecycleState {
 	return &e
 }
+
+// APILifecycleStateValues returns every known APILifecycleState value in schema order.
+func APILifecycleStateValues() []APILifecycleState {
+	return []APILifecycleState{
+		APILifecycleStateArchived,
+		APILifecycleStateCreated,
+		APILifecycleStateDeprecated,
+		APILifecycleStatePublished,
+		APILifecycleStateUnpublished,
+	}
+}
 func (e *APILifecycleState) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

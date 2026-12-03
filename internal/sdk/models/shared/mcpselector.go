@@ -22,6 +22,16 @@ const (
 func (e McpSelectorType) ToPointer() *McpSelectorType {
 	return &e
 }
+
+// McpSelectorTypeValues returns every known McpSelectorType value in schema order.
+func McpSelectorTypeValues() []McpSelectorType {
+	return []McpSelectorType{
+		McpSelectorTypeHTTP,
+		McpSelectorTypeChannel,
+		McpSelectorTypeCondition,
+		McpSelectorTypeMcp,
+	}
+}
 func (e *McpSelectorType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

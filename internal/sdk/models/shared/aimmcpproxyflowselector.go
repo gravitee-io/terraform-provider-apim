@@ -20,6 +20,13 @@ const (
 func (e TypeCondition) ToPointer() *TypeCondition {
 	return &e
 }
+
+// TypeConditionValues returns every known TypeCondition value in schema order.
+func TypeConditionValues() []TypeCondition {
+	return []TypeCondition{
+		TypeConditionCondition,
+	}
+}
 func (e *TypeCondition) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -75,6 +82,13 @@ const (
 
 func (e TypeMcp) ToPointer() *TypeMcp {
 	return &e
+}
+
+// TypeMcpValues returns every known TypeMcp value in schema order.
+func TypeMcpValues() []TypeMcp {
+	return []TypeMcp{
+		TypeMcpMcp,
+	}
 }
 func (e *TypeMcp) UnmarshalJSON(data []byte) error {
 	var v string

@@ -8,7 +8,8 @@ import (
 )
 
 type AimMcpProxyOAuth2PlanSecurity struct {
-	Provider types.String   `tfsdk:"provider"`
-	Scopes   []types.String `tfsdk:"scopes"`
-	Type     types.String   `tfsdk:"type"`
+	Provider            types.String   `tfsdk:"provider"`
+	RequireSubscription types.Bool     `tfsdk:"require_subscription"`
+	Scopes              []types.String `tfsdk:"scopes"`
+	Type                types.String   `tfsdk:"type"`
 }

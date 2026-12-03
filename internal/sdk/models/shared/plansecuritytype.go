@@ -22,6 +22,17 @@ const (
 func (e PlanSecurityType) ToPointer() *PlanSecurityType {
 	return &e
 }
+
+// PlanSecurityTypeValues returns every known PlanSecurityType value in schema order.
+func PlanSecurityTypeValues() []PlanSecurityType {
+	return []PlanSecurityType{
+		PlanSecurityTypeKeyLess,
+		PlanSecurityTypeOauth2,
+		PlanSecurityTypeJwt,
+		PlanSecurityTypeMtls,
+		PlanSecurityTypeAPIKey,
+	}
+}
 func (e *PlanSecurityType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

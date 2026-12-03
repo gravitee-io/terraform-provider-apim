@@ -1,4 +1,4 @@
-speakeasyVersion: 1.806.0
+speakeasyVersion: 1.813.1
 sources:
     Gravitee.io - Automation API:
         sourceNamespace: gravitee-io-gko---automation-api
@@ -9,8 +9,8 @@ sources:
             - 0.2.0
     automation-api:
         sourceNamespace: gravitee-io-gko---automation-api
-        sourceRevisionDigest: sha256:0977413445b779f4205a2ab44ead2d17713a972b1bcc4dcc1c90aae20eb41f87
-        sourceBlobDigest: sha256:e5734c511ed09de5596f58942635754e2507256776e9e7dfc21ab2aadfef0b04
+        sourceRevisionDigest: sha256:578a77b5f4be1d7727b379633aaae00d97822314ff71b779b576ac466bbbdadf
+        sourceBlobDigest: sha256:15c017d5b1f5b6e4e23c668d8970b4cf1be1490b6c4b1bfcca464ff32eb72e95
         tags:
             - latest
             - 1.0.0
@@ -18,8 +18,8 @@ targets:
     apim:
         source: automation-api
         sourceNamespace: gravitee-io-gko---automation-api
-        sourceRevisionDigest: sha256:0977413445b779f4205a2ab44ead2d17713a972b1bcc4dcc1c90aae20eb41f87
-        sourceBlobDigest: sha256:e5734c511ed09de5596f58942635754e2507256776e9e7dfc21ab2aadfef0b04
+        sourceRevisionDigest: sha256:578a77b5f4be1d7727b379633aaae00d97822314ff71b779b576ac466bbbdadf
+        sourceBlobDigest: sha256:15c017d5b1f5b6e4e23c668d8970b4cf1be1490b6c4b1bfcca464ff32eb72e95
     gravitee-apim:
         source: Gravitee.io - Automation API
         sourceNamespace: gravitee-io-gko---automation-api
@@ -27,7 +27,7 @@ targets:
         sourceBlobDigest: sha256:e5bdd28116e0660af601a098573e8a5044ef09f829e56844984aec28f40ca240
 workflow:
     workflowVersion: 1.0.0
-    speakeasyVersion: 1.806.0
+    speakeasyVersion: 1.813.1
     sources:
         automation-api:
             inputs:

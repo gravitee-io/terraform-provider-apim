@@ -22,6 +22,14 @@ const (
 func (e PortalVisibility) ToPointer() *PortalVisibility {
 	return &e
 }
+
+// PortalVisibilityValues returns every known PortalVisibility value in schema order.
+func PortalVisibilityValues() []PortalVisibility {
+	return []PortalVisibility{
+		PortalVisibilityPublic,
+		PortalVisibilityPrivate,
+	}
+}
 func (e *PortalVisibility) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

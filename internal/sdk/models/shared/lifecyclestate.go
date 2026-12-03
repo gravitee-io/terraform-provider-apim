@@ -22,6 +22,17 @@ const (
 func (e LifecycleState) ToPointer() *LifecycleState {
 	return &e
 }
+
+// LifecycleStateValues returns every known LifecycleState value in schema order.
+func LifecycleStateValues() []LifecycleState {
+	return []LifecycleState{
+		LifecycleStateClosed,
+		LifecycleStateInitialized,
+		LifecycleStateStarted,
+		LifecycleStateStopped,
+		LifecycleStateStopping,
+	}
+}
 func (e *LifecycleState) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

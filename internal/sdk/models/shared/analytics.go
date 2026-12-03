@@ -20,6 +20,15 @@ const (
 func (e ConnectionEvent) ToPointer() *ConnectionEvent {
 	return &e
 }
+
+// ConnectionEventValues returns every known ConnectionEvent value in schema order.
+func ConnectionEventValues() []ConnectionEvent {
+	return []ConnectionEvent{
+		ConnectionEventConnected,
+		ConnectionEventDisconnected,
+		ConnectionEventError,
+	}
+}
 func (e *ConnectionEvent) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
