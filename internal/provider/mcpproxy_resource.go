@@ -942,7 +942,7 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 					"upstream_auth": schema.SingleNestedAttribute{
 						Optional: true,
 						Attributes: map[string]schema.Attribute{
-							"aim_mcp_proxy_api_key_upstream_auth": schema.SingleNestedAttribute{
+							"api_key": schema.SingleNestedAttribute{
 								Optional: true,
 								Attributes: map[string]schema.Attribute{
 									"api_key": schema.StringAttribute{
@@ -967,14 +967,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 								Description: `A static API key sent to the upstream server in a header`,
 								Validators: []validator.Object{
 									objectvalidator.ConflictsWith(path.Expressions{
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+										path.MatchRelative().AtParent().AtName("basic"),
+										path.MatchRelative().AtParent().AtName("bearer"),
+										path.MatchRelative().AtParent().AtName("none"),
+										path.MatchRelative().AtParent().AtName("oauth2"),
+										path.MatchRelative().AtParent().AtName("passthrough"),
 									}...),
 								},
 							},
-							"aim_mcp_proxy_basic_upstream_auth": schema.SingleNestedAttribute{
+							"basic": schema.SingleNestedAttribute{
 								Optional: true,
 								Attributes: map[string]schema.Attribute{
 									"password": schema.StringAttribute{
@@ -999,14 +1000,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 								Description: `Basic credentials sent to the upstream server`,
 								Validators: []validator.Object{
 									objectvalidator.ConflictsWith(path.Expressions{
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+										path.MatchRelative().AtParent().AtName("api_key"),
+										path.MatchRelative().AtParent().AtName("bearer"),
+										path.MatchRelative().AtParent().AtName("none"),
+										path.MatchRelative().AtParent().AtName("oauth2"),
+										path.MatchRelative().AtParent().AtName("passthrough"),
 									}...),
 								},
 							},
-							"aim_mcp_proxy_bearer_upstream_auth": schema.SingleNestedAttribute{
+							"bearer": schema.SingleNestedAttribute{
 								Optional: true,
 								Attributes: map[string]schema.Attribute{
 									"token": schema.StringAttribute{
@@ -1027,14 +1029,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 								Description: `A static bearer token sent to the upstream server`,
 								Validators: []validator.Object{
 									objectvalidator.ConflictsWith(path.Expressions{
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+										path.MatchRelative().AtParent().AtName("api_key"),
+										path.MatchRelative().AtParent().AtName("basic"),
+										path.MatchRelative().AtParent().AtName("none"),
+										path.MatchRelative().AtParent().AtName("oauth2"),
+										path.MatchRelative().AtParent().AtName("passthrough"),
 									}...),
 								},
 							},
-							"aim_mcp_proxy_no_upstream_auth": schema.SingleNestedAttribute{
+							"none": schema.SingleNestedAttribute{
 								Optional: true,
 								Attributes: map[string]schema.Attribute{
 									"type": schema.StringAttribute{
@@ -1050,14 +1053,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 								Description: `No upstream authentication; the gateway presents no credential of its own`,
 								Validators: []validator.Object{
 									objectvalidator.ConflictsWith(path.Expressions{
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+										path.MatchRelative().AtParent().AtName("api_key"),
+										path.MatchRelative().AtParent().AtName("basic"),
+										path.MatchRelative().AtParent().AtName("bearer"),
+										path.MatchRelative().AtParent().AtName("oauth2"),
+										path.MatchRelative().AtParent().AtName("passthrough"),
 									}...),
 								},
 							},
-							"aim_mcp_proxy_o_auth2_upstream_auth": schema.SingleNestedAttribute{
+							"oauth2": schema.SingleNestedAttribute{
 								Optional: true,
 								Attributes: map[string]schema.Attribute{
 									"authorize_url": schema.StringAttribute{
@@ -1099,10 +1103,37 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 								Description: `OAuth 2.0 authentication negotiated with the upstream server through MCP elicitation`,
 								Validators: []validator.Object{
 									objectvalidator.ConflictsWith(path.Expressions{
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-										path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
+										path.MatchRelative().AtParent().AtName("api_key"),
+										path.MatchRelative().AtParent().AtName("basic"),
+										path.MatchRelative().AtParent().AtName("bearer"),
+										path.MatchRelative().AtParent().AtName("none"),
+										path.MatchRelative().AtParent().AtName("passthrough"),
+									}...),
+								},
+							},
+							"passthrough": schema.SingleNestedAttribute{
+								Optional: true,
+								Attributes: map[string]schema.Attribute{
+									"type": schema.StringAttribute{
+										Computed:    true,
+										Optional:    true,
+										Default:     stringdefault.StaticString(`PASSTHROUGH`),
+										Description: `Type of upstream authentication. Default: "PASSTHROUGH"; must be "PASSTHROUGH"`,
+										Validators: []validator.String{
+											stringvalidator.OneOf(
+												"PASSTHROUGH",
+											),
+										},
+									},
+								},
+								Description: `The gateway forwards the caller's own credential to the server; for a studio's servers only`,
+								Validators: []validator.Object{
+									objectvalidator.ConflictsWith(path.Expressions{
+										path.MatchRelative().AtParent().AtName("api_key"),
+										path.MatchRelative().AtParent().AtName("basic"),
+										path.MatchRelative().AtParent().AtName("bearer"),
+										path.MatchRelative().AtParent().AtName("none"),
+										path.MatchRelative().AtParent().AtName("oauth2"),
 									}...),
 								},
 							},
@@ -1219,7 +1250,7 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 								"auth": schema.SingleNestedAttribute{
 									Required: true,
 									Attributes: map[string]schema.Attribute{
-										"aim_mcp_proxy_api_key_upstream_auth": schema.SingleNestedAttribute{
+										"api_key": schema.SingleNestedAttribute{
 											Optional: true,
 											Attributes: map[string]schema.Attribute{
 												"api_key": schema.StringAttribute{
@@ -1244,14 +1275,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 											Description: `A static API key sent to the upstream server in a header`,
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+													path.MatchRelative().AtParent().AtName("basic"),
+													path.MatchRelative().AtParent().AtName("bearer"),
+													path.MatchRelative().AtParent().AtName("none"),
+													path.MatchRelative().AtParent().AtName("oauth2"),
+													path.MatchRelative().AtParent().AtName("passthrough"),
 												}...),
 											},
 										},
-										"aim_mcp_proxy_basic_upstream_auth": schema.SingleNestedAttribute{
+										"basic": schema.SingleNestedAttribute{
 											Optional: true,
 											Attributes: map[string]schema.Attribute{
 												"password": schema.StringAttribute{
@@ -1276,14 +1308,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 											Description: `Basic credentials sent to the upstream server`,
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+													path.MatchRelative().AtParent().AtName("api_key"),
+													path.MatchRelative().AtParent().AtName("bearer"),
+													path.MatchRelative().AtParent().AtName("none"),
+													path.MatchRelative().AtParent().AtName("oauth2"),
+													path.MatchRelative().AtParent().AtName("passthrough"),
 												}...),
 											},
 										},
-										"aim_mcp_proxy_bearer_upstream_auth": schema.SingleNestedAttribute{
+										"bearer": schema.SingleNestedAttribute{
 											Optional: true,
 											Attributes: map[string]schema.Attribute{
 												"token": schema.StringAttribute{
@@ -1304,14 +1337,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 											Description: `A static bearer token sent to the upstream server`,
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+													path.MatchRelative().AtParent().AtName("api_key"),
+													path.MatchRelative().AtParent().AtName("basic"),
+													path.MatchRelative().AtParent().AtName("none"),
+													path.MatchRelative().AtParent().AtName("oauth2"),
+													path.MatchRelative().AtParent().AtName("passthrough"),
 												}...),
 											},
 										},
-										"aim_mcp_proxy_no_upstream_auth": schema.SingleNestedAttribute{
+										"none": schema.SingleNestedAttribute{
 											Optional: true,
 											Attributes: map[string]schema.Attribute{
 												"type": schema.StringAttribute{
@@ -1327,14 +1361,15 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 											Description: `No upstream authentication; the gateway presents no credential of its own`,
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_o_auth2_upstream_auth"),
+													path.MatchRelative().AtParent().AtName("api_key"),
+													path.MatchRelative().AtParent().AtName("basic"),
+													path.MatchRelative().AtParent().AtName("bearer"),
+													path.MatchRelative().AtParent().AtName("oauth2"),
+													path.MatchRelative().AtParent().AtName("passthrough"),
 												}...),
 											},
 										},
-										"aim_mcp_proxy_o_auth2_upstream_auth": schema.SingleNestedAttribute{
+										"oauth2": schema.SingleNestedAttribute{
 											Optional: true,
 											Attributes: map[string]schema.Attribute{
 												"authorize_url": schema.StringAttribute{
@@ -1376,10 +1411,37 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 											Description: `OAuth 2.0 authentication negotiated with the upstream server through MCP elicitation`,
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_api_key_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_basic_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_bearer_upstream_auth"),
-													path.MatchRelative().AtParent().AtName("aim_mcp_proxy_no_upstream_auth"),
+													path.MatchRelative().AtParent().AtName("api_key"),
+													path.MatchRelative().AtParent().AtName("basic"),
+													path.MatchRelative().AtParent().AtName("bearer"),
+													path.MatchRelative().AtParent().AtName("none"),
+													path.MatchRelative().AtParent().AtName("passthrough"),
+												}...),
+											},
+										},
+										"passthrough": schema.SingleNestedAttribute{
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"type": schema.StringAttribute{
+													Computed:    true,
+													Optional:    true,
+													Default:     stringdefault.StaticString(`PASSTHROUGH`),
+													Description: `Type of upstream authentication. Default: "PASSTHROUGH"; must be "PASSTHROUGH"`,
+													Validators: []validator.String{
+														stringvalidator.OneOf(
+															"PASSTHROUGH",
+														),
+													},
+												},
+											},
+											Description: `The gateway forwards the caller's own credential to the server; for a studio's servers only`,
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("api_key"),
+													path.MatchRelative().AtParent().AtName("basic"),
+													path.MatchRelative().AtParent().AtName("bearer"),
+													path.MatchRelative().AtParent().AtName("none"),
+													path.MatchRelative().AtParent().AtName("oauth2"),
 												}...),
 											},
 										},
