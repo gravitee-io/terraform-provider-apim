@@ -2,7 +2,7 @@ terraform {
   required_providers {
     apim = {
       source  = "gravitee-io/apim"
-      version = "1.2.2"
+      version = "1.2.3"
     }
   }
 }
