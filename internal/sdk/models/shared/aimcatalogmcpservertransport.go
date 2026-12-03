@@ -18,6 +18,13 @@ const (
 func (e AimCatalogMcpServerTransport) ToPointer() *AimCatalogMcpServerTransport {
 	return &e
 }
+
+// AimCatalogMcpServerTransportValues returns every known AimCatalogMcpServerTransport value in schema order.
+func AimCatalogMcpServerTransportValues() []AimCatalogMcpServerTransport {
+	return []AimCatalogMcpServerTransport{
+		AimCatalogMcpServerTransportHTTP,
+	}
+}
 func (e *AimCatalogMcpServerTransport) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

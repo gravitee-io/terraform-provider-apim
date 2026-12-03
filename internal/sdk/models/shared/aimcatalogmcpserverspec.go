@@ -20,6 +20,13 @@ const (
 func (e AimCatalogMcpServerSpecTypeOauth2) ToPointer() *AimCatalogMcpServerSpecTypeOauth2 {
 	return &e
 }
+
+// AimCatalogMcpServerSpecTypeOauth2Values returns every known AimCatalogMcpServerSpecTypeOauth2 value in schema order.
+func AimCatalogMcpServerSpecTypeOauth2Values() []AimCatalogMcpServerSpecTypeOauth2 {
+	return []AimCatalogMcpServerSpecTypeOauth2{
+		AimCatalogMcpServerSpecTypeOauth2Oauth2,
+	}
+}
 func (e *AimCatalogMcpServerSpecTypeOauth2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -107,6 +114,13 @@ const (
 func (e TypeHeader) ToPointer() *TypeHeader {
 	return &e
 }
+
+// TypeHeaderValues returns every known TypeHeader value in schema order.
+func TypeHeaderValues() []TypeHeader {
+	return []TypeHeader{
+		TypeHeaderHeader,
+	}
+}
 func (e *TypeHeader) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -174,6 +188,13 @@ const (
 
 func (e AimCatalogMcpServerSpecTypeNone) ToPointer() *AimCatalogMcpServerSpecTypeNone {
 	return &e
+}
+
+// AimCatalogMcpServerSpecTypeNoneValues returns every known AimCatalogMcpServerSpecTypeNone value in schema order.
+func AimCatalogMcpServerSpecTypeNoneValues() []AimCatalogMcpServerSpecTypeNone {
+	return []AimCatalogMcpServerSpecTypeNone{
+		AimCatalogMcpServerSpecTypeNoneNone,
+	}
 }
 func (e *AimCatalogMcpServerSpecTypeNone) UnmarshalJSON(data []byte) error {
 	var v string

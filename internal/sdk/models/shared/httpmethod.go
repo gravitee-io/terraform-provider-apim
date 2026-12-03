@@ -27,6 +27,22 @@ const (
 func (e HTTPMethod) ToPointer() *HTTPMethod {
 	return &e
 }
+
+// HTTPMethodValues returns every known HTTPMethod value in schema order.
+func HTTPMethodValues() []HTTPMethod {
+	return []HTTPMethod{
+		HTTPMethodConnect,
+		HTTPMethodDelete,
+		HTTPMethodGet,
+		HTTPMethodHead,
+		HTTPMethodOptions,
+		HTTPMethodPatch,
+		HTTPMethodPost,
+		HTTPMethodPut,
+		HTTPMethodTrace,
+		HTTPMethodOther,
+	}
+}
 func (e *HTTPMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -22,6 +22,16 @@ const (
 func (e ConditionSelectorType) ToPointer() *ConditionSelectorType {
 	return &e
 }
+
+// ConditionSelectorTypeValues returns every known ConditionSelectorType value in schema order.
+func ConditionSelectorTypeValues() []ConditionSelectorType {
+	return []ConditionSelectorType{
+		ConditionSelectorTypeHTTP,
+		ConditionSelectorTypeChannel,
+		ConditionSelectorTypeCondition,
+		ConditionSelectorTypeMcp,
+	}
+}
 func (e *ConditionSelectorType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

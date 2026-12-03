@@ -20,6 +20,13 @@ const (
 func (e AimMcpProxySpecTypeOauth2) ToPointer() *AimMcpProxySpecTypeOauth2 {
 	return &e
 }
+
+// AimMcpProxySpecTypeOauth2Values returns every known AimMcpProxySpecTypeOauth2 value in schema order.
+func AimMcpProxySpecTypeOauth2Values() []AimMcpProxySpecTypeOauth2 {
+	return []AimMcpProxySpecTypeOauth2{
+		AimMcpProxySpecTypeOauth2Oauth2,
+	}
+}
 func (e *AimMcpProxySpecTypeOauth2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -116,6 +123,13 @@ const (
 func (e AimMcpProxySpecTypeBasic) ToPointer() *AimMcpProxySpecTypeBasic {
 	return &e
 }
+
+// AimMcpProxySpecTypeBasicValues returns every known AimMcpProxySpecTypeBasic value in schema order.
+func AimMcpProxySpecTypeBasicValues() []AimMcpProxySpecTypeBasic {
+	return []AimMcpProxySpecTypeBasic{
+		AimMcpProxySpecTypeBasicBasic,
+	}
+}
 func (e *AimMcpProxySpecTypeBasic) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -182,6 +196,13 @@ const (
 func (e AimMcpProxySpecTypeBearer) ToPointer() *AimMcpProxySpecTypeBearer {
 	return &e
 }
+
+// AimMcpProxySpecTypeBearerValues returns every known AimMcpProxySpecTypeBearer value in schema order.
+func AimMcpProxySpecTypeBearerValues() []AimMcpProxySpecTypeBearer {
+	return []AimMcpProxySpecTypeBearer{
+		AimMcpProxySpecTypeBearerBearer,
+	}
+}
 func (e *AimMcpProxySpecTypeBearer) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -238,6 +259,13 @@ const (
 
 func (e AimMcpProxySpecTypeAPIKey) ToPointer() *AimMcpProxySpecTypeAPIKey {
 	return &e
+}
+
+// AimMcpProxySpecTypeAPIKeyValues returns every known AimMcpProxySpecTypeAPIKey value in schema order.
+func AimMcpProxySpecTypeAPIKeyValues() []AimMcpProxySpecTypeAPIKey {
+	return []AimMcpProxySpecTypeAPIKey{
+		AimMcpProxySpecTypeAPIKeyAPIKey,
+	}
 }
 func (e *AimMcpProxySpecTypeAPIKey) UnmarshalJSON(data []byte) error {
 	var v string
@@ -304,6 +332,13 @@ const (
 
 func (e AimMcpProxySpecTypeNone) ToPointer() *AimMcpProxySpecTypeNone {
 	return &e
+}
+
+// AimMcpProxySpecTypeNoneValues returns every known AimMcpProxySpecTypeNone value in schema order.
+func AimMcpProxySpecTypeNoneValues() []AimMcpProxySpecTypeNone {
+	return []AimMcpProxySpecTypeNone{
+		AimMcpProxySpecTypeNoneNone,
+	}
 }
 func (e *AimMcpProxySpecTypeNone) UnmarshalJSON(data []byte) error {
 	var v string

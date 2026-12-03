@@ -41,6 +41,36 @@ const (
 func (e APIV4SpecEvent) ToPointer() *APIV4SpecEvent {
 	return &e
 }
+
+// APIV4SpecEventValues returns every known APIV4SpecEvent value in schema order.
+func APIV4SpecEventValues() []APIV4SpecEvent {
+	return []APIV4SpecEvent{
+		APIV4SpecEventApikeyExpired,
+		APIV4SpecEventApikeyRenewed,
+		APIV4SpecEventApikeyRevoked,
+		APIV4SpecEventSubscriptionNew,
+		APIV4SpecEventSubscriptionAccepted,
+		APIV4SpecEventSubscriptionClosed,
+		APIV4SpecEventSubscriptionPaused,
+		APIV4SpecEventSubscriptionResumed,
+		APIV4SpecEventSubscriptionRejected,
+		APIV4SpecEventSubscriptionTransferred,
+		APIV4SpecEventSubscriptionFailed,
+		APIV4SpecEventNewSupportTicket,
+		APIV4SpecEventAPIStarted,
+		APIV4SpecEventAPIStopped,
+		APIV4SpecEventAPIUpdated,
+		APIV4SpecEventAPIDeployed,
+		APIV4SpecEventNewRating,
+		APIV4SpecEventNewRatingAnswer,
+		APIV4SpecEventMessage,
+		APIV4SpecEventAskForReview,
+		APIV4SpecEventReviewOk,
+		APIV4SpecEventRequestForChanges,
+		APIV4SpecEventAPIDeprecated,
+		APIV4SpecEventNewSpecGenerated,
+	}
+}
 func (e *APIV4SpecEvent) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

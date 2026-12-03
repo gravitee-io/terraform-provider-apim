@@ -20,6 +20,13 @@ const (
 func (e AimMcpProxyUpstreamAuthTypeOauth2) ToPointer() *AimMcpProxyUpstreamAuthTypeOauth2 {
 	return &e
 }
+
+// AimMcpProxyUpstreamAuthTypeOauth2Values returns every known AimMcpProxyUpstreamAuthTypeOauth2 value in schema order.
+func AimMcpProxyUpstreamAuthTypeOauth2Values() []AimMcpProxyUpstreamAuthTypeOauth2 {
+	return []AimMcpProxyUpstreamAuthTypeOauth2{
+		AimMcpProxyUpstreamAuthTypeOauth2Oauth2,
+	}
+}
 func (e *AimMcpProxyUpstreamAuthTypeOauth2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -116,6 +123,13 @@ const (
 func (e AimMcpProxyUpstreamAuthTypeBasic) ToPointer() *AimMcpProxyUpstreamAuthTypeBasic {
 	return &e
 }
+
+// AimMcpProxyUpstreamAuthTypeBasicValues returns every known AimMcpProxyUpstreamAuthTypeBasic value in schema order.
+func AimMcpProxyUpstreamAuthTypeBasicValues() []AimMcpProxyUpstreamAuthTypeBasic {
+	return []AimMcpProxyUpstreamAuthTypeBasic{
+		AimMcpProxyUpstreamAuthTypeBasicBasic,
+	}
+}
 func (e *AimMcpProxyUpstreamAuthTypeBasic) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -182,6 +196,13 @@ const (
 func (e AimMcpProxyUpstreamAuthTypeBearer) ToPointer() *AimMcpProxyUpstreamAuthTypeBearer {
 	return &e
 }
+
+// AimMcpProxyUpstreamAuthTypeBearerValues returns every known AimMcpProxyUpstreamAuthTypeBearer value in schema order.
+func AimMcpProxyUpstreamAuthTypeBearerValues() []AimMcpProxyUpstreamAuthTypeBearer {
+	return []AimMcpProxyUpstreamAuthTypeBearer{
+		AimMcpProxyUpstreamAuthTypeBearerBearer,
+	}
+}
 func (e *AimMcpProxyUpstreamAuthTypeBearer) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -238,6 +259,13 @@ const (
 
 func (e AimMcpProxyUpstreamAuthTypeAPIKey) ToPointer() *AimMcpProxyUpstreamAuthTypeAPIKey {
 	return &e
+}
+
+// AimMcpProxyUpstreamAuthTypeAPIKeyValues returns every known AimMcpProxyUpstreamAuthTypeAPIKey value in schema order.
+func AimMcpProxyUpstreamAuthTypeAPIKeyValues() []AimMcpProxyUpstreamAuthTypeAPIKey {
+	return []AimMcpProxyUpstreamAuthTypeAPIKey{
+		AimMcpProxyUpstreamAuthTypeAPIKeyAPIKey,
+	}
 }
 func (e *AimMcpProxyUpstreamAuthTypeAPIKey) UnmarshalJSON(data []byte) error {
 	var v string
@@ -304,6 +332,13 @@ const (
 
 func (e AimMcpProxyUpstreamAuthTypeNone) ToPointer() *AimMcpProxyUpstreamAuthTypeNone {
 	return &e
+}
+
+// AimMcpProxyUpstreamAuthTypeNoneValues returns every known AimMcpProxyUpstreamAuthTypeNone value in schema order.
+func AimMcpProxyUpstreamAuthTypeNoneValues() []AimMcpProxyUpstreamAuthTypeNone {
+	return []AimMcpProxyUpstreamAuthTypeNone{
+		AimMcpProxyUpstreamAuthTypeNoneNone,
+	}
 }
 func (e *AimMcpProxyUpstreamAuthTypeNone) UnmarshalJSON(data []byte) error {
 	var v string

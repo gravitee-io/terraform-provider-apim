@@ -24,6 +24,14 @@ const (
 func (e AimMcpProxyLifecycleState) ToPointer() *AimMcpProxyLifecycleState {
 	return &e
 }
+
+// AimMcpProxyLifecycleStateValues returns every known AimMcpProxyLifecycleState value in schema order.
+func AimMcpProxyLifecycleStateValues() []AimMcpProxyLifecycleState {
+	return []AimMcpProxyLifecycleState{
+		AimMcpProxyLifecycleStateStarted,
+		AimMcpProxyLifecycleStateStopped,
+	}
+}
 func (e *AimMcpProxyLifecycleState) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

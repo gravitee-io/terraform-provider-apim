@@ -26,6 +26,21 @@ const (
 func (e AllowMethod) ToPointer() *AllowMethod {
 	return &e
 }
+
+// AllowMethodValues returns every known AllowMethod value in schema order.
+func AllowMethodValues() []AllowMethod {
+	return []AllowMethod{
+		AllowMethodWildcard,
+		AllowMethodGet,
+		AllowMethodDelete,
+		AllowMethodPatch,
+		AllowMethodPost,
+		AllowMethodPut,
+		AllowMethodOptions,
+		AllowMethodTrace,
+		AllowMethodHead,
+	}
+}
 func (e *AllowMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

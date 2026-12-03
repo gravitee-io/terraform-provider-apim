@@ -20,6 +20,13 @@ const (
 func (e AimMcpProxyPlanSecurityTypeOauth2) ToPointer() *AimMcpProxyPlanSecurityTypeOauth2 {
 	return &e
 }
+
+// AimMcpProxyPlanSecurityTypeOauth2Values returns every known AimMcpProxyPlanSecurityTypeOauth2 value in schema order.
+func AimMcpProxyPlanSecurityTypeOauth2Values() []AimMcpProxyPlanSecurityTypeOauth2 {
+	return []AimMcpProxyPlanSecurityTypeOauth2{
+		AimMcpProxyPlanSecurityTypeOauth2Oauth2,
+	}
+}
 func (e *AimMcpProxyPlanSecurityTypeOauth2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -108,6 +115,15 @@ const (
 func (e Source) ToPointer() *Source {
 	return &e
 }
+
+// SourceValues returns every known Source value in schema order.
+func SourceValues() []Source {
+	return []Source{
+		SourceHeader,
+		SourceBearer,
+		SourceQueryParameter,
+	}
+}
 func (e *Source) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -135,6 +151,13 @@ const (
 
 func (e AimMcpProxyPlanSecurityTypeAPIKey) ToPointer() *AimMcpProxyPlanSecurityTypeAPIKey {
 	return &e
+}
+
+// AimMcpProxyPlanSecurityTypeAPIKeyValues returns every known AimMcpProxyPlanSecurityTypeAPIKey value in schema order.
+func AimMcpProxyPlanSecurityTypeAPIKeyValues() []AimMcpProxyPlanSecurityTypeAPIKey {
+	return []AimMcpProxyPlanSecurityTypeAPIKey{
+		AimMcpProxyPlanSecurityTypeAPIKeyAPIKey,
+	}
 }
 func (e *AimMcpProxyPlanSecurityTypeAPIKey) UnmarshalJSON(data []byte) error {
 	var v string
@@ -210,6 +233,13 @@ const (
 
 func (e TypeKeyLess) ToPointer() *TypeKeyLess {
 	return &e
+}
+
+// TypeKeyLessValues returns every known TypeKeyLess value in schema order.
+func TypeKeyLessValues() []TypeKeyLess {
+	return []TypeKeyLess{
+		TypeKeyLessKeyLess,
+	}
 }
 func (e *TypeKeyLess) UnmarshalJSON(data []byte) error {
 	var v string

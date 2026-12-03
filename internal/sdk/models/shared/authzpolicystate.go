@@ -22,6 +22,17 @@ const (
 func (e AuthzPolicyStatePolicyType) ToPointer() *AuthzPolicyStatePolicyType {
 	return &e
 }
+
+// AuthzPolicyStatePolicyTypeValues returns every known AuthzPolicyStatePolicyType value in schema order.
+func AuthzPolicyStatePolicyTypeValues() []AuthzPolicyStatePolicyType {
+	return []AuthzPolicyStatePolicyType{
+		AuthzPolicyStatePolicyTypeMcp,
+		AuthzPolicyStatePolicyTypeAgent,
+		AuthzPolicyStatePolicyTypeModel,
+		AuthzPolicyStatePolicyTypeAPI,
+		AuthzPolicyStatePolicyTypeCustom,
+	}
+}
 func (e *AuthzPolicyStatePolicyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -56,6 +67,15 @@ const (
 
 func (e PolicyStatus) ToPointer() *PolicyStatus {
 	return &e
+}
+
+// PolicyStatusValues returns every known PolicyStatus value in schema order.
+func PolicyStatusValues() []PolicyStatus {
+	return []PolicyStatus{
+		PolicyStatusDraft,
+		PolicyStatusDeployed,
+		PolicyStatusDisabled,
+	}
 }
 func (e *PolicyStatus) UnmarshalJSON(data []byte) error {
 	var v string

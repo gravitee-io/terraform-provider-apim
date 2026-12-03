@@ -21,6 +21,16 @@ const (
 func (e FlowPhase) ToPointer() *FlowPhase {
 	return &e
 }
+
+// FlowPhaseValues returns every known FlowPhase value in schema order.
+func FlowPhaseValues() []FlowPhase {
+	return []FlowPhase{
+		FlowPhaseRequest,
+		FlowPhaseResponse,
+		FlowPhasePublish,
+		FlowPhaseSubscribe,
+	}
+}
 func (e *FlowPhase) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

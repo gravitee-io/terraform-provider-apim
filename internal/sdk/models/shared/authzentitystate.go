@@ -20,6 +20,14 @@ const (
 func (e AuthzEntityStateKind) ToPointer() *AuthzEntityStateKind {
 	return &e
 }
+
+// AuthzEntityStateKindValues returns every known AuthzEntityStateKind value in schema order.
+func AuthzEntityStateKindValues() []AuthzEntityStateKind {
+	return []AuthzEntityStateKind{
+		AuthzEntityStateKindPrincipal,
+		AuthzEntityStateKindResource,
+	}
+}
 func (e *AuthzEntityStateKind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

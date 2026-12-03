@@ -19,6 +19,14 @@ const (
 func (e PlanType) ToPointer() *PlanType {
 	return &e
 }
+
+// PlanTypeValues returns every known PlanType value in schema order.
+func PlanTypeValues() []PlanType {
+	return []PlanType{
+		PlanTypeAPI,
+		PlanTypeCatalog,
+	}
+}
 func (e *PlanType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

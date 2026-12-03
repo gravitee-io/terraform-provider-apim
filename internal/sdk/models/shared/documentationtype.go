@@ -20,6 +20,15 @@ const (
 func (e DocumentationType) ToPointer() *DocumentationType {
 	return &e
 }
+
+// DocumentationTypeValues returns every known DocumentationType value in schema order.
+func DocumentationTypeValues() []DocumentationType {
+	return []DocumentationType{
+		DocumentationTypeGraviteeMarkdown,
+		DocumentationTypeOpenapi,
+		DocumentationTypeAsyncapi,
+	}
+}
 func (e *DocumentationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

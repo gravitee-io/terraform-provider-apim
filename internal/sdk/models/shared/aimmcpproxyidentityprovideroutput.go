@@ -20,6 +20,13 @@ const (
 func (e TypeOauth2Auth0) ToPointer() *TypeOauth2Auth0 {
 	return &e
 }
+
+// TypeOauth2Auth0Values returns every known TypeOauth2Auth0 value in schema order.
+func TypeOauth2Auth0Values() []TypeOauth2Auth0 {
+	return []TypeOauth2Auth0{
+		TypeOauth2Auth0Oauth2Auth0,
+	}
+}
 func (e *TypeOauth2Auth0) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -98,6 +105,14 @@ const (
 func (e IntrospectionEndpointMethod) ToPointer() *IntrospectionEndpointMethod {
 	return &e
 }
+
+// IntrospectionEndpointMethodValues returns every known IntrospectionEndpointMethod value in schema order.
+func IntrospectionEndpointMethodValues() []IntrospectionEndpointMethod {
+	return []IntrospectionEndpointMethod{
+		IntrospectionEndpointMethodGet,
+		IntrospectionEndpointMethodPost,
+	}
+}
 func (e *IntrospectionEndpointMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -123,6 +138,13 @@ const (
 
 func (e TypeOauth2Generic) ToPointer() *TypeOauth2Generic {
 	return &e
+}
+
+// TypeOauth2GenericValues returns every known TypeOauth2Generic value in schema order.
+func TypeOauth2GenericValues() []TypeOauth2Generic {
+	return []TypeOauth2Generic{
+		TypeOauth2GenericOauth2Generic,
+	}
 }
 func (e *TypeOauth2Generic) UnmarshalJSON(data []byte) error {
 	var v string
@@ -226,6 +248,13 @@ const (
 
 func (e TypeGraviteeAm) ToPointer() *TypeGraviteeAm {
 	return &e
+}
+
+// TypeGraviteeAmValues returns every known TypeGraviteeAm value in schema order.
+func TypeGraviteeAmValues() []TypeGraviteeAm {
+	return []TypeGraviteeAm{
+		TypeGraviteeAmGraviteeAm,
+	}
 }
 func (e *TypeGraviteeAm) UnmarshalJSON(data []byte) error {
 	var v string

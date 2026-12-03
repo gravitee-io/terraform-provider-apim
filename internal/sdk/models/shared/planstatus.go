@@ -21,6 +21,16 @@ const (
 func (e PlanStatus) ToPointer() *PlanStatus {
 	return &e
 }
+
+// PlanStatusValues returns every known PlanStatus value in schema order.
+func PlanStatusValues() []PlanStatus {
+	return []PlanStatus{
+		PlanStatusStaging,
+		PlanStatusPublished,
+		PlanStatusDeprecated,
+		PlanStatusClosed,
+	}
+}
 func (e *PlanStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

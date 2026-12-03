@@ -47,6 +47,16 @@ const (
 func (e ApplicationType) ToPointer() *ApplicationType {
 	return &e
 }
+
+// ApplicationTypeValues returns every known ApplicationType value in schema order.
+func ApplicationTypeValues() []ApplicationType {
+	return []ApplicationType{
+		ApplicationTypeBrowser,
+		ApplicationTypeWeb,
+		ApplicationTypeNative,
+		ApplicationTypeBackendToBackend,
+	}
+}
 func (e *ApplicationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -79,6 +89,17 @@ const (
 
 func (e GrantType) ToPointer() *GrantType {
 	return &e
+}
+
+// GrantTypeValues returns every known GrantType value in schema order.
+func GrantTypeValues() []GrantType {
+	return []GrantType{
+		GrantTypeAuthorizationCode,
+		GrantTypeImplicit,
+		GrantTypeRefreshToken,
+		GrantTypePassword,
+		GrantTypeClientCredentials,
+	}
 }
 func (e *GrantType) UnmarshalJSON(data []byte) error {
 	var v string

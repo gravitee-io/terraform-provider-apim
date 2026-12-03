@@ -22,6 +22,16 @@ const (
 func (e HTTPSelectorType) ToPointer() *HTTPSelectorType {
 	return &e
 }
+
+// HTTPSelectorTypeValues returns every known HTTPSelectorType value in schema order.
+func HTTPSelectorTypeValues() []HTTPSelectorType {
+	return []HTTPSelectorType{
+		HTTPSelectorTypeHTTP,
+		HTTPSelectorTypeChannel,
+		HTTPSelectorTypeCondition,
+		HTTPSelectorTypeMcp,
+	}
+}
 func (e *HTTPSelectorType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
