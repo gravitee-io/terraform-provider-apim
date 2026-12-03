@@ -273,6 +273,7 @@ func (r *McpProxyDataSourceModel) RefreshFromSharedAimMcpProxyState(ctx context.
 			if plansItem.Security.AimMcpProxyOAuth2PlanSecurity != nil {
 				plans.Security.Oauth2 = &tfTypes.AimMcpProxyOAuth2PlanSecurity{}
 				plans.Security.Oauth2.Provider = types.StringValue(plansItem.Security.AimMcpProxyOAuth2PlanSecurity.Provider)
+				plans.Security.Oauth2.RequireSubscription = types.BoolPointerValue(plansItem.Security.AimMcpProxyOAuth2PlanSecurity.RequireSubscription)
 				plans.Security.Oauth2.Scopes = make([]types.String, 0, len(plansItem.Security.AimMcpProxyOAuth2PlanSecurity.Scopes))
 				for _, v := range plansItem.Security.AimMcpProxyOAuth2PlanSecurity.Scopes {
 					plans.Security.Oauth2.Scopes = append(plans.Security.Oauth2.Scopes, types.StringValue(v))
@@ -302,6 +303,7 @@ func (r *McpProxyDataSourceModel) RefreshFromSharedAimMcpProxyState(ctx context.
 		} else {
 			r.Studio = &tfTypes.AimMcpProxyStateStudio{}
 			r.Studio.EnableFGA = types.BoolPointerValue(resp.Studio.EnableFGA)
+			r.Studio.FilterToolsList = types.BoolPointerValue(resp.Studio.FilterToolsList)
 			r.Studio.Tools = []tfTypes.AimMcpProxyStudioTool{}
 
 			for _, toolsItem := range resp.Studio.Tools {
@@ -314,6 +316,19 @@ func (r *McpProxyDataSourceModel) RefreshFromSharedAimMcpProxyState(ctx context.
 
 				r.Studio.Tools = append(r.Studio.Tools, tools)
 			}
+		}
+		r.Tools = []tfTypes.AimMcpProxyToolStatus{}
+
+		for _, toolsItem1 := range resp.Tools {
+			var tools1 tfTypes.AimMcpProxyToolStatus
+
+			tools1.Alias = types.StringPointerValue(toolsItem1.Alias)
+			tools1.AuthPolicyRef = types.StringPointerValue(toolsItem1.AuthPolicyRef)
+			tools1.EntityID = types.StringPointerValue(toolsItem1.EntityID)
+			tools1.Server = types.StringPointerValue(toolsItem1.Server)
+			tools1.Tool = types.StringPointerValue(toolsItem1.Tool)
+
+			r.Tools = append(r.Tools, tools1)
 		}
 	}
 

@@ -2,7 +2,7 @@ overlay: 1.0.0
 x-speakeasy-jsonpath: rfc9535
 info:
   title: Speakeasy Modifications
-  version: 0.0.7
+  version: 0.0.8
   x-speakeasy-metadata:
     after: ""
     before: ""
@@ -180,149 +180,209 @@ actions:
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/listings"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/listings/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/listings/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/documentations"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/documentations/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/documentations/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/documentations"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/documentations/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/documentations/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/aim/catalog/mcp-servers"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/aim/catalog/mcp-servers/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/aim/catalog/mcp-servers/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/aim/mcp-proxies"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/aim/mcp-proxies/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/aim/mcp-proxies/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/schemas"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/schemas/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/schemas/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/pdps"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/pdps/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/pdps/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/entities"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/entities/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/entities/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/policies"]["put"]
     update:
       x-speakeasy-name-override: createOrUpdate
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/policies/{hrid}"]["get"]
     update:
       x-speakeasy-name-override: get
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name
   - target: $["paths"]["/organizations/{orgId}/environments/{envId}/authz/policies/{hrid}"]["delete"]
     update:
       x-speakeasy-name-override: delete
     x-speakeasy-metadata:
+      created_at: 1796291064123
+      reviewed_at: 1796291119172
       type: method-name

@@ -13,7 +13,10 @@ type AimMcpProxyStudioTool struct {
 	// better renamed; effective names must be unique across the studio
 	//
 	Alias *string `json:"alias,omitempty"`
-	// Composed entity id of the tool, the name an authorization policy references, e.g. `mcp-tool.github.create_issue`
+	// Catalog identity of the tool, e.g. `mcp-tool.github.create_issue`. Set by the platform and reported in the
+	// state; a spec carrying it is rejected, so a state re-applied as a spec leaves it out first. The state's
+	// `tools` repeat it next to the tool's `authPolicyRef`.
+	//
 	EntityID *string `json:"entityId,omitempty"`
 }
 

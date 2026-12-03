@@ -41,7 +41,8 @@ func (a *AimCatalogMcpServerStateServerConnection) GetTransport() *AimCatalogMcp
 	return a.Transport
 }
 
-// AimCatalogMcpServerState - State of a Catalog MCP server that has been created or updated.
+// AimCatalogMcpServerState - State of a Catalog MCP server that has been created or updated: the spec as stored, with its `authPolicyRef`
+// and the discovered tools, prompts and resources as status, which a spec may not carry.
 type AimCatalogMcpServerState struct {
 	// Resource UUID
 	ID *string `json:"id,omitempty"`
@@ -56,17 +57,22 @@ type AimCatalogMcpServerState struct {
 	// What the server said about itself when it was discovered
 	ServerInfo *AimCatalogMcpServerInfo `json:"serverInfo,omitempty"`
 	// MCP protocol version negotiated with the server
-	ProtocolVersion *string                       `json:"protocolVersion,omitempty"`
-	Tools           []AimCatalogMcpToolStatus     `json:"tools,omitempty"`
-	Prompts         []AimCatalogMcpPromptStatus   `json:"prompts,omitempty"`
-	Resources       []AimCatalogMcpResourceStatus `json:"resources,omitempty"`
+	ProtocolVersion *string `json:"protocolVersion,omitempty"`
+	// What an authorization policy names the server by: its engine type and the slug of `entityId`, e.g.
+	// `MCPServer::"github"`. Derived from `entityId`; a spec carrying it is rejected.
+	//
+	AuthPolicyRef *string                       `json:"authPolicyRef,omitempty"`
+	Tools         []AimCatalogMcpToolStatus     `json:"tools,omitempty"`
+	Prompts       []AimCatalogMcpPromptStatus   `json:"prompts,omitempty"`
+	Resources     []AimCatalogMcpResourceStatus `json:"resources,omitempty"`
 	// A unique human readable id identifying this resource
 	Hrid string `json:"hrid"`
-	// Stable catalog identity of the server, the name authorization policies reference: lowercase, dot-separated
-	// segments, first segment `mcp-server`. Validated, never repaired: an invalid value, or a value already used by
-	// another server of the environment, is rejected. Immutable once the server exists — declaring a different value
-	// is rejected rather than applied, since nothing re-points the policies naming the old one. Delete the server and
-	// declare it again to give it another identity.
+	// Stable catalog identity of the server: lowercase, dot-separated segments, first segment `mcp-server`.
+	// Policies name the server by the `authPolicyRef` the state derives from it. Validated, never repaired: an
+	// invalid value, or a value already used by another server of the environment, is rejected.
+	// Immutable once the server exists — declaring a different value is rejected rather than applied, since nothing
+	// re-points the policies naming the old reference. Delete the server and declare it again to give it another
+	// identity.
 	//
 	EntityID string `json:"entityId"`
 	// Human description shown in the Catalog
@@ -132,6 +138,13 @@ func (a *AimCatalogMcpServerState) GetProtocolVersion() *string {
 		return nil
 	}
 	return a.ProtocolVersion
+}
+
+func (a *AimCatalogMcpServerState) GetAuthPolicyRef() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AuthPolicyRef
 }
 
 func (a *AimCatalogMcpServerState) GetTools() []AimCatalogMcpToolStatus {

@@ -22,6 +22,18 @@ const (
 func (e Unit) ToPointer() *Unit {
 	return &e
 }
+
+// UnitValues returns every known Unit value in schema order.
+func UnitValues() []Unit {
+	return []Unit{
+		UnitMicroseconds,
+		UnitMilliseconds,
+		UnitSeconds,
+		UnitMinutes,
+		UnitHours,
+		UnitDays,
+	}
+}
 func (e *Unit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

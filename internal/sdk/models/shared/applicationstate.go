@@ -20,6 +20,14 @@ const (
 func (e ApplicationStateStatus) ToPointer() *ApplicationStateStatus {
 	return &e
 }
+
+// ApplicationStateStatusValues returns every known ApplicationStateStatus value in schema order.
+func ApplicationStateStatusValues() []ApplicationStateStatus {
+	return []ApplicationStateStatus{
+		ApplicationStateStatusActive,
+		ApplicationStateStatusArchived,
+	}
+}
 func (e *ApplicationStateStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

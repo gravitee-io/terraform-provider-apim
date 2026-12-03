@@ -4,9 +4,10 @@
 package types
 
 type AimMcpProxyUpstreamAuth struct {
-	APIKey *AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth `queryParam:"inline" tfsdk:"api_key"`
-	Basic  *AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth  `queryParam:"inline" tfsdk:"basic"`
-	Bearer *AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth `queryParam:"inline" tfsdk:"bearer"`
-	None   *AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth     `queryParam:"inline" tfsdk:"none"`
-	Oauth2 *AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth `queryParam:"inline" tfsdk:"oauth2"`
+	APIKey      *AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth      `queryParam:"inline" tfsdk:"api_key"`
+	Basic       *AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth       `queryParam:"inline" tfsdk:"basic"`
+	Bearer      *AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth      `queryParam:"inline" tfsdk:"bearer"`
+	None        *AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth          `queryParam:"inline" tfsdk:"none"`
+	Oauth2      *AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth      `queryParam:"inline" tfsdk:"oauth2"`
+	Passthrough *AimMcpProxyUpstreamAuthAimMcpProxyPassthroughUpstreamAuth `queryParam:"inline" tfsdk:"passthrough"`
 }

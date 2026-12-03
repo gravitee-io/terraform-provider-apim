@@ -20,6 +20,13 @@ const (
 func (e AimMcpProxySpecTypeOauth2) ToPointer() *AimMcpProxySpecTypeOauth2 {
 	return &e
 }
+
+// AimMcpProxySpecTypeOauth2Values returns every known AimMcpProxySpecTypeOauth2 value in schema order.
+func AimMcpProxySpecTypeOauth2Values() []AimMcpProxySpecTypeOauth2 {
+	return []AimMcpProxySpecTypeOauth2{
+		AimMcpProxySpecTypeOauth2Oauth2,
+	}
+}
 func (e *AimMcpProxySpecTypeOauth2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -116,6 +123,13 @@ const (
 func (e AimMcpProxySpecTypeBasic) ToPointer() *AimMcpProxySpecTypeBasic {
 	return &e
 }
+
+// AimMcpProxySpecTypeBasicValues returns every known AimMcpProxySpecTypeBasic value in schema order.
+func AimMcpProxySpecTypeBasicValues() []AimMcpProxySpecTypeBasic {
+	return []AimMcpProxySpecTypeBasic{
+		AimMcpProxySpecTypeBasicBasic,
+	}
+}
 func (e *AimMcpProxySpecTypeBasic) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -182,6 +196,13 @@ const (
 func (e AimMcpProxySpecTypeBearer) ToPointer() *AimMcpProxySpecTypeBearer {
 	return &e
 }
+
+// AimMcpProxySpecTypeBearerValues returns every known AimMcpProxySpecTypeBearer value in schema order.
+func AimMcpProxySpecTypeBearerValues() []AimMcpProxySpecTypeBearer {
+	return []AimMcpProxySpecTypeBearer{
+		AimMcpProxySpecTypeBearerBearer,
+	}
+}
 func (e *AimMcpProxySpecTypeBearer) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -239,6 +260,13 @@ const (
 func (e AimMcpProxySpecTypeAPIKey) ToPointer() *AimMcpProxySpecTypeAPIKey {
 	return &e
 }
+
+// AimMcpProxySpecTypeAPIKeyValues returns every known AimMcpProxySpecTypeAPIKey value in schema order.
+func AimMcpProxySpecTypeAPIKeyValues() []AimMcpProxySpecTypeAPIKey {
+	return []AimMcpProxySpecTypeAPIKey{
+		AimMcpProxySpecTypeAPIKeyAPIKey,
+	}
+}
 func (e *AimMcpProxySpecTypeAPIKey) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -295,6 +323,61 @@ func (a *AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth) GetType() *AimMcpProxySpe
 	return a.Type
 }
 
+// AimMcpProxySpecTypePassthrough - Type of upstream authentication
+type AimMcpProxySpecTypePassthrough string
+
+const (
+	AimMcpProxySpecTypePassthroughPassthrough AimMcpProxySpecTypePassthrough = "PASSTHROUGH"
+)
+
+func (e AimMcpProxySpecTypePassthrough) ToPointer() *AimMcpProxySpecTypePassthrough {
+	return &e
+}
+
+// AimMcpProxySpecTypePassthroughValues returns every known AimMcpProxySpecTypePassthrough value in schema order.
+func AimMcpProxySpecTypePassthroughValues() []AimMcpProxySpecTypePassthrough {
+	return []AimMcpProxySpecTypePassthrough{
+		AimMcpProxySpecTypePassthroughPassthrough,
+	}
+}
+func (e *AimMcpProxySpecTypePassthrough) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "PASSTHROUGH":
+		*e = AimMcpProxySpecTypePassthrough(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AimMcpProxySpecTypePassthrough: %v", v)
+	}
+}
+
+// AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth - The gateway forwards the caller's own credential to the server; for a studio's servers only
+type AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth struct {
+	// Type of upstream authentication
+	Type *AimMcpProxySpecTypePassthrough `default:"PASSTHROUGH" json:"type"`
+}
+
+func (a AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth) GetType() *AimMcpProxySpecTypePassthrough {
+	if a == nil {
+		return nil
+	}
+	return a.Type
+}
+
 // AimMcpProxySpecTypeNone - Type of upstream authentication
 type AimMcpProxySpecTypeNone string
 
@@ -304,6 +387,13 @@ const (
 
 func (e AimMcpProxySpecTypeNone) ToPointer() *AimMcpProxySpecTypeNone {
 	return &e
+}
+
+// AimMcpProxySpecTypeNoneValues returns every known AimMcpProxySpecTypeNone value in schema order.
+func AimMcpProxySpecTypeNoneValues() []AimMcpProxySpecTypeNone {
+	return []AimMcpProxySpecTypeNone{
+		AimMcpProxySpecTypeNoneNone,
+	}
 }
 func (e *AimMcpProxySpecTypeNone) UnmarshalJSON(data []byte) error {
 	var v string
@@ -319,7 +409,7 @@ func (e *AimMcpProxySpecTypeNone) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// AimMcpProxySpecAimMcpProxyNoUpstreamAuth - No upstream authentication; the gateway passes the caller's credentials through
+// AimMcpProxySpecAimMcpProxyNoUpstreamAuth - No upstream authentication; the gateway presents no credential of its own
 type AimMcpProxySpecAimMcpProxyNoUpstreamAuth struct {
 	// Type of upstream authentication
 	Type *AimMcpProxySpecTypeNone `default:"NONE" json:"type"`
@@ -346,23 +436,27 @@ func (a *AimMcpProxySpecAimMcpProxyNoUpstreamAuth) GetType() *AimMcpProxySpecTyp
 type UpstreamAuthType string
 
 const (
-	UpstreamAuthTypeNone   UpstreamAuthType = "NONE"
-	UpstreamAuthTypeAPIKey UpstreamAuthType = "API_KEY"
-	UpstreamAuthTypeBearer UpstreamAuthType = "BEARER"
-	UpstreamAuthTypeBasic  UpstreamAuthType = "BASIC"
-	UpstreamAuthTypeOauth2 UpstreamAuthType = "OAUTH2"
+	UpstreamAuthTypeNone        UpstreamAuthType = "NONE"
+	UpstreamAuthTypePassthrough UpstreamAuthType = "PASSTHROUGH"
+	UpstreamAuthTypeAPIKey      UpstreamAuthType = "API_KEY"
+	UpstreamAuthTypeBearer      UpstreamAuthType = "BEARER"
+	UpstreamAuthTypeBasic       UpstreamAuthType = "BASIC"
+	UpstreamAuthTypeOauth2      UpstreamAuthType = "OAUTH2"
 )
 
 // UpstreamAuth - Authentication the gateway uses against the upstream MCP server, discriminated by `type`. Credential values
 // are stored verbatim: a literal, or a `secret://` URI pointing at a configured secret provider. They are
-// never returned by this API. Omitting `proxy.upstreamAuth`, or declaring `type: NONE`, means the gateway passes
-// the caller's credentials through — and clears any stored upstream authentication.
+// never returned by this API. `NONE` configures no credential of the gateway's own and clears any stored one;
+// omitting `proxy.upstreamAuth` does the same, and a proxy then passes the caller's request through as it came.
+// `PASSTHROUGH` forwards the caller's own credential to a studio's server; a proxy refuses it, `NONE` already
+// letting the caller's request through.
 type UpstreamAuth struct {
-	AimMcpProxySpecAimMcpProxyNoUpstreamAuth     *AimMcpProxySpecAimMcpProxyNoUpstreamAuth     `queryParam:"inline" union:"member"`
-	AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth *AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth `queryParam:"inline" union:"member"`
-	AimMcpProxySpecAimMcpProxyBearerUpstreamAuth *AimMcpProxySpecAimMcpProxyBearerUpstreamAuth `queryParam:"inline" union:"member"`
-	AimMcpProxySpecAimMcpProxyBasicUpstreamAuth  *AimMcpProxySpecAimMcpProxyBasicUpstreamAuth  `queryParam:"inline" union:"member"`
-	AimMcpProxySpecAimMcpProxyOAuth2UpstreamAuth *AimMcpProxySpecAimMcpProxyOAuth2UpstreamAuth `queryParam:"inline" union:"member"`
+	AimMcpProxySpecAimMcpProxyNoUpstreamAuth          *AimMcpProxySpecAimMcpProxyNoUpstreamAuth          `queryParam:"inline" union:"member"`
+	AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth *AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth `queryParam:"inline" union:"member"`
+	AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth      *AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth      `queryParam:"inline" union:"member"`
+	AimMcpProxySpecAimMcpProxyBearerUpstreamAuth      *AimMcpProxySpecAimMcpProxyBearerUpstreamAuth      `queryParam:"inline" union:"member"`
+	AimMcpProxySpecAimMcpProxyBasicUpstreamAuth       *AimMcpProxySpecAimMcpProxyBasicUpstreamAuth       `queryParam:"inline" union:"member"`
+	AimMcpProxySpecAimMcpProxyOAuth2UpstreamAuth      *AimMcpProxySpecAimMcpProxyOAuth2UpstreamAuth      `queryParam:"inline" union:"member"`
 
 	Type UpstreamAuthType
 }
@@ -376,6 +470,18 @@ func CreateUpstreamAuthNone(none AimMcpProxySpecAimMcpProxyNoUpstreamAuth) Upstr
 	return UpstreamAuth{
 		AimMcpProxySpecAimMcpProxyNoUpstreamAuth: &none,
 		Type:                                     typ,
+	}
+}
+
+func CreateUpstreamAuthPassthrough(passthrough AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth) UpstreamAuth {
+	typ := UpstreamAuthTypePassthrough
+
+	typStr := AimMcpProxySpecTypePassthrough(typ)
+	passthrough.Type = &typStr
+
+	return UpstreamAuth{
+		AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth: &passthrough,
+		Type: typ,
 	}
 }
 
@@ -455,6 +561,15 @@ func (u *UpstreamAuth) UnmarshalJSON(data []byte) (err error) {
 		u.AimMcpProxySpecAimMcpProxyNoUpstreamAuth = aimMcpProxySpecAimMcpProxyNoUpstreamAuth
 		u.Type = UpstreamAuthTypeNone
 		return nil
+	case "PASSTHROUGH":
+		aimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth := new(AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth)
+		if err := utils.UnmarshalJSON(data, &aimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == PASSTHROUGH) type AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth within UpstreamAuth: %w", string(data), err)
+		}
+
+		u.AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth = aimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth
+		u.Type = UpstreamAuthTypePassthrough
+		return nil
 	case "API_KEY":
 		aimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth := new(AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth)
 		if err := utils.UnmarshalJSON(data, &aimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth, "", true, nil); err != nil {
@@ -499,6 +614,10 @@ func (u *UpstreamAuth) UnmarshalJSON(data []byte) (err error) {
 func (u UpstreamAuth) MarshalJSON() ([]byte, error) {
 	if u.AimMcpProxySpecAimMcpProxyNoUpstreamAuth != nil {
 		return utils.MarshalJSON(u.AimMcpProxySpecAimMcpProxyNoUpstreamAuth, "", true)
+	}
+
+	if u.AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth != nil {
+		return utils.MarshalJSON(u.AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth, "", true)
 	}
 
 	if u.AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth != nil {
@@ -549,6 +668,13 @@ func (a *AimMcpProxySpecProxy) GetUpstreamAuthNone() *AimMcpProxySpecAimMcpProxy
 	return nil
 }
 
+func (a *AimMcpProxySpecProxy) GetUpstreamAuthPassthrough() *AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth {
+	if v := a.GetUpstreamAuth(); v != nil {
+		return v.AimMcpProxySpecAimMcpProxyPassthroughUpstreamAuth
+	}
+	return nil
+}
+
 func (a *AimMcpProxySpecProxy) GetUpstreamAuthAPIKey() *AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth {
 	if v := a.GetUpstreamAuth(); v != nil {
 		return v.AimMcpProxySpecAimMcpProxyAPIKeyUpstreamAuth
@@ -589,17 +715,26 @@ type AimMcpProxySpecStudio struct {
 	//
 	Tools []AimMcpProxyStudioToolInput `json:"tools"`
 	// One entry per catalog server a tool comes from: the credential the gateway presents to that server,
-	// stored verbatim and never returned, or `type: NONE` to say the server needs none. Nothing is inferred
+	// stored verbatim and never returned, `type: NONE` to say the server needs none, or
+	// `type: PASSTHROUGH` to forward the caller's own credential to it. Nothing is inferred
 	// from the credential the catalog synced the server with. An entry for a server no tool uses, a server
 	// without an entry, or two entries for one server are rejected.
 	//
 	UpstreamAuth []AimMcpProxyStudioUpstreamAuth `json:"upstreamAuth"`
 	// Inserts the platform's fine-grained authorization flow, which runs the `authz-pep` policy on
-	// `tools/call` with the called tool as the resource; `false` removes it. That flow belongs to the
+	// `tools/call` with the called tool as the resource, named by its `authPolicyRef` in the state's
+	// `tools`, an alias resolved to the tool it renames; `false` removes it. That flow belongs to the
 	// platform: `flows` may not carry an `authz-pep` step themselves, and the state reports the declared
 	// flows without it.
 	//
 	EnableFGA *bool `default:"false" json:"enableFGA"`
+	// Inserts the platform's tools list filter flow, which runs the `authz-list-filter` policy on
+	// `tools/list` so each caller sees only the tools the `authz-pep` policy lets them call; `false`
+	// removes it. Needs `enableFGA`. Like the authorization flow, it belongs to the platform: `flows` may
+	// not carry an `authz-list-filter` step themselves, and the state reports the declared flows
+	// without it.
+	//
+	FilterToolsList *bool `default:"false" json:"filterToolsList"`
 }
 
 func (a AimMcpProxySpecStudio) MarshalJSON() ([]byte, error) {
@@ -634,6 +769,13 @@ func (a *AimMcpProxySpecStudio) GetEnableFGA() *bool {
 	return a.EnableFGA
 }
 
+func (a *AimMcpProxySpecStudio) GetFilterToolsList() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.FilterToolsList
+}
+
 // AimMcpProxySpec - Specification of an MCP proxy. In `PROXY` mode the gateway exposes one upstream MCP server, declared under
 // `proxy`, at `contextPath`; in `STUDIO` mode it exposes a curated set of tools picked from catalog MCP
 // servers, declared under `studio`. Both sit behind the declared plans, which
@@ -644,10 +786,9 @@ func (a *AimMcpProxySpecStudio) GetEnableFGA() *bool {
 type AimMcpProxySpec struct {
 	// A unique human readable id identifying this resource
 	Hrid string `json:"hrid"`
-	// Stable identity of the proxy, the name authorization policies reference: lowercase, dot-separated
-	// segments, first segment `mcp-proxy`. Required. Validated,
-	// never repaired: an invalid value, or a value already used by another MCP proxy of the environment, is
-	// rejected. Immutable once the proxy exists — declaring a different value is rejected rather than
+	// Stable identity of the proxy: lowercase, dot-separated segments, first segment `mcp-proxy`. Required.
+	// Validated, never repaired: an invalid value, or a value already used by another MCP proxy of the
+	// environment, is rejected. Immutable once the proxy exists — declaring a different value is rejected rather than
 	// applied. Delete the proxy and declare it again to give it another identity. Uniqueness across the
 	// environment is checked at apply time, not enforced by the store (AIAM-242): two concurrent applies
 	// of the same entityId can both pass.
@@ -699,7 +840,7 @@ type AimMcpProxySpec struct {
 	// Plans consumers subscribe to, converged by name: a declared plan the proxy does not have is created
 	// and published, a plan the proxy holds in staging is published, a plan the declaration no longer
 	// carries is closed — closing terminates its subscriptions — and a plan cannot be changed in place
-	// under the same name. At least one plan is required.
+	// under the same name, except an OAUTH2 plan's `requireSubscription`. At least one plan is required.
 	//
 	Plans []AimMcpProxyPlan `json:"plans"`
 }

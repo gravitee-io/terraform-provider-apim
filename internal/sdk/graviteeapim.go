@@ -3,7 +3,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 1.0.0 and generator version 2.956.1
+// Generated from OpenAPI doc version 1.0.0 and generator version 2.969.4
 
 import (
 	"context"
@@ -191,11 +191,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *GraviteeApim {
 	sdk := &GraviteeApim{
-		SDKVersion: "1.2.0",
+		SDKVersion: "1.2.3",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 1.2.0 2.956.1 1.0.0 github.com/gravitee-io/terraform-provider-apim/internal/sdk",
-			SDKVersion:        "1.2.0",
-			GenVersion:        "2.956.1",
+			UserAgent:         "speakeasy-sdk/terraform 1.2.3 2.969.4 1.0.0 github.com/gravitee-io/terraform-provider-apim/internal/sdk",
+			SDKVersion:        "1.2.3",
+			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "1.0.0",
 			Globals:           globals.Globals{},
 			ServerList:        ServerList,

@@ -23,6 +23,18 @@ const (
 func (e APIType) ToPointer() *APIType {
 	return &e
 }
+
+// APITypeValues returns every known APIType value in schema order.
+func APITypeValues() []APIType {
+	return []APIType{
+		APITypeA2AProxy,
+		APITypeLlmProxy,
+		APITypeMcpProxy,
+		APITypeMessage,
+		APITypeProxy,
+		APITypeNative,
+	}
+}
 func (e *APIType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

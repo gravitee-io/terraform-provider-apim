@@ -20,6 +20,13 @@ const (
 func (e AimCatalogMcpServerSpecTypeOauth2) ToPointer() *AimCatalogMcpServerSpecTypeOauth2 {
 	return &e
 }
+
+// AimCatalogMcpServerSpecTypeOauth2Values returns every known AimCatalogMcpServerSpecTypeOauth2 value in schema order.
+func AimCatalogMcpServerSpecTypeOauth2Values() []AimCatalogMcpServerSpecTypeOauth2 {
+	return []AimCatalogMcpServerSpecTypeOauth2{
+		AimCatalogMcpServerSpecTypeOauth2Oauth2,
+	}
+}
 func (e *AimCatalogMcpServerSpecTypeOauth2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -107,6 +114,13 @@ const (
 func (e TypeHeader) ToPointer() *TypeHeader {
 	return &e
 }
+
+// TypeHeaderValues returns every known TypeHeader value in schema order.
+func TypeHeaderValues() []TypeHeader {
+	return []TypeHeader{
+		TypeHeaderHeader,
+	}
+}
 func (e *TypeHeader) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -174,6 +188,13 @@ const (
 
 func (e AimCatalogMcpServerSpecTypeNone) ToPointer() *AimCatalogMcpServerSpecTypeNone {
 	return &e
+}
+
+// AimCatalogMcpServerSpecTypeNoneValues returns every known AimCatalogMcpServerSpecTypeNone value in schema order.
+func AimCatalogMcpServerSpecTypeNoneValues() []AimCatalogMcpServerSpecTypeNone {
+	return []AimCatalogMcpServerSpecTypeNone{
+		AimCatalogMcpServerSpecTypeNoneNone,
+	}
 }
 func (e *AimCatalogMcpServerSpecTypeNone) UnmarshalJSON(data []byte) error {
 	var v string
@@ -394,11 +415,12 @@ func (a *AimCatalogMcpServerSpecServerConnection) GetAuthOauth2() *AimCatalogMcp
 type AimCatalogMcpServerSpec struct {
 	// A unique human readable id identifying this resource
 	Hrid string `json:"hrid"`
-	// Stable catalog identity of the server, the name authorization policies reference: lowercase, dot-separated
-	// segments, first segment `mcp-server`. Validated, never repaired: an invalid value, or a value already used by
-	// another server of the environment, is rejected. Immutable once the server exists — declaring a different value
-	// is rejected rather than applied, since nothing re-points the policies naming the old one. Delete the server and
-	// declare it again to give it another identity.
+	// Stable catalog identity of the server: lowercase, dot-separated segments, first segment `mcp-server`.
+	// Policies name the server by the `authPolicyRef` the state derives from it. Validated, never repaired: an
+	// invalid value, or a value already used by another server of the environment, is rejected.
+	// Immutable once the server exists — declaring a different value is rejected rather than applied, since nothing
+	// re-points the policies naming the old reference. Delete the server and declare it again to give it another
+	// identity.
 	//
 	EntityID string `json:"entityId"`
 	// Human description shown in the Catalog

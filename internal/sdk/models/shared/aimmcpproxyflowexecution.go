@@ -20,6 +20,14 @@ const (
 func (e Mode) ToPointer() *Mode {
 	return &e
 }
+
+// ModeValues returns every known Mode value in schema order.
+func ModeValues() []Mode {
+	return []Mode{
+		ModeDefault,
+		ModeBestMatch,
+	}
+}
 func (e *Mode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

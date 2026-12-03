@@ -23,6 +23,18 @@ const (
 func (e MetadataFormat) ToPointer() *MetadataFormat {
 	return &e
 }
+
+// MetadataFormatValues returns every known MetadataFormat value in schema order.
+func MetadataFormatValues() []MetadataFormat {
+	return []MetadataFormat{
+		MetadataFormatString,
+		MetadataFormatNumeric,
+		MetadataFormatBoolean,
+		MetadataFormatDate,
+		MetadataFormatMail,
+		MetadataFormatURL,
+	}
+}
 func (e *MetadataFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

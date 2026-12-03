@@ -141,10 +141,9 @@ resource "apim_mcp_proxy" "dev-tools" {
 ### Required
 
 - `context_path` (String) Context path the gateway serves the proxy on; must be available in the environment
-- `entity_id` (String) Stable identity of the proxy, the name authorization policies reference: lowercase, dot-separated
-segments, first segment `mcp-proxy`. Required. Validated,
-never repaired: an invalid value, or a value already used by another MCP proxy of the environment, is
-rejected. Immutable once the proxy exists — declaring a different value is rejected rather than
+- `entity_id` (String) Stable identity of the proxy: lowercase, dot-separated segments, first segment `mcp-proxy`. Required.
+Validated, never repaired: an invalid value, or a value already used by another MCP proxy of the
+environment, is rejected. Immutable once the proxy exists — declaring a different value is rejected rather than
 applied. Delete the proxy and declare it again to give it another identity. Uniqueness across the
 environment is checked at apply time, not enforced by the store (AIAM-242): two concurrent applies
 of the same entityId can both pass.
@@ -158,7 +157,7 @@ must be one of ["PROXY", "STUDIO"]
 - `plans` (Attributes List) Plans consumers subscribe to, converged by name: a declared plan the proxy does not have is created
 and published, a plan the proxy holds in staging is published, a plan the declaration no longer
 carries is closed — closing terminates its subscriptions — and a plan cannot be changed in place
-under the same name. At least one plan is required. (see [below for nested schema](#nestedatt--plans))
+under the same name, except an OAUTH2 plan's `requireSubscription`. At least one plan is required. (see [below for nested schema](#nestedatt--plans))
 
 ### Optional
 
@@ -197,6 +196,8 @@ surface — and `upstreamAuth` converges per server. (see [below for nested sche
 ### Read-Only
 
 - `id` (String) Resource UUID
+- `tools` (Attributes List) For a `STUDIO`, the tools it exposes, in the order of `studio.tools`, each with the identifiers the
+platform derives for it. Absent for a `PROXY`. (see [below for nested schema](#nestedatt--tools))
 
 <a id="nestedatt--plans"></a>
 ### Nested Schema for `plans`
@@ -310,6 +311,11 @@ Optional:
 Optional:
 
 - `provider` (String) The `name` of an `identityProviders` entry of this spec. Not Null
+- `require_subscription` (Boolean) Accept only tokens of clients holding an accepted subscription to this plan. Off, any valid
+token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,
+cannot cut an agent at this plan. Unlike the rest of `security`, it changes in place on the
+published plan, without closing it.
+Default: false
 - `scopes` (List of String) Scopes required on top of the standard MCP scopes; accepted on a `GRAVITEE_AM` provider only, since
 the gateway checks them against the Access Management domain. On a plan added after creation the
 scopes cannot be registered on the domain and are rejected.
@@ -453,8 +459,10 @@ Optional:
 
 - `upstream_auth` (Attributes) Authentication the gateway uses against the upstream MCP server, discriminated by `type`. Credential values
 are stored verbatim: a literal, or a `secret://` URI pointing at a configured secret provider. They are
-never returned by this API. Omitting `proxy.upstreamAuth`, or declaring `type: NONE`, means the gateway passes
-the caller's credentials through — and clears any stored upstream authentication. (see [below for nested schema](#nestedatt--proxy--upstream_auth))
+never returned by this API. `NONE` configures no credential of the gateway's own and clears any stored one;
+omitting `proxy.upstreamAuth` does the same, and a proxy then passes the caller's request through as it came.
+`PASSTHROUGH` forwards the caller's own credential to a studio's server; a proxy refuses it, `NONE` already
+letting the caller's request through. (see [below for nested schema](#nestedatt--proxy--upstream_auth))
 
 <a id="nestedatt--proxy--upstream_auth"></a>
 ### Nested Schema for `proxy.upstream_auth`
@@ -464,8 +472,9 @@ Optional:
 - `api_key` (Attributes) A static API key sent to the upstream server in a header (see [below for nested schema](#nestedatt--proxy--upstream_auth--api_key))
 - `basic` (Attributes) Basic credentials sent to the upstream server (see [below for nested schema](#nestedatt--proxy--upstream_auth--basic))
 - `bearer` (Attributes) A static bearer token sent to the upstream server (see [below for nested schema](#nestedatt--proxy--upstream_auth--bearer))
-- `none` (Attributes) No upstream authentication; the gateway passes the caller's credentials through (see [below for nested schema](#nestedatt--proxy--upstream_auth--none))
+- `none` (Attributes) No upstream authentication; the gateway presents no credential of its own (see [below for nested schema](#nestedatt--proxy--upstream_auth--none))
 - `oauth2` (Attributes) OAuth 2.0 authentication negotiated with the upstream server through MCP elicitation (see [below for nested schema](#nestedatt--proxy--upstream_auth--oauth2))
+- `passthrough` (Attributes) The gateway forwards the caller's own credential to the server; for a studio's servers only (see [below for nested schema](#nestedatt--proxy--upstream_auth--passthrough))
 
 <a id="nestedatt--proxy--upstream_auth--api_key"></a>
 ### Nested Schema for `proxy.upstream_auth.api_key`
@@ -529,6 +538,14 @@ Optional:
 - `type` (String) Type of upstream authentication. Default: "OAUTH2"; must be "OAUTH2"
 
 
+<a id="nestedatt--proxy--upstream_auth--passthrough"></a>
+### Nested Schema for `proxy.upstream_auth.passthrough`
+
+Optional:
+
+- `type` (String) Type of upstream authentication. Default: "PASSTHROUGH"; must be "PASSTHROUGH"
+
+
 
 
 <a id="nestedatt--studio"></a>
@@ -541,16 +558,24 @@ Every server named here needs an `upstreamAuth` entry. On a studio created with 
 provider, a tool added after creation is served but not registered as a scope on the Access
 Management domain; the apply reports it as a warning. (see [below for nested schema](#nestedatt--studio--tools))
 - `upstream_auth` (Attributes List) One entry per catalog server a tool comes from: the credential the gateway presents to that server,
-stored verbatim and never returned, or `type: NONE` to say the server needs none. Nothing is inferred
+stored verbatim and never returned, `type: NONE` to say the server needs none, or
+`type: PASSTHROUGH` to forward the caller's own credential to it. Nothing is inferred
 from the credential the catalog synced the server with. An entry for a server no tool uses, a server
 without an entry, or two entries for one server are rejected. (see [below for nested schema](#nestedatt--studio--upstream_auth))
 
 Optional:
 
 - `enable_fga` (Boolean) Inserts the platform's fine-grained authorization flow, which runs the `authz-pep` policy on
-`tools/call` with the called tool as the resource; `false` removes it. That flow belongs to the
+`tools/call` with the called tool as the resource, named by its `authPolicyRef` in the state's
+`tools`, an alias resolved to the tool it renames; `false` removes it. That flow belongs to the
 platform: `flows` may not carry an `authz-pep` step themselves, and the state reports the declared
 flows without it.
+Default: false
+- `filter_tools_list` (Boolean) Inserts the platform's tools list filter flow, which runs the `authz-list-filter` policy on
+`tools/list` so each caller sees only the tools the `authz-pep` policy lets them call; `false`
+removes it. Needs `enableFGA`. Like the authorization flow, it belongs to the platform: `flows` may
+not carry an `authz-list-filter` step themselves, and the state reports the declared flows
+without it.
 Default: false
 
 <a id="nestedatt--studio--tools"></a>
@@ -565,7 +590,9 @@ better renamed; effective names must be unique across the studio
 
 Read-Only:
 
-- `entity_id` (String) Composed entity id of the tool, the name an authorization policy references, e.g. `mcp-tool.github.create_issue`
+- `entity_id` (String) Catalog identity of the tool, e.g. `mcp-tool.github.create_issue`. Set by the platform and reported in the
+state; a spec carrying it is rejected, so a state re-applied as a spec leaves it out first. The state's
+`tools` repeat it next to the tool's `authPolicyRef`.
 
 
 <a id="nestedatt--studio--upstream_auth"></a>
@@ -575,8 +602,10 @@ Required:
 
 - `auth` (Attributes) Authentication the gateway uses against the upstream MCP server, discriminated by `type`. Credential values
 are stored verbatim: a literal, or a `secret://` URI pointing at a configured secret provider. They are
-never returned by this API. Omitting `proxy.upstreamAuth`, or declaring `type: NONE`, means the gateway passes
-the caller's credentials through — and clears any stored upstream authentication. (see [below for nested schema](#nestedatt--studio--upstream_auth--auth))
+never returned by this API. `NONE` configures no credential of the gateway's own and clears any stored one;
+omitting `proxy.upstreamAuth` does the same, and a proxy then passes the caller's request through as it came.
+`PASSTHROUGH` forwards the caller's own credential to a studio's server; a proxy refuses it, `NONE` already
+letting the caller's request through. (see [below for nested schema](#nestedatt--studio--upstream_auth--auth))
 - `server` (String) HRID of the `catalog/mcp-servers` resource the credential is for
 
 <a id="nestedatt--studio--upstream_auth--auth"></a>
@@ -587,8 +616,9 @@ Optional:
 - `api_key` (Attributes) A static API key sent to the upstream server in a header (see [below for nested schema](#nestedatt--studio--upstream_auth--auth--api_key))
 - `basic` (Attributes) Basic credentials sent to the upstream server (see [below for nested schema](#nestedatt--studio--upstream_auth--auth--basic))
 - `bearer` (Attributes) A static bearer token sent to the upstream server (see [below for nested schema](#nestedatt--studio--upstream_auth--auth--bearer))
-- `none` (Attributes) No upstream authentication; the gateway passes the caller's credentials through (see [below for nested schema](#nestedatt--studio--upstream_auth--auth--none))
+- `none` (Attributes) No upstream authentication; the gateway presents no credential of its own (see [below for nested schema](#nestedatt--studio--upstream_auth--auth--none))
 - `oauth2` (Attributes) OAuth 2.0 authentication negotiated with the upstream server through MCP elicitation (see [below for nested schema](#nestedatt--studio--upstream_auth--auth--oauth2))
+- `passthrough` (Attributes) The gateway forwards the caller's own credential to the server; for a studio's servers only (see [below for nested schema](#nestedatt--studio--upstream_auth--auth--passthrough))
 
 <a id="nestedatt--studio--upstream_auth--auth--api_key"></a>
 ### Nested Schema for `studio.upstream_auth.auth.api_key`
@@ -650,6 +680,31 @@ Optional:
 
 - `scopes` (List of String) Scopes requested with the token
 - `type` (String) Type of upstream authentication. Default: "OAUTH2"; must be "OAUTH2"
+
+
+<a id="nestedatt--studio--upstream_auth--auth--passthrough"></a>
+### Nested Schema for `studio.upstream_auth.auth.passthrough`
+
+Optional:
+
+- `type` (String) Type of upstream authentication. Default: "PASSTHROUGH"; must be "PASSTHROUGH"
+
+
+
+
+
+<a id="nestedatt--tools"></a>
+### Nested Schema for `tools`
+
+Read-Only:
+
+- `alias` (String) Name the studio exposes the tool under, when one is declared
+- `auth_policy_ref` (String) What an authorization policy names the tool by, e.g. `MCPTool::"github.create_issue"`: the resource the
+gateway checks on `tools/call` when `studio.enableFGA` is set. An aliased tool keeps the reference of the
+tool it exposes. Absent for a tool that does not come from a catalog MCP server.
+- `entity_id` (String) Catalog identity of the tool, e.g. `mcp-tool.github.create_issue`
+- `server` (String) Reference of the catalog MCP server the tool comes from, as `studio.tools` reports it
+- `tool` (String) Runtime name of the tool on its server
 
 ## Import
 

@@ -22,6 +22,14 @@ const (
 func (e AimMcpProxyMode) ToPointer() *AimMcpProxyMode {
 	return &e
 }
+
+// AimMcpProxyModeValues returns every known AimMcpProxyMode value in schema order.
+func AimMcpProxyModeValues() []AimMcpProxyMode {
+	return []AimMcpProxyMode{
+		AimMcpProxyModeProxy,
+		AimMcpProxyModeStudio,
+	}
+}
 func (e *AimMcpProxyMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -6,7 +6,7 @@ package shared
 // AimCatalogMcpPromptStatus - A prompt the platform discovered on the upstream server; declared by the server, never by the author
 type AimCatalogMcpPromptStatus struct {
 	Name *string `json:"name,omitempty"`
-	// Composed entity id of the prompt, e.g. `mcp-prompt.github.summarize`
+	// Composed catalog identity of the prompt, e.g. `mcp-prompt.github.summarize`
 	EntityID *string `json:"entityId,omitempty"`
 }
 

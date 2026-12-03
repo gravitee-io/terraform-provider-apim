@@ -19,6 +19,14 @@ const (
 func (e MembershipMemberType) ToPointer() *MembershipMemberType {
 	return &e
 }
+
+// MembershipMemberTypeValues returns every known MembershipMemberType value in schema order.
+func MembershipMemberTypeValues() []MembershipMemberType {
+	return []MembershipMemberType{
+		MembershipMemberTypeUser,
+		MembershipMemberTypeGroup,
+	}
+}
 func (e *MembershipMemberType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

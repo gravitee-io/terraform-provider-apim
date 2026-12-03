@@ -20,6 +20,14 @@ const (
 func (e TracingMaskingStrategyType) ToPointer() *TracingMaskingStrategyType {
 	return &e
 }
+
+// TracingMaskingStrategyTypeValues returns every known TracingMaskingStrategyType value in schema order.
+func TracingMaskingStrategyTypeValues() []TracingMaskingStrategyType {
+	return []TracingMaskingStrategyType{
+		TracingMaskingStrategyTypeFull,
+		TracingMaskingStrategyTypePartial,
+	}
+}
 func (e *TracingMaskingStrategyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

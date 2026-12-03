@@ -6,8 +6,12 @@ package shared
 // AimCatalogMcpToolStatus - A tool the platform discovered on the upstream server; declared by the server, never by the author
 type AimCatalogMcpToolStatus struct {
 	Name *string `json:"name,omitempty"`
-	// Composed entity id of the tool, the name an authorization policy references, e.g. `mcp-tool.github.create_issue`
+	// Composed catalog identity of the tool, e.g. `mcp-tool.github.create_issue`
 	EntityID *string `json:"entityId,omitempty"`
+	// What an authorization policy names the tool by, e.g. `MCPTool::"github.create_issue"`: the resource the
+	// gateway checks on `tools/call` when a studio exposing the tool enables `enableFGA`, whatever its alias
+	//
+	AuthPolicyRef *string `json:"authPolicyRef,omitempty"`
 }
 
 func (a *AimCatalogMcpToolStatus) GetName() *string {
@@ -22,4 +26,11 @@ func (a *AimCatalogMcpToolStatus) GetEntityID() *string {
 		return nil
 	}
 	return a.EntityID
+}
+
+func (a *AimCatalogMcpToolStatus) GetAuthPolicyRef() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AuthPolicyRef
 }

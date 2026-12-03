@@ -22,6 +22,17 @@ const (
 func (e AuthzPolicySpecPolicyType) ToPointer() *AuthzPolicySpecPolicyType {
 	return &e
 }
+
+// AuthzPolicySpecPolicyTypeValues returns every known AuthzPolicySpecPolicyType value in schema order.
+func AuthzPolicySpecPolicyTypeValues() []AuthzPolicySpecPolicyType {
+	return []AuthzPolicySpecPolicyType{
+		AuthzPolicySpecPolicyTypeMcp,
+		AuthzPolicySpecPolicyTypeAgent,
+		AuthzPolicySpecPolicyTypeModel,
+		AuthzPolicySpecPolicyTypeAPI,
+		AuthzPolicySpecPolicyTypeCustom,
+	}
+}
 func (e *AuthzPolicySpecPolicyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
