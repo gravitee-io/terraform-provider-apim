@@ -39,6 +39,7 @@ type CatalogMcpServerDataSource struct {
 
 // CatalogMcpServerDataSourceModel describes the data model.
 type CatalogMcpServerDataSourceModel struct {
+	AuthPolicyRef    types.String                                      `tfsdk:"auth_policy_ref"`
 	Description      types.String                                      `tfsdk:"description"`
 	EntityID         types.String                                      `tfsdk:"entity_id"`
 	EnvironmentID    types.String                                      `tfsdk:"environment_id"`
@@ -65,17 +66,23 @@ func (r *CatalogMcpServerDataSource) Schema(ctx context.Context, req datasource.
 		MarkdownDescription: "CatalogMcpServer DataSource",
 
 		Attributes: map[string]schema.Attribute{
+			"auth_policy_ref": schema.StringAttribute{
+				Computed: true,
+				MarkdownDescription: `What an authorization policy names the server by: its engine type and the slug of ` + "`" + `entityId` + "`" + `, e.g.` + "\n" +
+					`` + "`" + `MCPServer::"github"` + "`" + `. Derived from ` + "`" + `entityId` + "`" + `; a spec carrying it is rejected.`,
+			},
 			"description": schema.StringAttribute{
 				Computed:    true,
 				Description: `Human description shown in the Catalog`,
 			},
 			"entity_id": schema.StringAttribute{
 				Computed: true,
-				MarkdownDescription: `Stable catalog identity of the server, the name authorization policies reference: lowercase, dot-separated` + "\n" +
-					`segments, first segment ` + "`" + `mcp-server` + "`" + `. Validated, never repaired: an invalid value, or a value already used by` + "\n" +
-					`another server of the environment, is rejected. Immutable once the server exists — declaring a different value` + "\n" +
-					`is rejected rather than applied, since nothing re-points the policies naming the old one. Delete the server and` + "\n" +
-					`declare it again to give it another identity.`,
+				MarkdownDescription: `Stable catalog identity of the server: lowercase, dot-separated segments, first segment ` + "`" + `mcp-server` + "`" + `.` + "\n" +
+					`Policies name the server by the ` + "`" + `authPolicyRef` + "`" + ` the state derives from it. Validated, never repaired: an` + "\n" +
+					`invalid value, or a value already used by another server of the environment, is rejected.` + "\n" +
+					`Immutable once the server exists — declaring a different value is rejected rather than applied, since nothing` + "\n" +
+					`re-points the policies naming the old reference. Delete the server and declare it again to give it another` + "\n" +
+					`identity.`,
 			},
 			"environment_id": schema.StringAttribute{
 				Computed:    true,
@@ -109,7 +116,7 @@ func (r *CatalogMcpServerDataSource) Schema(ctx context.Context, req datasource.
 					Attributes: map[string]schema.Attribute{
 						"entity_id": schema.StringAttribute{
 							Computed:    true,
-							Description: `Composed entity id of the prompt, e.g. ` + "`" + `mcp-prompt.github.summarize` + "`" + ``,
+							Description: `Composed catalog identity of the prompt, e.g. ` + "`" + `mcp-prompt.github.summarize` + "`" + ``,
 						},
 						"name": schema.StringAttribute{
 							Computed: true,
@@ -127,7 +134,7 @@ func (r *CatalogMcpServerDataSource) Schema(ctx context.Context, req datasource.
 					Attributes: map[string]schema.Attribute{
 						"entity_id": schema.StringAttribute{
 							Computed:    true,
-							Description: `Composed entity id of the resource, e.g. ` + "`" + `mcp-resource.github.readme` + "`" + ``,
+							Description: `Composed catalog identity of the resource, e.g. ` + "`" + `mcp-resource.github.readme` + "`" + ``,
 						},
 						"name": schema.StringAttribute{
 							Computed: true,
@@ -168,9 +175,14 @@ func (r *CatalogMcpServerDataSource) Schema(ctx context.Context, req datasource.
 				Computed: true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"auth_policy_ref": schema.StringAttribute{
+							Computed: true,
+							MarkdownDescription: `What an authorization policy names the tool by, e.g. ` + "`" + `MCPTool::"github.create_issue"` + "`" + `: the resource the` + "\n" +
+								`gateway checks on ` + "`" + `tools/call` + "`" + ` when a studio exposing the tool enables ` + "`" + `enableFGA` + "`" + `, whatever its alias`,
+						},
 						"entity_id": schema.StringAttribute{
 							Computed:    true,
-							Description: `Composed entity id of the tool, the name an authorization policy references, e.g. ` + "`" + `mcp-tool.github.create_issue` + "`" + ``,
+							Description: `Composed catalog identity of the tool, e.g. ` + "`" + `mcp-tool.github.create_issue` + "`" + ``,
 						},
 						"name": schema.StringAttribute{
 							Computed: true,

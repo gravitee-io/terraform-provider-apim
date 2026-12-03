@@ -8,6 +8,7 @@ import (
 )
 
 type AimMcpProxyStateStudio struct {
-	EnableFGA types.Bool              `tfsdk:"enable_fga"`
-	Tools     []AimMcpProxyStudioTool `tfsdk:"tools"`
+	EnableFGA       types.Bool              `tfsdk:"enable_fga"`
+	FilterToolsList types.Bool              `tfsdk:"filter_tools_list"`
+	Tools           []AimMcpProxyStudioTool `tfsdk:"tools"`
 }

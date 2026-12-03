@@ -319,7 +319,7 @@ func (e *AimMcpProxyUpstreamAuthTypeNone) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth - No upstream authentication; the gateway passes the caller's credentials through
+// AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth - No upstream authentication; the gateway presents no credential of its own
 type AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth struct {
 	// Type of upstream authentication
 	Type *AimMcpProxyUpstreamAuthTypeNone `default:"NONE" json:"type"`
@@ -346,17 +346,19 @@ func (a *AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth) GetType() *AimMcpProx
 type AimMcpProxyUpstreamAuthType string
 
 const (
-	AimMcpProxyUpstreamAuthTypeNoneValue   AimMcpProxyUpstreamAuthType = "NONE"
-	AimMcpProxyUpstreamAuthTypeAPIKeyValue AimMcpProxyUpstreamAuthType = "API_KEY"
-	AimMcpProxyUpstreamAuthTypeBearerValue AimMcpProxyUpstreamAuthType = "BEARER"
-	AimMcpProxyUpstreamAuthTypeBasicValue  AimMcpProxyUpstreamAuthType = "BASIC"
-	AimMcpProxyUpstreamAuthTypeOauth2Value AimMcpProxyUpstreamAuthType = "OAUTH2"
+	AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth     AimMcpProxyUpstreamAuthType = "AimMcpProxyUpstreamAuth_AimMcpProxyNoUpstreamAuth"
+	AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth AimMcpProxyUpstreamAuthType = "AimMcpProxyUpstreamAuth_AimMcpProxyApiKeyUpstreamAuth"
+	AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth AimMcpProxyUpstreamAuthType = "AimMcpProxyUpstreamAuth_AimMcpProxyBearerUpstreamAuth"
+	AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth  AimMcpProxyUpstreamAuthType = "AimMcpProxyUpstreamAuth_AimMcpProxyBasicUpstreamAuth"
+	AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth AimMcpProxyUpstreamAuthType = "AimMcpProxyUpstreamAuth_AimMcpProxyOAuth2UpstreamAuth"
 )
 
 // AimMcpProxyUpstreamAuth - Authentication the gateway uses against the upstream MCP server, discriminated by `type`. Credential values
 // are stored verbatim: a literal, or a `secret://` URI pointing at a configured secret provider. They are
-// never returned by this API. Omitting `proxy.upstreamAuth`, or declaring `type: NONE`, means the gateway passes
-// the caller's credentials through — and clears any stored upstream authentication.
+// never returned by this API. `NONE` configures no credential of the gateway's own and clears any stored one;
+// omitting `proxy.upstreamAuth` does the same, and a proxy then passes the caller's request through as it came.
+// `PASSTHROUGH` forwards the caller's own credential to a studio's server; a proxy refuses it, `NONE` already
+// letting the caller's request through.
 type AimMcpProxyUpstreamAuth struct {
 	AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth     *AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth     `queryParam:"inline" union:"member"`
 	AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth *AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth `queryParam:"inline" union:"member"`
@@ -367,62 +369,47 @@ type AimMcpProxyUpstreamAuth struct {
 	Type AimMcpProxyUpstreamAuthType
 }
 
-func CreateAimMcpProxyUpstreamAuthNone(none AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth) AimMcpProxyUpstreamAuth {
-	typ := AimMcpProxyUpstreamAuthTypeNoneValue
-
-	typStr := AimMcpProxyUpstreamAuthTypeNone(typ)
-	none.Type = &typStr
+func CreateAimMcpProxyUpstreamAuthAimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth(aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth) AimMcpProxyUpstreamAuth {
+	typ := AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth
 
 	return AimMcpProxyUpstreamAuth{
-		AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth: &none,
+		AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth: &aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth,
 		Type: typ,
 	}
 }
 
-func CreateAimMcpProxyUpstreamAuthAPIKey(apiKey AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth) AimMcpProxyUpstreamAuth {
-	typ := AimMcpProxyUpstreamAuthTypeAPIKeyValue
-
-	typStr := AimMcpProxyUpstreamAuthTypeAPIKey(typ)
-	apiKey.Type = &typStr
+func CreateAimMcpProxyUpstreamAuthAimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth(aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth) AimMcpProxyUpstreamAuth {
+	typ := AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth
 
 	return AimMcpProxyUpstreamAuth{
-		AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth: &apiKey,
+		AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth: &aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth,
 		Type: typ,
 	}
 }
 
-func CreateAimMcpProxyUpstreamAuthBearer(bearer AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth) AimMcpProxyUpstreamAuth {
-	typ := AimMcpProxyUpstreamAuthTypeBearerValue
-
-	typStr := AimMcpProxyUpstreamAuthTypeBearer(typ)
-	bearer.Type = &typStr
+func CreateAimMcpProxyUpstreamAuthAimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth(aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth) AimMcpProxyUpstreamAuth {
+	typ := AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth
 
 	return AimMcpProxyUpstreamAuth{
-		AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth: &bearer,
+		AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth: &aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth,
 		Type: typ,
 	}
 }
 
-func CreateAimMcpProxyUpstreamAuthBasic(basic AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth) AimMcpProxyUpstreamAuth {
-	typ := AimMcpProxyUpstreamAuthTypeBasicValue
-
-	typStr := AimMcpProxyUpstreamAuthTypeBasic(typ)
-	basic.Type = &typStr
+func CreateAimMcpProxyUpstreamAuthAimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth(aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth) AimMcpProxyUpstreamAuth {
+	typ := AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth
 
 	return AimMcpProxyUpstreamAuth{
-		AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth: &basic,
+		AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth: &aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth,
 		Type: typ,
 	}
 }
 
-func CreateAimMcpProxyUpstreamAuthOauth2(oauth2 AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth) AimMcpProxyUpstreamAuth {
-	typ := AimMcpProxyUpstreamAuthTypeOauth2Value
-
-	typStr := AimMcpProxyUpstreamAuthTypeOauth2(typ)
-	oauth2.Type = &typStr
+func CreateAimMcpProxyUpstreamAuthAimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth(aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth) AimMcpProxyUpstreamAuth {
+	typ := AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth
 
 	return AimMcpProxyUpstreamAuth{
-		AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth: &oauth2,
+		AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth: &aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth,
 		Type: typ,
 	}
 }
@@ -436,60 +423,76 @@ func (u *AimMcpProxyUpstreamAuth) UnmarshalJSON(data []byte) (err error) {
 		}
 	}()
 
-	type discriminator struct {
-		Type string `json:"type"`
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth = AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth{}
+	if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth,
+			Value: &aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth,
+		})
 	}
 
-	dis := new(discriminator)
-	if err := json.Unmarshal(data, &dis); err != nil {
-		return fmt.Errorf("could not unmarshal discriminator: %w", err)
+	var aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth = AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth{}
+	if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth,
+			Value: &aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth,
+		})
 	}
 
-	switch dis.Type {
-	case "NONE":
-		aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth := new(AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth)
-		if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == NONE) type AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth within AimMcpProxyUpstreamAuth: %w", string(data), err)
-		}
+	var aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth = AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth{}
+	if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth,
+			Value: &aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth,
+		})
+	}
 
-		u.AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth = aimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth
-		u.Type = AimMcpProxyUpstreamAuthTypeNoneValue
+	var aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth = AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth{}
+	if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth,
+			Value: &aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth,
+		})
+	}
+
+	var aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth = AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth{}
+	if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth,
+			Value: &aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for AimMcpProxyUpstreamAuth", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for AimMcpProxyUpstreamAuth", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(AimMcpProxyUpstreamAuthType)
+	switch best.Type {
+	case AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth:
+		u.AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth = best.Value.(*AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth)
 		return nil
-	case "API_KEY":
-		aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth := new(AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth)
-		if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == API_KEY) type AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth within AimMcpProxyUpstreamAuth: %w", string(data), err)
-		}
-
-		u.AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth = aimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth
-		u.Type = AimMcpProxyUpstreamAuthTypeAPIKeyValue
+	case AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth:
+		u.AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth = best.Value.(*AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth)
 		return nil
-	case "BEARER":
-		aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth := new(AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth)
-		if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == BEARER) type AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth within AimMcpProxyUpstreamAuth: %w", string(data), err)
-		}
-
-		u.AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth = aimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth
-		u.Type = AimMcpProxyUpstreamAuthTypeBearerValue
+	case AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth:
+		u.AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth = best.Value.(*AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth)
 		return nil
-	case "BASIC":
-		aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth := new(AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth)
-		if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == BASIC) type AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth within AimMcpProxyUpstreamAuth: %w", string(data), err)
-		}
-
-		u.AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth = aimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth
-		u.Type = AimMcpProxyUpstreamAuthTypeBasicValue
+	case AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth:
+		u.AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth = best.Value.(*AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth)
 		return nil
-	case "OAUTH2":
-		aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth := new(AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth)
-		if err := utils.UnmarshalJSON(data, &aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == OAUTH2) type AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth within AimMcpProxyUpstreamAuth: %w", string(data), err)
-		}
-
-		u.AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth = aimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth
-		u.Type = AimMcpProxyUpstreamAuthTypeOauth2Value
+	case AimMcpProxyUpstreamAuthTypeAimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth:
+		u.AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth = best.Value.(*AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth)
 		return nil
 	}
 

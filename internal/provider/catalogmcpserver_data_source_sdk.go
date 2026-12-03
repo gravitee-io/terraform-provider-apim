@@ -17,6 +17,7 @@ func (r *CatalogMcpServerDataSourceModel) RefreshFromSharedAimCatalogMcpServerSt
 	var diags diag.Diagnostics
 
 	if resp != nil {
+		r.AuthPolicyRef = types.StringPointerValue(resp.AuthPolicyRef)
 		r.Description = types.StringPointerValue(resp.Description)
 		r.EntityID = types.StringValue(resp.EntityID)
 		r.EnvironmentID = types.StringPointerValue(resp.EnvironmentID)
@@ -65,6 +66,7 @@ func (r *CatalogMcpServerDataSourceModel) RefreshFromSharedAimCatalogMcpServerSt
 		for _, toolsItem := range resp.Tools {
 			var tools tfTypes.AimCatalogMcpToolStatus
 
+			tools.AuthPolicyRef = types.StringPointerValue(toolsItem.AuthPolicyRef)
 			tools.EntityID = types.StringPointerValue(toolsItem.EntityID)
 			tools.Name = types.StringPointerValue(toolsItem.Name)
 

@@ -179,7 +179,7 @@ func (r *SharedPolicyGroupResource) Schema(ctx context.Context, req resource.Sch
 							Optional:    true,
 							Description: `A description for the step`,
 							Validators: []validator.String{
-								stringvalidator.UTF8LengthAtMost(256),
+								stringvalidator.UTF8LengthAtMost(4000),
 							},
 						},
 						"enabled": schema.BoolAttribute{

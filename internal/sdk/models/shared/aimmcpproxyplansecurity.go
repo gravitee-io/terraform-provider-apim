@@ -44,6 +44,12 @@ type AimMcpProxyOAuth2PlanSecurity struct {
 	// scopes cannot be registered on the domain and are rejected.
 	//
 	Scopes []string `json:"scopes,omitempty"`
+	// Accept only tokens of clients holding an accepted subscription to this plan. Off, any valid
+	// token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,
+	// cannot cut an agent at this plan. Unlike the rest of `security`, it changes in place on the
+	// published plan, without closing it.
+	//
+	RequireSubscription *bool `default:"false" json:"requireSubscription"`
 	// Type of plan security
 	Type *AimMcpProxyPlanSecurityTypeOauth2 `default:"OAUTH2" json:"type"`
 }
@@ -71,6 +77,13 @@ func (a *AimMcpProxyOAuth2PlanSecurity) GetScopes() []string {
 		return nil
 	}
 	return a.Scopes
+}
+
+func (a *AimMcpProxyOAuth2PlanSecurity) GetRequireSubscription() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.RequireSubscription
 }
 
 func (a *AimMcpProxyOAuth2PlanSecurity) GetType() *AimMcpProxyPlanSecurityTypeOauth2 {

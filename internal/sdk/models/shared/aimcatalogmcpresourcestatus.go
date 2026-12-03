@@ -7,7 +7,7 @@ package shared
 type AimCatalogMcpResourceStatus struct {
 	URI  *string `json:"uri,omitempty"`
 	Name *string `json:"name,omitempty"`
-	// Composed entity id of the resource, e.g. `mcp-resource.github.readme`
+	// Composed catalog identity of the resource, e.g. `mcp-resource.github.readme`
 	EntityID *string `json:"entityId,omitempty"`
 }
 

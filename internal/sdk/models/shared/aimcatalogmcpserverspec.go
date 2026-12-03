@@ -394,11 +394,12 @@ func (a *AimCatalogMcpServerSpecServerConnection) GetAuthOauth2() *AimCatalogMcp
 type AimCatalogMcpServerSpec struct {
 	// A unique human readable id identifying this resource
 	Hrid string `json:"hrid"`
-	// Stable catalog identity of the server, the name authorization policies reference: lowercase, dot-separated
-	// segments, first segment `mcp-server`. Validated, never repaired: an invalid value, or a value already used by
-	// another server of the environment, is rejected. Immutable once the server exists — declaring a different value
-	// is rejected rather than applied, since nothing re-points the policies naming the old one. Delete the server and
-	// declare it again to give it another identity.
+	// Stable catalog identity of the server: lowercase, dot-separated segments, first segment `mcp-server`.
+	// Policies name the server by the `authPolicyRef` the state derives from it. Validated, never repaired: an
+	// invalid value, or a value already used by another server of the environment, is rejected.
+	// Immutable once the server exists — declaring a different value is rejected rather than applied, since nothing
+	// re-points the policies naming the old reference. Delete the server and declare it again to give it another
+	// identity.
 	//
 	EntityID string `json:"entityId"`
 	// Human description shown in the Catalog

@@ -33,11 +33,19 @@ type AimMcpProxyStateStudio struct {
 	//
 	Tools []AimMcpProxyStudioTool `json:"tools"`
 	// Inserts the platform's fine-grained authorization flow, which runs the `authz-pep` policy on
-	// `tools/call` with the called tool as the resource; `false` removes it. That flow belongs to the
+	// `tools/call` with the called tool as the resource, named by its `authPolicyRef` in the state's
+	// `tools`, an alias resolved to the tool it renames; `false` removes it. That flow belongs to the
 	// platform: `flows` may not carry an `authz-pep` step themselves, and the state reports the declared
 	// flows without it.
 	//
 	EnableFGA *bool `default:"false" json:"enableFGA"`
+	// Inserts the platform's tools list filter flow, which runs the `authz-list-filter` policy on
+	// `tools/list` so each caller sees only the tools the `authz-pep` policy lets them call; `false`
+	// removes it. Needs `enableFGA`. Like the authorization flow, it belongs to the platform: `flows` may
+	// not carry an `authz-list-filter` step themselves, and the state reports the declared flows
+	// without it.
+	//
+	FilterToolsList *bool `default:"false" json:"filterToolsList"`
 }
 
 func (a AimMcpProxyStateStudio) MarshalJSON() ([]byte, error) {
@@ -65,21 +73,40 @@ func (a *AimMcpProxyStateStudio) GetEnableFGA() *bool {
 	return a.EnableFGA
 }
 
+func (a *AimMcpProxyStateStudio) GetFilterToolsList() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.FilterToolsList
+}
+
 // AimMcpProxyState - State of an MCP proxy that has been created or updated, in the shape of its spec. Identity providers are
 // read off the resources of its API and plans off APIM, both sorted by name; `state` is the lifecycle APIM
 // observes; `flows` and each plan's `flows` are read off APIM in stored order, step configurations as
 // stored, and are absent when there are none; `flowExecution` is reported when it differs from APIM's
 // defaults. For a `STUDIO`, `studio.tools` is read off the stored specification with each tool's
 // `entityId` and sorted by server then tool, `studio.upstreamAuth` off the stored backends without
-// credentials, and `studio.enableFGA` off the API's flows, which `flows` reports without the platform's
-// authorization flow.
+// credentials, and `studio.enableFGA` and `studio.filterToolsList` off the API's flows, which `flows`
+// reports without the platform's authorization flows. `tools` lists the same tools in the same order, with
+// their `authPolicyRef`.
 type AimMcpProxyState struct {
+	// Resource UUID
+	ID *string `json:"id,omitempty"`
+	// The environment ID
+	EnvironmentID *string `json:"environmentId,omitempty"`
+	// The organization ID
+	OrganizationID *string `json:"organizationId,omitempty"`
+	// Findings about the applied spec
+	Errors *AimErrors `json:"errors,omitempty"`
+	// For a `STUDIO`, the tools it exposes, in the order of `studio.tools`, each with the identifiers the
+	// platform derives for it. Absent for a `PROXY`.
+	//
+	Tools []AimMcpProxyToolStatus `json:"tools,omitempty"`
 	// A unique human readable id identifying this resource
 	Hrid string `json:"hrid"`
-	// Stable identity of the proxy, the name authorization policies reference: lowercase, dot-separated
-	// segments, first segment `mcp-proxy`. Required. Validated,
-	// never repaired: an invalid value, or a value already used by another MCP proxy of the environment, is
-	// rejected. Immutable once the proxy exists — declaring a different value is rejected rather than
+	// Stable identity of the proxy: lowercase, dot-separated segments, first segment `mcp-proxy`. Required.
+	// Validated, never repaired: an invalid value, or a value already used by another MCP proxy of the
+	// environment, is rejected. Immutable once the proxy exists — declaring a different value is rejected rather than
 	// applied. Delete the proxy and declare it again to give it another identity. Uniqueness across the
 	// environment is checked at apply time, not enforced by the store (AIAM-242): two concurrent applies
 	// of the same entityId can both pass.
@@ -131,17 +158,9 @@ type AimMcpProxyState struct {
 	// Plans consumers subscribe to, converged by name: a declared plan the proxy does not have is created
 	// and published, a plan the proxy holds in staging is published, a plan the declaration no longer
 	// carries is closed — closing terminates its subscriptions — and a plan cannot be changed in place
-	// under the same name. At least one plan is required.
+	// under the same name, except an OAUTH2 plan's `requireSubscription`. At least one plan is required.
 	//
 	Plans []AimMcpProxyPlan `json:"plans"`
-	// Resource UUID
-	ID *string `json:"id,omitempty"`
-	// The environment ID
-	EnvironmentID *string `json:"environmentId,omitempty"`
-	// The organization ID
-	OrganizationID *string `json:"organizationId,omitempty"`
-	// Findings about the applied spec
-	Errors *AimErrors `json:"errors,omitempty"`
 }
 
 func (a AimMcpProxyState) MarshalJSON() ([]byte, error) {
@@ -153,6 +172,41 @@ func (a *AimMcpProxyState) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AimMcpProxyState) GetID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ID
+}
+
+func (a *AimMcpProxyState) GetEnvironmentID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.EnvironmentID
+}
+
+func (a *AimMcpProxyState) GetOrganizationID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.OrganizationID
+}
+
+func (a *AimMcpProxyState) GetErrors() *AimErrors {
+	if a == nil {
+		return nil
+	}
+	return a.Errors
+}
+
+func (a *AimMcpProxyState) GetTools() []AimMcpProxyToolStatus {
+	if a == nil {
+		return nil
+	}
+	return a.Tools
 }
 
 func (a *AimMcpProxyState) GetHrid() string {
@@ -244,32 +298,4 @@ func (a *AimMcpProxyState) GetPlans() []AimMcpProxyPlan {
 		return []AimMcpProxyPlan{}
 	}
 	return a.Plans
-}
-
-func (a *AimMcpProxyState) GetID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.ID
-}
-
-func (a *AimMcpProxyState) GetEnvironmentID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.EnvironmentID
-}
-
-func (a *AimMcpProxyState) GetOrganizationID() *string {
-	if a == nil {
-		return nil
-	}
-	return a.OrganizationID
-}
-
-func (a *AimMcpProxyState) GetErrors() *AimErrors {
-	if a == nil {
-		return nil
-	}
-	return a.Errors
 }

@@ -56,6 +56,7 @@ type McpProxyDataSourceModel struct {
 	Proxy             *tfTypes.AimMcpProxyStateProxy              `tfsdk:"proxy"`
 	State             types.String                                `tfsdk:"state"`
 	Studio            *tfTypes.AimMcpProxyStateStudio             `tfsdk:"studio"`
+	Tools             []tfTypes.AimMcpProxyToolStatus             `tfsdk:"tools"`
 }
 
 // Metadata returns the data source type name.
@@ -79,10 +80,9 @@ func (r *McpProxyDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 			},
 			"entity_id": schema.StringAttribute{
 				Computed: true,
-				MarkdownDescription: `Stable identity of the proxy, the name authorization policies reference: lowercase, dot-separated` + "\n" +
-					`segments, first segment ` + "`" + `mcp-proxy` + "`" + `. Required. Validated,` + "\n" +
-					`never repaired: an invalid value, or a value already used by another MCP proxy of the environment, is` + "\n" +
-					`rejected. Immutable once the proxy exists — declaring a different value is rejected rather than` + "\n" +
+				MarkdownDescription: `Stable identity of the proxy: lowercase, dot-separated segments, first segment ` + "`" + `mcp-proxy` + "`" + `. Required.` + "\n" +
+					`Validated, never repaired: an invalid value, or a value already used by another MCP proxy of the` + "\n" +
+					`environment, is rejected. Immutable once the proxy exists — declaring a different value is rejected rather than` + "\n" +
 					`applied. Delete the proxy and declare it again to give it another identity. Uniqueness across the` + "\n" +
 					`environment is checked at apply time, not enforced by the store (AIAM-242): two concurrent applies` + "\n" +
 					`of the same entityId can both pass.`,
@@ -518,6 +518,13 @@ func (r *McpProxyDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 											Computed:    true,
 											Description: `The ` + "`" + `name` + "`" + ` of an ` + "`" + `identityProviders` + "`" + ` entry of this spec`,
 										},
+										"require_subscription": schema.BoolAttribute{
+											Computed: true,
+											MarkdownDescription: `Accept only tokens of clients holding an accepted subscription to this plan. Off, any valid` + "\n" +
+												`token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,` + "\n" +
+												`cannot cut an agent at this plan. Unlike the rest of ` + "`" + `security` + "`" + `, it changes in place on the` + "\n" +
+												`published plan, without closing it.`,
+										},
 										"scopes": schema.ListAttribute{
 											Computed:    true,
 											ElementType: types.StringType,
@@ -541,7 +548,7 @@ func (r *McpProxyDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 				MarkdownDescription: `Plans consumers subscribe to, converged by name: a declared plan the proxy does not have is created` + "\n" +
 					`and published, a plan the proxy holds in staging is published, a plan the declaration no longer` + "\n" +
 					`carries is closed — closing terminates its subscriptions — and a plan cannot be changed in place` + "\n" +
-					`under the same name. At least one plan is required.`,
+					`under the same name, except an OAUTH2 plan's ` + "`" + `requireSubscription` + "`" + `. At least one plan is required.`,
 			},
 			"proxy": schema.SingleNestedAttribute{
 				Computed: true,
@@ -569,9 +576,18 @@ func (r *McpProxyDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 					"enable_fga": schema.BoolAttribute{
 						Computed: true,
 						MarkdownDescription: `Inserts the platform's fine-grained authorization flow, which runs the ` + "`" + `authz-pep` + "`" + ` policy on` + "\n" +
-							`` + "`" + `tools/call` + "`" + ` with the called tool as the resource; ` + "`" + `false` + "`" + ` removes it. That flow belongs to the` + "\n" +
+							`` + "`" + `tools/call` + "`" + ` with the called tool as the resource, named by its ` + "`" + `authPolicyRef` + "`" + ` in the state's` + "\n" +
+							`` + "`" + `tools` + "`" + `, an alias resolved to the tool it renames; ` + "`" + `false` + "`" + ` removes it. That flow belongs to the` + "\n" +
 							`platform: ` + "`" + `flows` + "`" + ` may not carry an ` + "`" + `authz-pep` + "`" + ` step themselves, and the state reports the declared` + "\n" +
 							`flows without it.`,
+					},
+					"filter_tools_list": schema.BoolAttribute{
+						Computed: true,
+						MarkdownDescription: `Inserts the platform's tools list filter flow, which runs the ` + "`" + `authz-list-filter` + "`" + ` policy on` + "\n" +
+							`` + "`" + `tools/list` + "`" + ` so each caller sees only the tools the ` + "`" + `authz-pep` + "`" + ` policy lets them call; ` + "`" + `false` + "`" + `` + "\n" +
+							`removes it. Needs ` + "`" + `enableFGA` + "`" + `. Like the authorization flow, it belongs to the platform: ` + "`" + `flows` + "`" + ` may` + "\n" +
+							`not carry an ` + "`" + `authz-list-filter` + "`" + ` step themselves, and the state reports the declared flows` + "\n" +
+							`without it.`,
 					},
 					"tools": schema.ListNestedAttribute{
 						Computed: true,
@@ -583,8 +599,10 @@ func (r *McpProxyDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 										`better renamed; effective names must be unique across the studio`,
 								},
 								"entity_id": schema.StringAttribute{
-									Computed:    true,
-									Description: `Composed entity id of the tool, the name an authorization policy references, e.g. ` + "`" + `mcp-tool.github.create_issue` + "`" + ``,
+									Computed: true,
+									MarkdownDescription: `Catalog identity of the tool, e.g. ` + "`" + `mcp-tool.github.create_issue` + "`" + `. Set by the platform and reported in the` + "\n" +
+										`state; a spec carrying it is rejected, so a state re-applied as a spec leaves it out first. The state's` + "\n" +
+										`` + "`" + `tools` + "`" + ` repeat it next to the tool's ` + "`" + `authPolicyRef` + "`" + `.`,
 								},
 								"server": schema.StringAttribute{
 									Computed:    true,
@@ -606,6 +624,37 @@ func (r *McpProxyDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 					`gateway presents to each of those servers, and whether the platform's fine-grained authorization runs on` + "\n" +
 					`tool calls. Tools converge as a set — adding, removing or re-aliasing one replaces the studio's tool` + "\n" +
 					`surface — and ` + "`" + `upstreamAuth` + "`" + ` converges per server.`,
+			},
+			"tools": schema.ListNestedAttribute{
+				Computed: true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"alias": schema.StringAttribute{
+							Computed:    true,
+							Description: `Name the studio exposes the tool under, when one is declared`,
+						},
+						"auth_policy_ref": schema.StringAttribute{
+							Computed: true,
+							MarkdownDescription: `What an authorization policy names the tool by, e.g. ` + "`" + `MCPTool::"github.create_issue"` + "`" + `: the resource the` + "\n" +
+								`gateway checks on ` + "`" + `tools/call` + "`" + ` when ` + "`" + `studio.enableFGA` + "`" + ` is set. An aliased tool keeps the reference of the` + "\n" +
+								`tool it exposes. Absent for a tool that does not come from a catalog MCP server.`,
+						},
+						"entity_id": schema.StringAttribute{
+							Computed:    true,
+							Description: `Catalog identity of the tool, e.g. ` + "`" + `mcp-tool.github.create_issue` + "`" + ``,
+						},
+						"server": schema.StringAttribute{
+							Computed:    true,
+							Description: `Reference of the catalog MCP server the tool comes from, as ` + "`" + `studio.tools` + "`" + ` reports it`,
+						},
+						"tool": schema.StringAttribute{
+							Computed:    true,
+							Description: `Runtime name of the tool on its server`,
+						},
+					},
+				},
+				MarkdownDescription: `For a ` + "`" + `STUDIO` + "`" + `, the tools it exposes, in the order of ` + "`" + `studio.tools` + "`" + `, each with the identifiers the` + "\n" +
+					`platform derives for it. Absent for a ` + "`" + `PROXY` + "`" + `.`,
 			},
 		},
 	}

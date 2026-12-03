@@ -9,8 +9,10 @@ type AimMcpProxyStudioUpstreamAuth struct {
 	Server string `json:"server"`
 	// Authentication the gateway uses against the upstream MCP server, discriminated by `type`. Credential values
 	// are stored verbatim: a literal, or a `secret://` URI pointing at a configured secret provider. They are
-	// never returned by this API. Omitting `proxy.upstreamAuth`, or declaring `type: NONE`, means the gateway passes
-	// the caller's credentials through — and clears any stored upstream authentication.
+	// never returned by this API. `NONE` configures no credential of the gateway's own and clears any stored one;
+	// omitting `proxy.upstreamAuth` does the same, and a proxy then passes the caller's request through as it came.
+	// `PASSTHROUGH` forwards the caller's own credential to a studio's server; a proxy refuses it, `NONE` already
+	// letting the caller's request through.
 	//
 	Auth AimMcpProxyUpstreamAuth `json:"auth"`
 }
@@ -27,24 +29,4 @@ func (a *AimMcpProxyStudioUpstreamAuth) GetAuth() AimMcpProxyUpstreamAuth {
 		return AimMcpProxyUpstreamAuth{}
 	}
 	return a.Auth
-}
-
-func (a *AimMcpProxyStudioUpstreamAuth) GetAuthNone() *AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth {
-	return a.GetAuth().AimMcpProxyUpstreamAuthAimMcpProxyNoUpstreamAuth
-}
-
-func (a *AimMcpProxyStudioUpstreamAuth) GetAuthAPIKey() *AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth {
-	return a.GetAuth().AimMcpProxyUpstreamAuthAimMcpProxyAPIKeyUpstreamAuth
-}
-
-func (a *AimMcpProxyStudioUpstreamAuth) GetAuthBearer() *AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth {
-	return a.GetAuth().AimMcpProxyUpstreamAuthAimMcpProxyBearerUpstreamAuth
-}
-
-func (a *AimMcpProxyStudioUpstreamAuth) GetAuthBasic() *AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth {
-	return a.GetAuth().AimMcpProxyUpstreamAuthAimMcpProxyBasicUpstreamAuth
-}
-
-func (a *AimMcpProxyStudioUpstreamAuth) GetAuthOauth2() *AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth {
-	return a.GetAuth().AimMcpProxyUpstreamAuthAimMcpProxyOAuth2UpstreamAuth
 }
