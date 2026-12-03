@@ -315,7 +315,6 @@ Optional:
 token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,
 cannot cut an agent at this plan. Unlike the rest of `security`, it changes in place on the
 published plan, without closing it.
-Default: false
 - `scopes` (List of String) Scopes required on top of the standard MCP scopes; accepted on a `GRAVITEE_AM` provider only, since
 the gateway checks them against the Access Management domain. On a plan added after creation the
 scopes cannot be registered on the domain and are rejected.
@@ -576,7 +575,6 @@ Default: false
 removes it. Needs `enableFGA`. Like the authorization flow, it belongs to the platform: `flows` may
 not carry an `authz-list-filter` step themselves, and the state reports the declared flows
 without it.
-Default: false
 
 <a id="nestedatt--studio--tools"></a>
 ### Nested Schema for `studio.tools`
