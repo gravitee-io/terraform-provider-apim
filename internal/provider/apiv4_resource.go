@@ -842,7 +842,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -906,7 +906,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -977,7 +977,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -1041,7 +1041,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -1105,7 +1105,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -1380,7 +1380,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -2358,7 +2358,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2422,7 +2422,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2493,7 +2493,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2557,7 +2557,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2621,7 +2621,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2896,7 +2896,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
