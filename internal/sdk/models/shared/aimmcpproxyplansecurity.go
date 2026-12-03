@@ -56,7 +56,7 @@ type AimMcpProxyOAuth2PlanSecurity struct {
 	// cannot cut an agent at this plan. Unlike the rest of `security`, it changes in place on the
 	// published plan, without closing it.
 	//
-	RequireSubscription *bool `default:"false" json:"requireSubscription"`
+	RequireSubscription *bool `json:"requireSubscription,omitempty"`
 	// Type of plan security
 	Type *AimMcpProxyPlanSecurityTypeOauth2 `default:"OAUTH2" json:"type"`
 }

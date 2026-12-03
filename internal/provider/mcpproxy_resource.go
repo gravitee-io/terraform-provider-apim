@@ -878,12 +878,10 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 										"require_subscription": schema.BoolAttribute{
 											Computed: true,
 											Optional: true,
-											Default:  booldefault.StaticBool(false),
 											MarkdownDescription: `Accept only tokens of clients holding an accepted subscription to this plan. Off, any valid` + "\n" +
 												`token of the provider reaches the proxy, and the agent kill switch, which pauses subscriptions,` + "\n" +
 												`cannot cut an agent at this plan. Unlike the rest of ` + "`" + `security` + "`" + `, it changes in place on the` + "\n" +
-												`published plan, without closing it.` + "\n" +
-												`Default: false`,
+												`published plan, without closing it.`,
 										},
 										"scopes": schema.ListAttribute{
 											Computed: true,
@@ -1189,13 +1187,11 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 					"filter_tools_list": schema.BoolAttribute{
 						Computed: true,
 						Optional: true,
-						Default:  booldefault.StaticBool(false),
 						MarkdownDescription: `Inserts the platform's tools list filter flow, which runs the ` + "`" + `authz-list-filter` + "`" + ` policy on` + "\n" +
 							`` + "`" + `tools/list` + "`" + ` so each caller sees only the tools the ` + "`" + `authz-pep` + "`" + ` policy lets them call; ` + "`" + `false` + "`" + `` + "\n" +
 							`removes it. Needs ` + "`" + `enableFGA` + "`" + `. Like the authorization flow, it belongs to the platform: ` + "`" + `flows` + "`" + ` may` + "\n" +
 							`not carry an ` + "`" + `authz-list-filter` + "`" + ` step themselves, and the state reports the declared flows` + "\n" +
-							`without it.` + "\n" +
-							`Default: false`,
+							`without it.`,
 					},
 					"tools": schema.ListNestedAttribute{
 						Required: true,
@@ -1478,6 +1474,9 @@ func (r *McpProxyResource) Schema(ctx context.Context, req resource.SchemaReques
 			},
 			"tools": schema.ListNestedAttribute{
 				Computed: true,
+				PlanModifiers: []planmodifier.List{
+					custom_listplanmodifier.IgnoreEmptyList(),
+				},
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
 						"alias": schema.StringAttribute{
