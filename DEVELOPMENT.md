@@ -1,40 +1,42 @@
 # Local Development with Kind
 
-This guide explains how to use [Kind](https://kind.sigs.k8s.io/) (Kubernetes in Docker) to run a local Gravitee APIM environment for development and testing.
+This guide explains how to run a local Gravitee APIM environment for development and testing. `make start-cluster` creates a [Kind](https://kind.sigs.k8s.io/) cluster with [gck](https://github.com/gravitee-io-labs/gck): APIM, an AM that serves as the Dynamic Client Registration (DCR) provider of APIM, and MongoDB. Nothing the tests call lives outside the cluster.
 
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/)
-- [Kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation)
 - [kubectl](https://kubernetes.io/docs/tasks/tools/)
-- [Helm](https://helm.sh/docs/intro/install/)
 - [Node.js](https://nodejs.org/) (for the `npx zx` orchestration script)
-- [Go](https://go.dev/doc/install) (to build and test the provider)
+- [Go](https://go.dev/doc/install) (to run gck, and to build and test the provider)
 - [Terraform](https://developer.hashicorp.com/terraform/install) (to run acceptance and example tests)
 - [OpenTofu](https://opentofu.org/docs/intro/install/) (alternative to Terraform, used by example tests)
-- Access to the `graviteeio.azurecr.io` container registry (for pulling APIM images)
+- Access to the `graviteeio.azurecr.io` container registry (for pulling APIM and AM images)
+- A Gravitee licence at `~/opt/gravitee/license.key`, or another path in `LICENSE_FILE`. Without it APIM refuses the DCR provider and the examples that create OAuth applications fail
+
+gck embeds Kind and Helm: neither needs installing. `make start-cluster` runs it with `go run` at `GCK_VERSION` (Makefile), and reads its registry of APIM and AM definitions from the same module version.
 
 ## Quick Start
 
-Start a local Kind cluster running the default APIM version:
+Start a local cluster running the default APIM and AM versions:
 
 ```bash
 make start-cluster
 ```
 
-This creates a Kind cluster named `gravitee`, pulls all required Docker images, deploys APIM via Helm, and configures it with default settings.
+This creates a Kind cluster named `gravitee`, preloads the images, deploys APIM and AM in the `gravitee` namespace, applies the default APIM settings, and makes AM the DCR provider of APIM. It fails when a `gravitee` cluster already exists.
 
 Once the cluster is ready, the following endpoints are available:
 
-| Service              | URL                            |
-|----------------------|--------------------------------|
-| Console UI           | http://localhost:30080          |
-| Gateway (HTTP)       | http://localhost:30082          |
+| Service              | URL                               |
+|----------------------|-----------------------------------|
 | Management API       | http://localhost:30083/management |
 | Automation API       | http://localhost:30083/automation |
-| Gateway (HTTPS/mTLS) | https://localhost:30084         |
+| Gateway (HTTP)       | http://localhost:30082            |
+| Gateway (HTTPS/mTLS) | https://localhost:30084           |
+| AM Management API    | http://localhost:30093/management |
+| AM Gateway           | http://localhost:30092            |
 
-Default credentials: `admin` / `admin`.
+Default credentials: `admin` / `admin` for APIM, `admin` / `adminadmin` for AM.
 
 To tear down the cluster:
 
@@ -42,76 +44,70 @@ To tear down the cluster:
 make stop-cluster
 ```
 
-## Deployment Modes
+## Consoles
 
-### Full Mode (default)
-
-Deploys the complete APIM stack: Management API, Gateway, Console UI, and MongoDB backend services for testing. Uses `hack/kind/apim/values.yaml`.
+The cluster runs without the APIM and AM consoles, as in CI. `APIM_UI=true` keeps them, at http://localhost:30080 (APIM) and http://localhost:30090 (AM):
 
 ```bash
-make start-cluster
+APIM_UI=true make start-cluster
 ```
 
-### Minimal Mode
+## Configuring the APIM and AM Versions
 
-Deploys only the Management API and MongoDB. This is faster and uses fewer resources — useful when you only need the Automation API for provider testing. Uses `hack/kind/apim/values-minimal.yaml`.
+### Default Versions
 
-```bash
-APIM_MINIMAL=true make start-cluster
-```
-
-In minimal mode, only the Management/Automation API endpoint is available at `http://localhost:30083`.
-
-## Configuring the APIM Version
-
-### Default Version
-
-The default APIM image tag and Helm chart version are defined in `hack/apim.yaml`:
+The default APIM build is defined in `hack/apim.yaml`, the AM build in `hack/am.yaml`:
 
 ```yaml
 apim:
   image:
     registry: graviteeio.azurecr.io
-    version: master-latest
+    version: 4.12.x-latest
   chart:
     registry: oci://graviteeio.azurecr.io/helm/apim3
-    version: 4.11.*
+    version: 4.12.*
 ```
 
-To change the default version for all local runs, edit this file directly.
+To change the default version for all local runs, edit these files directly.
 
 ### Overriding via Environment Variables
 
-You can override the version without modifying any files by setting environment variables:
+You can override the versions without modifying any files by setting environment variables:
 
-| Variable              | Description                          | Default (from `hack/apim.yaml`)              |
-|-----------------------|--------------------------------------|----------------------------------------------|
-| `APIM_IMAGE_TAG`      | Docker image tag for APIM components | `master-latest`                              |
-| `APIM_IMAGE_REGISTRY` | Docker registry for APIM images      | `graviteeio.azurecr.io`                      |
-| `APIM_CHART_VERSION`  | Helm chart version                   | `4.11.*`                                     |
-| `APIM_CHART_REGISTRY` | Helm chart OCI registry              | `oci://graviteeio.azurecr.io/helm/apim3`    |
-| `APIM_MINIMAL`        | Use minimal deployment (`true`/`false`) | not set (full mode)                        |
-| `APIM_VALUES`         | Custom Helm values file name (in `hack/kind/apim/`) | `values.yaml`                  |
-| `APIM_GRAVITEE_LICENSE` | Gravitee license key (for enterprise features) | not set                         |
+| Variable              | Description                                  | Default                                      |
+|-----------------------|----------------------------------------------|----------------------------------------------|
+| `APIM_IMAGE_TAG`      | Docker image tag for APIM components         | `image.version` of `hack/apim.yaml`          |
+| `APIM_IMAGE_REGISTRY` | Docker registry for APIM images              | `image.registry` of `hack/apim.yaml`         |
+| `APIM_CHART_VERSION`  | Helm chart version of APIM                   | `chart.version` of `hack/apim.yaml`          |
+| `APIM_CHART_REGISTRY` | Helm chart of APIM                           | `chart.registry` of `hack/apim.yaml`         |
+| `AM_IMAGE_TAG`        | Docker image tag for AM components           | `image.version` of `hack/am.yaml`            |
+| `AM_IMAGE_REGISTRY`   | Docker registry for AM images                | `image.registry` of `hack/am.yaml`           |
+| `AM_CHART_VERSION`    | Helm chart version of AM                     | `chart.version` of `hack/am.yaml`            |
+| `AM_CHART_REGISTRY`   | Helm chart of AM                             | `chart.registry` of `hack/am.yaml`           |
+| `APIM_UI`             | Keep the APIM and AM consoles (`true`/`false`) | `false`                                    |
+| `LICENSE_FILE`        | Gravitee licence file                        | `~/opt/gravitee/license.key`                 |
+| `GCK_VERSION`         | gck module version, which also pins its registry | `GCK_VERSION` of the Makefile            |
+
+gck pulls the APIM gateway and Management API images with a `-debian` suffix on the tag.
 
 ### Examples
 
-Run a specific released version:
+Run a specific released APIM version:
 
 ```bash
 APIM_IMAGE_REGISTRY=graviteeio APIM_IMAGE_TAG=4.10.5 APIM_CHART_REGISTRY="graviteeio/apim3" APIM_CHART_VERSION=4.10.5 make stop-cluster start-cluster
 ```
 
-Run an older version (using the latest commit) in minimal mode:
+Run an older version (using the latest commit):
 
 ```bash
-APIM_IMAGE_TAG=4.9.x-latest APIM_CHART_VERSION="4.9.*" APIM_MINIMAL=true make start-cluster
+APIM_IMAGE_TAG=4.12.x-latest APIM_CHART_VERSION="4.12.*" make start-cluster
 ```
 
 Run the latest development build:
 
 ```bash
-APIM_IMAGE_TAG=master-latest APIM_CHART_VERSION="4.11.*" make start-cluster
+APIM_IMAGE_TAG=master-latest APIM_CHART_VERSION="4.14.*" make start-cluster
 ```
 
 ## Running Tests
@@ -160,27 +156,28 @@ APIM_PASSWORD=admin \
 
 The Kind cluster exposes the following NodePorts to the host:
 
-| Port  | Service                     |
-|-------|-----------------------------|
-| 30080 | APIM Console UI             |
-| 30081 | APIM Portal (not used currently) |
-| 30082 | APIM Gateway (HTTP)         |
-| 30083 | APIM Management API         |
-| 30084 | APIM Gateway (HTTPS/mTLS)   |
-| 32767 | GKO Controller debug port   |
+| Port  | Service                                |
+|-------|----------------------------------------|
+| 30080 | APIM Console UI (`APIM_UI=true`)       |
+| 30082 | APIM Gateway (HTTP)                    |
+| 30083 | APIM Management API                    |
+| 30084 | APIM Gateway (HTTPS/mTLS)              |
+| 30090 | AM Console UI (`APIM_UI=true`)         |
+| 30092 | AM Gateway                             |
+| 30093 | AM Management API                      |
 
 ## Troubleshooting
 
 ### Check Pod Status
 
 ```bash
-kubectl get pods -n default
+kubectl get pods -n gravitee
 ```
 
 ### View APIM Logs
 
 ```bash
-kubectl logs -l app.kubernetes.io/name=apim3 --tail=100
+kubectl logs -n gravitee -l app.kubernetes.io/name=apim3 --tail=100
 ```
 
 ### Cluster Won't Start
@@ -205,8 +202,8 @@ docker login graviteeio.azurecr.io
 Check events and resource usage:
 
 ```bash
-kubectl describe pod <pod-name>
-kubectl top nodes
+kubectl describe pod -n gravitee <pod-name>
+docker stats --no-stream gravitee-control-plane
 ```
 
-Kind clusters share resources with your Docker daemon. Ensure Docker has enough memory allocated (at least 4 GB recommended).
+Kind clusters share resources with your Docker daemon. The cluster runs four JVMs (the APIM and AM Management APIs and gateways) next to MongoDB. Once started, it takes 3.3 to 3.5 GiB (`docker stats` in CI, APIM 4.10.x and master): give Docker at least 6 GB.
