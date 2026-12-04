@@ -88,7 +88,9 @@ help: ## Display this help.
 
 # gck creates the test cluster. Its registry contexts are read from the same module version, so a bump moves
 # the binary and the APIM, AM and MongoDB definitions together. GCK names another binary when set (e.g. GCK=gck).
-GCK_VERSION ?= v1.6.0
+# v1.7.0 is the first whose APIM contexts set the jwtSecret the 4.15 chart requires and restore the
+# user, api1 and application1 in-memory users it dropped.
+GCK_VERSION ?= v1.7.0
 GCK ?= go run github.com/gravitee-io-labs/gck@$(GCK_VERSION)
 LICENSE_FILE ?= $(HOME)/opt/gravitee/license.key
 
