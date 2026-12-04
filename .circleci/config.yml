@@ -175,7 +175,7 @@ jobs:
           event: always
           custom: |
             {
-              "text": ":terraform: Terraform provider - Version ${VERSION} released! :ramen:"
+              "text": ":terraform: APIM Terraform provider - Version ${VERSION} released! :ramen:"
             }
 
   publish-changelog-to-docs:
@@ -309,7 +309,7 @@ jobs:
                   "type": "section",
                   "text": {
                     "type": "mrkdwn",
-                    "text": ":terraform: Terraform provider changelog PR for *${RELEASE_VERSION}* is ready for review."
+                    "text": ":terraform: APIM Terraform provider changelog PR for *${RELEASE_VERSION}* is ready for review."
                   }
                 },
                 {
@@ -333,7 +333,7 @@ jobs:
           channel: C0A2R4W3MLM
           custom: |
             {
-              "text": ":terraform: Terraform provider changelog publish *failed* for version << pipeline.parameters.release_version >>"
+              "text": ":terraform: APIM Terraform provider changelog publish *failed* for version << pipeline.parameters.release_version >>"
             }
 
   verify-aim-oas:
