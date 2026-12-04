@@ -194,7 +194,7 @@ type APIV4State struct {
 	Categories []string `json:"categories,omitempty"`
 	// Users that can access or manage the API (depending on their roles).
 	Members []Member `json:"members,omitempty"`
-	// Pages for the API. Elements positioned earlier in the list are displayed first, with subsequent elements appearing below.
+	// Pages for the API (classic portal). Elements positioned earlier in the list are displayed first, with subsequent elements appearing below.
 	Pages []PageV4 `json:"pages,omitempty"`
 	// Indicates whether this API is allowed to be used in API Products. Only applicable for V4 HTTP Proxy APIs.
 	AllowedInAPIProducts *bool `default:"false" json:"allowedInApiProducts"`
