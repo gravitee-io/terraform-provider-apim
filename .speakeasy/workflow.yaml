@@ -8,6 +8,7 @@ sources:
             - location: .speakeasy/overlays/common/oas.yaml
             - location: .speakeasy/overlays/common/param.yaml
             - location: .speakeasy/overlays/common/schema.yaml
+            - location: .speakeasy/overlays/common/next-gen-portal.yaml
             - location: .speakeasy/overlays/apiv4.yaml
             - location: .speakeasy/overlays/shared-policy-group.yaml
             - location: .speakeasy/overlays/application.yaml

@@ -1,0 +1,36 @@
+overlay: 1.0.0
+x-speakeasy-jsonpath: rfc9535
+info:
+  title: Next-gen portal kept out of 1.0.x
+  version: 0.0.1
+actions:
+  # APIM 4.12 serves the next-gen portal operations. 1.0.x takes only new fields of its existing resources:
+  # main manages the portal, from APIM 4.13.
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals"].put
+    update:
+      x-speakeasy-ignore: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals/{hrid}"][?@.operationId]
+    update:
+      x-speakeasy-ignore: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/listings"].put
+    update:
+      x-speakeasy-ignore: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/listings/{hrid}"][?@.operationId]
+    update:
+      x-speakeasy-ignore: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/documentations"].put
+    update:
+      x-speakeasy-ignore: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/documentations/{hrid}"][?@.operationId]
+    update:
+      x-speakeasy-ignore: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/documentations"].put
+    update:
+      x-speakeasy-ignore: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/documentations/{hrid}"][?@.operationId]
+    update:
+      x-speakeasy-ignore: true
+  - target: $.components.schemas.ApiV4Spec.properties.portalNavigation
+    description: The API's documentation tree in the next-gen portal, which 1.0.x does not manage
+    update:
+      x-speakeasy-ignore: true
