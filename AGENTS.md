@@ -80,15 +80,20 @@ Files listed in `.genignore` are **not** overwritten by Speakeasy even though si
 | `examples/use-cases/**`, `examples/tutorials/**` | Tutorial Terraform configs |
 | `examples/resources/**` | Minimal per-resource examples for registry docs (curated, in `.genignore`) |
 | `tests/**` | **Entirely hand-written** — acceptance tests, example tests, testdata, utilities; nothing here is generated |
+| `internal/provider/dictionary_request.go` | Hand-written request builder used by the generated dictionary resource: turns encryption off when the policy is omitted |
+| `internal/provider/dictionary_secrets.go` | Hand-written read step used by the generated dictionary resource: keeps the configured secrets over the masked read |
 | `internal/provider/gravitee_cloud.go` | Gravitee Cloud auth / server URL resolution |
 | `internal/provider/customtypes/**` | `TrimmedString`, `RFC3339` custom Terraform types (referenced from overlays) |
 | `internal/planmodifiers/stringplanmodifier/immutable.go`, `normalize_path.go`, `trim_trailing_slash.go` | Custom plan modifiers |
 | `internal/planmodifiers/listplanmodifier/ignore_empty_list.go`, `no_removal_by_name.go` | Custom plan modifiers |
 | `internal/planmodifiers/mapplanmodifier/response_template.go` | Custom plan modifier |
+| `internal/planmodifiers/objectplanmodifier/disable_encryption_when_omitted.go` | Custom plan modifier |
 | `internal/validators/listvalidators/sorted_by*.go` | Custom validators: lists the platform reports in its own order |
 | `internal/listkeys/` | Reads the identifying attributes of a list's elements, for the validators and modifiers above |
 | `internal/sdk/internal/hooks/registration.go` | Generated once, then free to edit |
 | `hack/`, `Makefile`, CI config | Project infrastructure |
+
+The generated dictionary resource contains a `GRAVITEE DICTIONARY REQUEST` region that calls the request builder above, and a `GRAVITEE DICTIONARY SECRETS` region that calls the read step. Speakeasy persistent edits preserve these regions during regeneration.
 
 Most files under `internal/planmodifiers/` and `internal/validators/` are Speakeasy-generated scaffolding; only the custom modifiers and validators listed above are hand-maintained.
 
