@@ -79,6 +79,7 @@ After releasing a new **minor** from `main` (e.g. `1.4.0`), create a maintenance
 - Branch name: `1.4.x`
 - This branch receives bugfixes and compatible changes for the **1.4.\*** line.
 - Add a matching rule in `.mergify.yml` (label `apply-on-1-4-x` → branch `1.4.x`).
+- Set `hack/apim.yaml` and `hack/am.yaml` to the APIM line `4.N` the branch tracks: images `4.N.x-latest`, APIM chart `4.N.*`, AM chart `<4.(N+1).0`. `graviteeio/am` holds released charts only, and AM tags `4.N.0` days after APIM's freeze: `4.N.*` would resolve to nothing until then.
 
 ### How to release a maintenance patch
 

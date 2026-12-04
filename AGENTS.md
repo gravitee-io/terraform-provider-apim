@@ -46,9 +46,11 @@ APIM_USERNAME=admin APIM_PASSWORD=admin APIM_SERVER_URL=http://localhost:30083/a
 # Run a single unit test
 go test -count=1 -v -run TestSomething ./internal/...
 
-# Local Kind cluster for APIM (pulls from graviteeio.azurecr.io, which needs a `docker login` first)
-make start-cluster                          # full mode
-APIM_MINIMAL=true make start-cluster        # minimal (faster, management API only)
+# Local kind cluster created with gck: APIM, AM as its DCR provider, the MCP server the catalog tests register
+# (versions: hack/apim.yaml, hack/am.yaml, GCK_VERSION in the Makefile; licence: LICENSE_FILE, default
+# ~/opt/gravitee/license.key). Pulls from graviteeio.azurecr.io, which needs a `docker login` first
+make start-cluster
+APIM_UI=true make start-cluster             # with the APIM and AM consoles
 make stop-cluster
 ```
 
@@ -78,15 +80,20 @@ Files listed in `.genignore` are **not** overwritten by Speakeasy even though si
 | `examples/use-cases/**`, `examples/tutorials/**` | Tutorial Terraform configs |
 | `examples/resources/**` | Minimal per-resource examples for registry docs (curated, in `.genignore`) |
 | `tests/**` | **Entirely hand-written** — acceptance tests, example tests, testdata, utilities; nothing here is generated |
+| `internal/provider/dictionary_request.go` | Hand-written request builder used by the generated dictionary resource: turns encryption off when the policy is omitted |
+| `internal/provider/dictionary_secrets.go` | Hand-written read step used by the generated dictionary resource: keeps the configured secrets over the masked read |
 | `internal/provider/gravitee_cloud.go` | Gravitee Cloud auth / server URL resolution |
 | `internal/provider/customtypes/**` | `TrimmedString`, `RFC3339` custom Terraform types (referenced from overlays) |
 | `internal/planmodifiers/stringplanmodifier/immutable.go`, `normalize_path.go`, `trim_trailing_slash.go` | Custom plan modifiers |
 | `internal/planmodifiers/listplanmodifier/ignore_empty_list.go`, `no_removal_by_name.go` | Custom plan modifiers |
 | `internal/planmodifiers/mapplanmodifier/response_template.go` | Custom plan modifier |
+| `internal/planmodifiers/objectplanmodifier/disable_encryption_when_omitted.go` | Custom plan modifier |
 | `internal/validators/listvalidators/sorted_by*.go` | Custom validators: lists the platform reports in its own order |
 | `internal/listkeys/` | Reads the identifying attributes of a list's elements, for the validators and modifiers above |
 | `internal/sdk/internal/hooks/registration.go` | Generated once, then free to edit |
 | `hack/`, `Makefile`, CI config | Project infrastructure |
+
+The generated dictionary resource contains a `GRAVITEE DICTIONARY REQUEST` region that calls the request builder above, and a `GRAVITEE DICTIONARY SECRETS` region that calls the read step. Speakeasy persistent edits preserve these regions during regeneration.
 
 Most files under `internal/planmodifiers/` and `internal/validators/` are Speakeasy-generated scaffolding; only the custom modifiers and validators listed above are hand-maintained.
 
@@ -190,7 +197,7 @@ Do not hand-edit `templates/guides/docgen_*.md` or `docs/` — they are generate
 - Generated code is the majority of the codebase — extend via overlays, hand-maintained files, or marked regions
 - Import IDs are JSON-encoded composite keys (see acceptance test files for format)
 - APIM compatibility: 4.9+
-- CircleCI runs the acceptance and example tests on every push, across a matrix of Terraform versions (1.9.x, latest) × APIM versions (4.9.x, 4.10.x, 4.11.x, 4.12.x, 4.13.x). They need Docker, and the ACR credentials and APIM license come from Keeper. A CircleCI scheduled trigger on `main` (`trigger=acceptance`, `notify=true`) runs them nightly and posts to Slack. Unit tests and the base OAS check stay on GitHub Actions
+- CircleCI runs the acceptance and example tests on every push, across a matrix of Terraform versions (1.9.x, latest) × APIM versions (4.9.x, 4.10.x, 4.11.x, 4.12.x, 4.13.x). They need Docker, and the ACR credentials and APIM license come from Keeper. Every matrix entry runs the AM of `hack/am.yaml` as APIM's DCR provider, whatever its APIM line. A CircleCI scheduled trigger on `main` (`trigger=acceptance`, `notify=true`) runs them nightly and posts to Slack. Unit tests and the base OAS check stay on GitHub Actions
 - CI re-fetches both OpenAPI inputs and fails on a diff: the base document against APIM `master`, the AI Management fragment against the tag in `AIM_OAS_REF` (`make verify-aim-oas`, run in CircleCI by `hack/scripts/verify-aim-oas.mjs`: the repository is private and CircleCI holds the GitHub token, in Keeper). Neither file is edited by hand; a PR does not sync the base document unless it implements what the sync brings
 - Issues tracked at github.com/gravitee-io/issues with tag `project: GKO`
 - `make lint` verifies the `// BEGIN GRAVITEE CLOUD INIT` marker is present in `provider.go`

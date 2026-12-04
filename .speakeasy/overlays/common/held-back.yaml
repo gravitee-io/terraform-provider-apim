@@ -7,8 +7,8 @@ actions:
 
   # The Automation API document is synced as a whole, so it carries the
   # next-gen portal: portals, portal listings, portal and API documentations,
-  # and the API's portal navigation. They ship after 1.1, on
-  # feat/portal-next-gen, and are removed from the document until then.
+  # portal and API links, portal themes, and the API's portal navigation. They
+  # ship in 1.2, not in 1.1, and are removed from the document here.
 
   ## Paths
   - target: $.paths["/organizations/{orgId}/environments/{envId}/portals"]
@@ -26,6 +26,18 @@ actions:
   - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/documentations"]
     remove: true
   - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/documentations/{hrid}"]
+    remove: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/links"]
+    remove: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portals/{portalHrid}/links/{hrid}"]
+    remove: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/links"]
+    remove: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/apis/{apiHrid}/links/{hrid}"]
+    remove: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portal-themes"]
+    remove: true
+  - target: $.paths["/organizations/{orgId}/environments/{envId}/portal-themes/{hrid}"]
     remove: true
 
   ## API property
@@ -57,6 +69,30 @@ actions:
     remove: true
   - target: $.components.schemas.DocumentationState
     remove: true
+  - target: $.components.schemas.PortalVisibility
+    remove: true
+  - target: $.components.schemas.PortalNavigationStructure
+    remove: true
+  - target: $.components.schemas.DocumentationArea
+    remove: true
+  - target: $.components.schemas.PortalLinkSpec
+    remove: true
+  - target: $.components.schemas.PortalLinkStatus
+    remove: true
+  - target: $.components.schemas.PortalLinkState
+    remove: true
+  - target: $.components.schemas.PortalThemeSpec
+    remove: true
+  - target: $.components.schemas.PortalThemeState
+    remove: true
+  - target: $.components.schemas.PortalNextThemeDefinition
+    remove: true
+  - target: $.components.schemas.PortalNextThemeFont
+    remove: true
+  - target: $.components.schemas.PortalNextThemeColor
+    remove: true
+  - target: $.components.schemas.PortalNextThemeBackground
+    remove: true
 
   ## Tags
   - target: $.tags[?@.name == 'Portals']
@@ -64,6 +100,8 @@ actions:
   - target: $.tags[?@.name == 'Portal Listings']
     remove: true
   - target: $.tags[?@.name == 'Portal Documentations']
+    remove: true
+  - target: $.tags[?@.name == 'Portal Links']
     remove: true
   - target: $.tags[?@.name == 'API Documentations']
     remove: true
