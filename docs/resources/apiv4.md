@@ -278,7 +278,7 @@ Optional:
 - `load_balancer` (Attributes) Load Balancer to distribute traffic between endpoints. (see [below for nested schema](#nestedatt--endpoint_groups--load_balancer))
 - `name` (String) The name of the endpoint group
 - `services` (Attributes) API Endpoint Group Services (see [below for nested schema](#nestedatt--endpoint_groups--services))
-- `shared_configuration` (String) JSON configuration for the `type` of `endpoints` that will be shared across all endpoints. Parsed as JSON.
+- `shared_configuration` (String) JSON configuration for the `type` of `endpoints` that will be shared across all endpoints. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `type` (String) The type of the endpoint group. Not Null
 
 <a id="nestedatt--endpoint_groups--endpoints"></a>
@@ -286,12 +286,12 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON Configuration specific to this endpoint that cannot be define at the group level. Parsed as JSON.
+- `configuration` (String) JSON Configuration specific to this endpoint that cannot be define at the group level. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `inherit_configuration` (Boolean) Enables shared configuration inheritance. Default: false
 - `name` (String) The name of the endpoint. Not Null
 - `secondary` (Boolean) Define this endpoint as fallback endpoint in case other endpoints are no longer responding. Default: false
 - `services` (Attributes) API Endpoint Services (see [below for nested schema](#nestedatt--endpoint_groups--endpoints--services))
-- `shared_configuration_override` (String) JSON Configuration that replaces the shared configuration defined at the group level. Parsed as JSON.
+- `shared_configuration_override` (String) JSON Configuration that replaces the shared configuration defined at the group level. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `tenants` (List of String) The list of Getaway's tenants on which the endpoint can be used. Default: []
 - `type` (String) The type of endpoint. Not Null
 - `weight` (Number) The weight of the endpoint for the load balancer algorythm. Default: 1
@@ -308,7 +308,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON configuration of the service. Not Null; Parsed as JSON.
+- `configuration` (String) JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.
 - `enabled` (Boolean) Is the service enabled or not. Default: true
 - `override_configuration` (Boolean) When the configuration overrides an inherited configuration. Default: false
 - `type` (String) The service plugin ID used. Not Null
@@ -337,7 +337,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON configuration of the service. Not Null; Parsed as JSON.
+- `configuration` (String) JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.
 - `enabled` (Boolean) Is the service enabled or not. Default: true
 - `override_configuration` (Boolean) When the configuration overrides an inherited configuration. Default: false
 - `type` (String) The service plugin ID used. Not Null
@@ -348,7 +348,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON configuration of the service. Not Null; Parsed as JSON.
+- `configuration` (String) JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.
 - `enabled` (Boolean) Is the service enabled or not. Default: true
 - `override_configuration` (Boolean) When the configuration overrides an inherited configuration. Default: false
 - `type` (String) The service plugin ID used. Not Null
@@ -373,7 +373,9 @@ Optional:
 
 - `cors` (Attributes) Http listener Cross-Origin Resource Sharing (see [below for nested schema](#nestedatt--listeners--http--cors))
 - `entrypoints` (Attributes List) A list of possible entrypoint of the same type. (see [below for nested schema](#nestedatt--listeners--http--entrypoints))
+- `path_mappings` (List of String) Path patterns used to group analytics by API path. Set this attribute to [] to clear previously configured path mappings. Omitting it preserves the existing mappings.
 - `paths` (Attributes List) One of the possible context paths of this API (see [below for nested schema](#nestedatt--listeners--http--paths))
+- `request_validation` (Attributes) Validation the Gateway applies to incoming requests before running flows. (see [below for nested schema](#nestedatt--listeners--http--request_validation))
 - `servers` (List of String) Restrict the API to a given "server id", when the gateway runs in multiple servers mode (several ports per protocol).
 - `type` (String) Listener type. Not Null; must be one of ["HTTP", "SUBSCRIPTION", "TCP", "KAFKA"]
 
@@ -388,6 +390,7 @@ Optional:
 - `allow_origin` (List of String) `Access-Control-Allow-Origin`: The origin parameter specifies a URI that may access the resource. Scheme, domain and port are part of the same-origin definition.
 If you choose to enable '*' it means that is allows all requests, regardless of origin. URIs RegExp patterns that may access the resource
 Default: []
+- `allow_private_network` (Boolean) `Access-Control-Allow-Private-Network`: Allow private network access (PNA) requests during CORS preflight. Default: false
 - `enabled` (Boolean) Enable CORS
 - `expose_headers` (List of String) `Access-Control-Expose-Headers`: This header lets a server whitelist headers that browsers are allowed to access. Default: []
 - `max_age` (Number) How long (in seconds) the results of a preflight request can be cached (-1 if disabled). Default: -1
@@ -399,7 +402,7 @@ Default: []
 
 Optional:
 
-- `configuration` (String) JSON configuration for the selected `type`. Parsed as JSON.
+- `configuration` (String) JSON configuration for the selected `type`. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `dlq` (Attributes) Dead Letter Queue to process undelivered messages. (see [below for nested schema](#nestedatt--listeners--http--entrypoints--dlq))
 - `qos` (String) Type of the quality of service (for message APIs). Default: "AUTO"; must be one of ["NONE", "AUTO", "AT_MOST_ONCE", "AT_LEAST_ONCE"]
 - `type` (String) The type of the entrypoint. Not Null
@@ -423,6 +426,14 @@ Optional:
 - `path` (String) Default: "/"
 
 
+<a id="nestedatt--listeners--http--request_validation"></a>
+### Nested Schema for `listeners.http.request_validation`
+
+Optional:
+
+- `reject_null_byte` (Boolean) Reject requests whose path or query contains a null byte. Remove the request_validation block or set this to false to clear the enabled setting. Default: false
+
+
 
 <a id="nestedatt--listeners--kafka"></a>
 ### Nested Schema for `listeners.kafka`
@@ -440,7 +451,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON configuration for the selected `type`. Parsed as JSON.
+- `configuration` (String) JSON configuration for the selected `type`. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `dlq` (Attributes) Dead Letter Queue to process undelivered messages. (see [below for nested schema](#nestedatt--listeners--kafka--entrypoints--dlq))
 - `qos` (String) Type of the quality of service (for message APIs). Default: "AUTO"; must be one of ["NONE", "AUTO", "AT_MOST_ONCE", "AT_LEAST_ONCE"]
 - `type` (String) The type of the entrypoint. Not Null
@@ -469,7 +480,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON configuration for the selected `type`. Parsed as JSON.
+- `configuration` (String) JSON configuration for the selected `type`. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `dlq` (Attributes) Dead Letter Queue to process undelivered messages. (see [below for nested schema](#nestedatt--listeners--subscription--entrypoints--dlq))
 - `qos` (String) Type of the quality of service (for message APIs). Default: "AUTO"; must be one of ["NONE", "AUTO", "AT_MOST_ONCE", "AT_LEAST_ONCE"]
 - `type` (String) The type of the entrypoint. Not Null
@@ -499,7 +510,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON configuration for the selected `type`. Parsed as JSON.
+- `configuration` (String) JSON configuration for the selected `type`. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `dlq` (Attributes) Dead Letter Queue to process undelivered messages. (see [below for nested schema](#nestedatt--listeners--tcp--entrypoints--dlq))
 - `qos` (String) Type of the quality of service (for message APIs). Default: "AUTO"; must be one of ["NONE", "AUTO", "AT_MOST_ONCE", "AT_LEAST_ONCE"]
 - `type` (String) The type of the entrypoint. Not Null
@@ -520,6 +531,9 @@ Optional:
 
 Optional:
 
+- `connection_events` (List of String) Which connection lifecycle events the gateway reports, among `CONNECTED`, `DISCONNECTED`, and `ERROR`. Only applicable to Native v4 APIs.
+Set this attribute to `[]` to clear the selection. Omitting it preserves the existing selection. When the selection is empty, the gateway reports `CONNECTED` and `ERROR`: `DISCONNECTED` is opt-in. To report nothing, set `reporter_metrics_enabled` to false.
+`ERROR` covers every failure status the gateway emits (`CONNECTION_ERROR`, `SESSION_ERROR`, `INTERNAL_ERROR`).
 - `enabled` (Boolean) Whether or not analytics are enabled.
 - `logging` (Attributes) API logging configuration (Not for native APIs) (see [below for nested schema](#nestedatt--analytics--logging))
 - `otel_logs` (Attributes) (see [below for nested schema](#nestedatt--analytics--otel_logs))
@@ -606,7 +620,41 @@ Not Null; must be one of ["PROBABILITY", "TEMPORAL", "COUNT", "WINDOWED_COUNT"]
 Optional:
 
 - `enabled` (Boolean) Enable OpenTelemetry tracing
+- `redaction` (Attributes) Masking rules applied to span attributes before traces are exported. (see [below for nested schema](#nestedatt--analytics--tracing--redaction))
 - `verbose` (Boolean) Enable technical tracing to get more details on request execution. Be careful this settings can generate more noise and can impact performance.
+
+<a id="nestedatt--analytics--tracing--redaction"></a>
+### Nested Schema for `analytics.tracing.redaction`
+
+Optional:
+
+- `default_replacement` (String) Fallback replacement text for FULL masking rules with no per-rule replacement. Defaults to [REDACTED].
+- `rules` (Attributes List) (see [below for nested schema](#nestedatt--analytics--tracing--redaction--rules))
+
+<a id="nestedatt--analytics--tracing--redaction--rules"></a>
+### Nested Schema for `analytics.tracing.redaction.rules`
+
+Optional:
+
+- `attribute_name_pattern` (String) Glob pattern, short name (no dots — matches anywhere in key hierarchy),
+or regex:-prefixed Java regex matching the span attribute key.
+Not Null
+- `masking_strategy` (Attributes) (see [below for nested schema](#nestedatt--analytics--tracing--redaction--rules--masking_strategy))
+- `value_pattern` (String) Optional Java regex (partial match). Rule only fires when the attribute value matches.
+
+<a id="nestedatt--analytics--tracing--redaction--rules--masking_strategy"></a>
+### Nested Schema for `analytics.tracing.redaction.rules.masking_strategy`
+
+Optional:
+
+- `prefix_length` (Number) PARTIAL only — number of leading characters to keep visible. Default: 0
+- `replacement` (String) For FULL: replacement text (default [REDACTED]).
+For PARTIAL: single mask character (default *).
+- `suffix_length` (Number) PARTIAL only — number of trailing characters to keep visible. Default: 0
+- `type` (String) FULL replaces the entire value; PARTIAL keeps a visible prefix and/or suffix. Not Null; must be one of ["FULL", "PARTIAL"]
+
+
+
 
 
 
@@ -668,7 +716,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -682,7 +730,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -696,7 +744,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -710,7 +758,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -724,7 +772,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -790,7 +838,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -846,7 +894,7 @@ overriding page content each time the source is fetched. (see [below for nested 
 
 Optional:
 
-- `configuration` (String) JSON object configuration of the fetch plugin. Parsed as JSON.
+- `configuration` (String) JSON object configuration of the fetch plugin. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `type` (String) The type of the page source (fetcher plugin ID).
 
 
@@ -900,7 +948,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -914,7 +962,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -928,7 +976,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -942,7 +990,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -956,7 +1004,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -1022,7 +1070,7 @@ Optional:
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
@@ -1036,7 +1084,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON Object to configure specific attributes of a Plan. Parsed as JSON.
+- `configuration` (String) JSON Object to configure specific attributes of a Plan. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `type` (String) API Plan security implementation. Not Null; must be one of ["KEY_LESS", "OAUTH2", "JWT", "MTLS", "API_KEY"]
 
 
@@ -1061,7 +1109,7 @@ Read-Only:
 
 Optional:
 
-- `configuration` (String) JSON Object configuration specific to this resource. Not Null; Parsed as JSON.
+- `configuration` (String) JSON Object configuration specific to this resource. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.
 - `enabled` (Boolean) Make it available or not. Default: true
 - `name` (String) API resource name. Not Null
 - `type` (String) Resource type (resource plugin ID). Not Null
@@ -1079,7 +1127,7 @@ Optional:
 
 Optional:
 
-- `configuration` (String) JSON configuration of the service. Not Null; Parsed as JSON.
+- `configuration` (String) JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.
 - `enabled` (Boolean) Is the service enabled or not. Default: true
 - `override_configuration` (Boolean) When the configuration overrides an inherited configuration. Default: false
 - `type` (String) The service plugin ID used. Not Null

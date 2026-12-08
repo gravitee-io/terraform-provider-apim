@@ -57,7 +57,8 @@ resource "apim_shared_policy_group" "example" {
 - `environment_id` (String) environment ID
 - `organization_id` (String) organization ID
 - `prerequisite_message` (String) The prerequisite message of the shared policy group. This message is displayed to the user to help understand the prerequisite to use the shared policy group.
-- `steps` (Attributes List) SharedPolicyGroup Steps (see [below for nested schema](#nestedatt--steps))
+- `steps` (Attributes List) SharedPolicyGroup Steps.
+A GET returns them only to a caller with the `SHARED_POLICY_GROUP` `UPDATE` permission on the environment. (see [below for nested schema](#nestedatt--steps))
 
 ### Read-Only
 
@@ -69,7 +70,7 @@ resource "apim_shared_policy_group" "example" {
 Optional:
 
 - `condition` (String) The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
-- `configuration` (String) JSON Object configuration of the policy used. Parsed as JSON.
+- `configuration` (String) JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.
 - `description` (String) A description for the step
 - `enabled` (Boolean) To enable the step globally. Default: true
 - `message_condition` (String) The message condition of the step (for message API)
