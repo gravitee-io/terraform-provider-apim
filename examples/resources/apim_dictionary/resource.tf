@@ -41,3 +41,27 @@ resource "apim_dictionary" "dynamic" {
     }
   }
 }
+
+variable "api_key" {
+  type      = string
+  sensitive = true
+}
+
+# Requires APIM 4.13.2 or later
+resource "apim_dictionary" "manual" {
+  hrid     = "manual"
+  name     = "[Terraform] Manual dictionary"
+  deployed = true
+  type     = "MANUAL"
+  manual = {
+    properties = {
+      env = "production"
+    }
+    # Stored encrypted by APIM; from 4.13.3, a read returns it masked
+    encrypted_properties = {
+      "api-key" = {
+        value = var.api_key
+      }
+    }
+  }
+}

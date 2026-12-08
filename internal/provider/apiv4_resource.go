@@ -128,6 +128,21 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 					speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
 				},
 				Attributes: map[string]schema.Attribute{
+					"connection_events": schema.ListAttribute{
+						Computed: true,
+						Optional: true,
+						PlanModifiers: []planmodifier.List{
+							custom_listplanmodifier.IgnoreEmptyList(),
+							speakeasy_listplanmodifier.SuppressDiff(speakeasy_listplanmodifier.ExplicitSuppress),
+						},
+						ElementType: types.StringType,
+						MarkdownDescription: `Which connection lifecycle events the gateway reports, among ` + "`" + `CONNECTED` + "`" + `, ` + "`" + `DISCONNECTED` + "`" + `, and ` + "`" + `ERROR` + "`" + `. Only applicable to Native v4 APIs.` + "\n" +
+							`Set this attribute to ` + "`" + `[]` + "`" + ` to clear the selection. Omitting it preserves the existing selection. When the selection is empty, the gateway reports ` + "`" + `CONNECTED` + "`" + ` and ` + "`" + `ERROR` + "`" + `: ` + "`" + `DISCONNECTED` + "`" + ` is opt-in. To report nothing, set ` + "`" + `reporter_metrics_enabled` + "`" + ` to false.` + "\n" +
+							`` + "`" + `ERROR` + "`" + ` covers every failure status the gateway emits (` + "`" + `CONNECTION_ERROR` + "`" + `, ` + "`" + `SESSION_ERROR` + "`" + `, ` + "`" + `INTERNAL_ERROR` + "`" + `).`,
+						Validators: []validator.List{
+							listvalidator.UniqueValues(),
+						},
+					},
 					"enabled": schema.BoolAttribute{
 						Optional:    true,
 						Description: `Whether or not analytics are enabled.`,
@@ -277,6 +292,89 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 								Optional:    true,
 								Description: `Enable OpenTelemetry tracing`,
 							},
+							"redaction": schema.SingleNestedAttribute{
+								Computed: true,
+								Optional: true,
+								PlanModifiers: []planmodifier.Object{
+									speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+								},
+								Attributes: map[string]schema.Attribute{
+									"default_replacement": schema.StringAttribute{
+										Optional:    true,
+										Description: `Fallback replacement text for FULL masking rules with no per-rule replacement. Defaults to [REDACTED].`,
+									},
+									"rules": schema.ListNestedAttribute{
+										Optional: true,
+										NestedObject: schema.NestedAttributeObject{
+											Validators: []validator.Object{
+												speakeasy_objectvalidators.NotNull(),
+											},
+											PlanModifiers: []planmodifier.Object{
+												speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+											},
+											Attributes: map[string]schema.Attribute{
+												"attribute_name_pattern": schema.StringAttribute{
+													Optional: true,
+													MarkdownDescription: `Glob pattern, short name (no dots — matches anywhere in key hierarchy),` + "\n" +
+														`or regex:-prefixed Java regex matching the span attribute key.` + "\n" +
+														`Not Null`,
+													Validators: []validator.String{
+														speakeasy_stringvalidators.NotNull(),
+													},
+												},
+												"masking_strategy": schema.SingleNestedAttribute{
+													Computed: true,
+													Optional: true,
+													PlanModifiers: []planmodifier.Object{
+														speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+													},
+													Attributes: map[string]schema.Attribute{
+														"prefix_length": schema.Int64Attribute{
+															Computed:    true,
+															Optional:    true,
+															Default:     int64default.StaticInt64(0),
+															Description: `PARTIAL only — number of leading characters to keep visible. Default: 0`,
+															Validators: []validator.Int64{
+																int64validator.AtLeast(0),
+															},
+														},
+														"replacement": schema.StringAttribute{
+															Optional: true,
+															MarkdownDescription: `For FULL: replacement text (default [REDACTED]).` + "\n" +
+																`For PARTIAL: single mask character (default *).`,
+														},
+														"suffix_length": schema.Int64Attribute{
+															Computed:    true,
+															Optional:    true,
+															Default:     int64default.StaticInt64(0),
+															Description: `PARTIAL only — number of trailing characters to keep visible. Default: 0`,
+															Validators: []validator.Int64{
+																int64validator.AtLeast(0),
+															},
+														},
+														"type": schema.StringAttribute{
+															Optional:    true,
+															Description: `FULL replaces the entire value; PARTIAL keeps a visible prefix and/or suffix. Not Null; must be one of ["FULL", "PARTIAL"]`,
+															Validators: []validator.String{
+																speakeasy_stringvalidators.NotNull(),
+																stringvalidator.OneOf(
+																	"FULL",
+																	"PARTIAL",
+																),
+															},
+														},
+													},
+												},
+												"value_pattern": schema.StringAttribute{
+													Optional:    true,
+													Description: `Optional Java regex (partial match). Rule only fires when the attribute value matches.`,
+												},
+											},
+										},
+									},
+								},
+								Description: `Masking rules applied to span attributes before traces are exported.`,
+							},
 							"verbose": schema.BoolAttribute{
 								Optional:    true,
 								Description: `Enable technical tracing to get more details on request execution. Be careful this settings can generate more noise and can impact performance.`,
@@ -338,9 +436,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 								},
 								Attributes: map[string]schema.Attribute{
 									"configuration": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Configuration specific to this endpoint that cannot be define at the group level. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Configuration specific to this endpoint that cannot be define at the group level. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"inherit_configuration": schema.BoolAttribute{
 										Computed:    true,
@@ -376,9 +477,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												},
 												Attributes: map[string]schema.Attribute{
 													"configuration": schema.StringAttribute{
-														CustomType:  jsontypes.NormalizedType{},
-														Optional:    true,
-														Description: `JSON configuration of the service. Not Null; Parsed as JSON.`,
+														CustomType: jsontypes.NormalizedType{},
+														Optional:   true,
+														PlanModifiers: []planmodifier.String{
+															custom_stringplanmodifier.IgnoreUndeclaredFields(),
+														},
+														Description: `JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.`,
 														Validators: []validator.String{
 															speakeasy_stringvalidators.NotNull(),
 														},
@@ -409,9 +513,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										Description: `API Endpoint Services`,
 									},
 									"shared_configuration_override": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Configuration that replaces the shared configuration defined at the group level. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Configuration that replaces the shared configuration defined at the group level. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"tenants": schema.ListAttribute{
 										Computed:    true,
@@ -480,9 +587,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									},
 									Attributes: map[string]schema.Attribute{
 										"configuration": schema.StringAttribute{
-											CustomType:  jsontypes.NormalizedType{},
-											Optional:    true,
-											Description: `JSON configuration of the service. Not Null; Parsed as JSON.`,
+											CustomType: jsontypes.NormalizedType{},
+											Optional:   true,
+											PlanModifiers: []planmodifier.String{
+												custom_stringplanmodifier.IgnoreUndeclaredFields(),
+											},
+											Description: `JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.`,
 											Validators: []validator.String{
 												speakeasy_stringvalidators.NotNull(),
 											},
@@ -517,9 +627,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									},
 									Attributes: map[string]schema.Attribute{
 										"configuration": schema.StringAttribute{
-											CustomType:  jsontypes.NormalizedType{},
-											Optional:    true,
-											Description: `JSON configuration of the service. Not Null; Parsed as JSON.`,
+											CustomType: jsontypes.NormalizedType{},
+											Optional:   true,
+											PlanModifiers: []planmodifier.String{
+												custom_stringplanmodifier.IgnoreUndeclaredFields(),
+											},
+											Description: `JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.`,
 											Validators: []validator.String{
 												speakeasy_stringvalidators.NotNull(),
 											},
@@ -550,9 +663,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 							Description: `API Endpoint Group Services`,
 						},
 						"shared_configuration": schema.StringAttribute{
-							CustomType:  jsontypes.NormalizedType{},
-							Optional:    true,
-							Description: `JSON configuration for the ` + "`" + `type` + "`" + ` of ` + "`" + `endpoints` + "`" + ` that will be shared across all endpoints. Parsed as JSON.`,
+							CustomType: jsontypes.NormalizedType{},
+							Optional:   true,
+							PlanModifiers: []planmodifier.String{
+								custom_stringplanmodifier.IgnoreUndeclaredFields(),
+							},
+							Description: `JSON configuration for the ` + "`" + `type` + "`" + ` of ` + "`" + `endpoints` + "`" + ` that will be shared across all endpoints. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 						},
 						"type": schema.StringAttribute{
 							Optional:    true,
@@ -714,15 +830,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 									},
 									"configuration": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"description": schema.StringAttribute{
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -741,16 +860,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									"name": schema.StringAttribute{
 										Optional:    true,
 										Description: `The name of the step`,
-										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(64),
-										},
 									},
 									"policy": schema.StringAttribute{
 										Optional:    true,
 										Description: `The policy of the step (plugin ID). Not Null`,
 										Validators: []validator.String{
 											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.UTF8LengthAtMost(64),
 										},
 									},
 								},
@@ -779,15 +894,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 									},
 									"configuration": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"description": schema.StringAttribute{
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -806,16 +924,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									"name": schema.StringAttribute{
 										Optional:    true,
 										Description: `The name of the step`,
-										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(64),
-										},
 									},
 									"policy": schema.StringAttribute{
 										Optional:    true,
 										Description: `The policy of the step (plugin ID). Not Null`,
 										Validators: []validator.String{
 											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.UTF8LengthAtMost(64),
 										},
 									},
 								},
@@ -851,15 +965,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 									},
 									"configuration": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"description": schema.StringAttribute{
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -878,16 +995,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									"name": schema.StringAttribute{
 										Optional:    true,
 										Description: `The name of the step`,
-										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(64),
-										},
 									},
 									"policy": schema.StringAttribute{
 										Optional:    true,
 										Description: `The policy of the step (plugin ID). Not Null`,
 										Validators: []validator.String{
 											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.UTF8LengthAtMost(64),
 										},
 									},
 								},
@@ -916,15 +1029,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 									},
 									"configuration": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"description": schema.StringAttribute{
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -943,16 +1059,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									"name": schema.StringAttribute{
 										Optional:    true,
 										Description: `The name of the step`,
-										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(64),
-										},
 									},
 									"policy": schema.StringAttribute{
 										Optional:    true,
 										Description: `The policy of the step (plugin ID). Not Null`,
 										Validators: []validator.String{
 											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.UTF8LengthAtMost(64),
 										},
 									},
 								},
@@ -981,15 +1093,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 									},
 									"configuration": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"description": schema.StringAttribute{
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -1008,16 +1123,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									"name": schema.StringAttribute{
 										Optional:    true,
 										Description: `The name of the step`,
-										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(64),
-										},
 									},
 									"policy": schema.StringAttribute{
 										Optional:    true,
 										Description: `The policy of the step (plugin ID). Not Null`,
 										Validators: []validator.String{
 											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.UTF8LengthAtMost(64),
 										},
 									},
 								},
@@ -1257,15 +1368,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 									},
 									"configuration": schema.StringAttribute{
-										CustomType:  jsontypes.NormalizedType{},
-										Optional:    true,
-										Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+										CustomType: jsontypes.NormalizedType{},
+										Optional:   true,
+										PlanModifiers: []planmodifier.String{
+											custom_stringplanmodifier.IgnoreUndeclaredFields(),
+										},
+										Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 									},
 									"description": schema.StringAttribute{
 										Optional:    true,
 										Description: `A description for the step`,
 										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(256),
+											stringvalidator.UTF8LengthAtMost(4000),
 										},
 									},
 									"enabled": schema.BoolAttribute{
@@ -1284,16 +1398,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									"name": schema.StringAttribute{
 										Optional:    true,
 										Description: `The name of the step`,
-										Validators: []validator.String{
-											stringvalidator.UTF8LengthAtMost(64),
-										},
 									},
 									"policy": schema.StringAttribute{
 										Optional:    true,
 										Description: `The policy of the step (plugin ID). Not Null`,
 										Validators: []validator.String{
 											speakeasy_stringvalidators.NotNull(),
-											stringvalidator.UTF8LengthAtMost(64),
 										},
 									},
 								},
@@ -1337,7 +1447,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 				Description: `Human-readable ID of a spec. Requires replacement if changed.`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthAtMost(256),
-					stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`).String()),
+					stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`).String()),
 				},
 			},
 			"id": schema.StringAttribute{
@@ -1427,6 +1537,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												listvalidator.UniqueValues(),
 											},
 										},
+										"allow_private_network": schema.BoolAttribute{
+											Computed:    true,
+											Optional:    true,
+											Default:     booldefault.StaticBool(false),
+											Description: `` + "`" + `Access-Control-Allow-Private-Network` + "`" + `: Allow private network access (PNA) requests during CORS preflight. Default: false`,
+										},
 										"enabled": schema.BoolAttribute{
 											Optional:    true,
 											Description: `Enable CORS`,
@@ -1462,9 +1578,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 										Attributes: map[string]schema.Attribute{
 											"configuration": schema.StringAttribute{
-												CustomType:  jsontypes.NormalizedType{},
-												Optional:    true,
-												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. Parsed as JSON.`,
+												CustomType: jsontypes.NormalizedType{},
+												Optional:   true,
+												PlanModifiers: []planmodifier.String{
+													custom_stringplanmodifier.IgnoreUndeclaredFields(),
+												},
+												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 											},
 											"dlq": schema.SingleNestedAttribute{
 												Optional: true,
@@ -1507,6 +1626,16 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										listvalidator.SizeAtLeast(1),
 									},
 								},
+								"path_mappings": schema.ListAttribute{
+									Computed: true,
+									Optional: true,
+									PlanModifiers: []planmodifier.List{
+										custom_listplanmodifier.IgnoreEmptyList(),
+										speakeasy_listplanmodifier.SuppressDiff(speakeasy_listplanmodifier.ExplicitSuppress),
+									},
+									ElementType: types.StringType,
+									Description: `Path patterns used to group analytics by API path. Set this attribute to [] to clear previously configured path mappings. Omitting it preserves the existing mappings.`,
+								},
 								"paths": schema.ListNestedAttribute{
 									Computed: true,
 									Optional: true,
@@ -1542,6 +1671,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 									Validators: []validator.List{
 										listvalidator.SizeAtLeast(1),
 									},
+								},
+								"request_validation": schema.SingleNestedAttribute{
+									Optional: true,
+									Attributes: map[string]schema.Attribute{
+										"reject_null_byte": schema.BoolAttribute{
+											Computed:    true,
+											Optional:    true,
+											Default:     booldefault.StaticBool(false),
+											Description: `Reject requests whose path or query contains a null byte. Remove the request_validation block or set this to false to clear the enabled setting. Default: false`,
+										},
+									},
+									Description: `Validation the Gateway applies to incoming requests before running flows.`,
 								},
 								"servers": schema.ListAttribute{
 									Computed: true,
@@ -1587,9 +1728,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 										Attributes: map[string]schema.Attribute{
 											"configuration": schema.StringAttribute{
-												CustomType:  jsontypes.NormalizedType{},
-												Optional:    true,
-												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. Parsed as JSON.`,
+												CustomType: jsontypes.NormalizedType{},
+												Optional:   true,
+												PlanModifiers: []planmodifier.String{
+													custom_stringplanmodifier.IgnoreUndeclaredFields(),
+												},
+												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 											},
 											"dlq": schema.SingleNestedAttribute{
 												Optional: true,
@@ -1690,9 +1834,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 										Attributes: map[string]schema.Attribute{
 											"configuration": schema.StringAttribute{
-												CustomType:  jsontypes.NormalizedType{},
-												Optional:    true,
-												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. Parsed as JSON.`,
+												CustomType: jsontypes.NormalizedType{},
+												Optional:   true,
+												PlanModifiers: []planmodifier.String{
+													custom_stringplanmodifier.IgnoreUndeclaredFields(),
+												},
+												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 											},
 											"dlq": schema.SingleNestedAttribute{
 												Optional: true,
@@ -1779,9 +1926,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 										},
 										Attributes: map[string]schema.Attribute{
 											"configuration": schema.StringAttribute{
-												CustomType:  jsontypes.NormalizedType{},
-												Optional:    true,
-												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. Parsed as JSON.`,
+												CustomType: jsontypes.NormalizedType{},
+												Optional:   true,
+												PlanModifiers: []planmodifier.String{
+													custom_stringplanmodifier.IgnoreUndeclaredFields(),
+												},
+												Description: `JSON configuration for the selected ` + "`" + `type` + "`" + `. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 											},
 											"dlq": schema.SingleNestedAttribute{
 												Optional: true,
@@ -2034,7 +2184,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
 								stringvalidator.UTF8LengthAtMost(256),
-								stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`).String()),
+								stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`).String()),
 							},
 						},
 						"name": schema.StringAttribute{
@@ -2044,7 +2194,6 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 								`Not Null`,
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
-								stringvalidator.UTF8LengthAtMost(64),
 							},
 						},
 						"parent_hrid": schema.StringAttribute{
@@ -2062,16 +2211,16 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 							Optional: true,
 							Attributes: map[string]schema.Attribute{
 								"configuration": schema.StringAttribute{
-									CustomType:  jsontypes.NormalizedType{},
-									Optional:    true,
-									Description: `JSON object configuration of the fetch plugin. Parsed as JSON.`,
+									CustomType: jsontypes.NormalizedType{},
+									Optional:   true,
+									PlanModifiers: []planmodifier.String{
+										custom_stringplanmodifier.IgnoreUndeclaredFields(),
+									},
+									Description: `JSON object configuration of the fetch plugin. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 								},
 								"type": schema.StringAttribute{
 									Optional:    true,
 									Description: `The type of the page source (fetcher plugin ID).`,
-									Validators: []validator.String{
-										stringvalidator.UTF8LengthAtMost(64),
-									},
 								},
 							},
 							MarkdownDescription: `Allow you to fetch pages from various external sources, ` + "\n" +
@@ -2197,15 +2346,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													},
 												},
 												"configuration": schema.StringAttribute{
-													CustomType:  jsontypes.NormalizedType{},
-													Optional:    true,
-													Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+													CustomType: jsontypes.NormalizedType{},
+													Optional:   true,
+													PlanModifiers: []planmodifier.String{
+														custom_stringplanmodifier.IgnoreUndeclaredFields(),
+													},
+													Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 												},
 												"description": schema.StringAttribute{
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2224,16 +2376,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												"name": schema.StringAttribute{
 													Optional:    true,
 													Description: `The name of the step`,
-													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(64),
-													},
 												},
 												"policy": schema.StringAttribute{
 													Optional:    true,
 													Description: `The policy of the step (plugin ID). Not Null`,
 													Validators: []validator.String{
 														speakeasy_stringvalidators.NotNull(),
-														stringvalidator.UTF8LengthAtMost(64),
 													},
 												},
 											},
@@ -2262,15 +2410,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													},
 												},
 												"configuration": schema.StringAttribute{
-													CustomType:  jsontypes.NormalizedType{},
-													Optional:    true,
-													Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+													CustomType: jsontypes.NormalizedType{},
+													Optional:   true,
+													PlanModifiers: []planmodifier.String{
+														custom_stringplanmodifier.IgnoreUndeclaredFields(),
+													},
+													Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 												},
 												"description": schema.StringAttribute{
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2289,16 +2440,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												"name": schema.StringAttribute{
 													Optional:    true,
 													Description: `The name of the step`,
-													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(64),
-													},
 												},
 												"policy": schema.StringAttribute{
 													Optional:    true,
 													Description: `The policy of the step (plugin ID). Not Null`,
 													Validators: []validator.String{
 														speakeasy_stringvalidators.NotNull(),
-														stringvalidator.UTF8LengthAtMost(64),
 													},
 												},
 											},
@@ -2334,15 +2481,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													},
 												},
 												"configuration": schema.StringAttribute{
-													CustomType:  jsontypes.NormalizedType{},
-													Optional:    true,
-													Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+													CustomType: jsontypes.NormalizedType{},
+													Optional:   true,
+													PlanModifiers: []planmodifier.String{
+														custom_stringplanmodifier.IgnoreUndeclaredFields(),
+													},
+													Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 												},
 												"description": schema.StringAttribute{
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2361,16 +2511,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												"name": schema.StringAttribute{
 													Optional:    true,
 													Description: `The name of the step`,
-													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(64),
-													},
 												},
 												"policy": schema.StringAttribute{
 													Optional:    true,
 													Description: `The policy of the step (plugin ID). Not Null`,
 													Validators: []validator.String{
 														speakeasy_stringvalidators.NotNull(),
-														stringvalidator.UTF8LengthAtMost(64),
 													},
 												},
 											},
@@ -2399,15 +2545,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													},
 												},
 												"configuration": schema.StringAttribute{
-													CustomType:  jsontypes.NormalizedType{},
-													Optional:    true,
-													Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+													CustomType: jsontypes.NormalizedType{},
+													Optional:   true,
+													PlanModifiers: []planmodifier.String{
+														custom_stringplanmodifier.IgnoreUndeclaredFields(),
+													},
+													Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 												},
 												"description": schema.StringAttribute{
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2426,16 +2575,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												"name": schema.StringAttribute{
 													Optional:    true,
 													Description: `The name of the step`,
-													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(64),
-													},
 												},
 												"policy": schema.StringAttribute{
 													Optional:    true,
 													Description: `The policy of the step (plugin ID). Not Null`,
 													Validators: []validator.String{
 														speakeasy_stringvalidators.NotNull(),
-														stringvalidator.UTF8LengthAtMost(64),
 													},
 												},
 											},
@@ -2464,15 +2609,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													},
 												},
 												"configuration": schema.StringAttribute{
-													CustomType:  jsontypes.NormalizedType{},
-													Optional:    true,
-													Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+													CustomType: jsontypes.NormalizedType{},
+													Optional:   true,
+													PlanModifiers: []planmodifier.String{
+														custom_stringplanmodifier.IgnoreUndeclaredFields(),
+													},
+													Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 												},
 												"description": schema.StringAttribute{
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2491,16 +2639,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												"name": schema.StringAttribute{
 													Optional:    true,
 													Description: `The name of the step`,
-													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(64),
-													},
 												},
 												"policy": schema.StringAttribute{
 													Optional:    true,
 													Description: `The policy of the step (plugin ID). Not Null`,
 													Validators: []validator.String{
 														speakeasy_stringvalidators.NotNull(),
-														stringvalidator.UTF8LengthAtMost(64),
 													},
 												},
 											},
@@ -2740,15 +2884,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 													},
 												},
 												"configuration": schema.StringAttribute{
-													CustomType:  jsontypes.NormalizedType{},
-													Optional:    true,
-													Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+													CustomType: jsontypes.NormalizedType{},
+													Optional:   true,
+													PlanModifiers: []planmodifier.String{
+														custom_stringplanmodifier.IgnoreUndeclaredFields(),
+													},
+													Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 												},
 												"description": schema.StringAttribute{
 													Optional:    true,
 													Description: `A description for the step`,
 													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(256),
+														stringvalidator.UTF8LengthAtMost(4000),
 													},
 												},
 												"enabled": schema.BoolAttribute{
@@ -2767,16 +2914,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 												"name": schema.StringAttribute{
 													Optional:    true,
 													Description: `The name of the step`,
-													Validators: []validator.String{
-														stringvalidator.UTF8LengthAtMost(64),
-													},
 												},
 												"policy": schema.StringAttribute{
 													Optional:    true,
 													Description: `The policy of the step (plugin ID). Not Null`,
 													Validators: []validator.String{
 														speakeasy_stringvalidators.NotNull(),
-														stringvalidator.UTF8LengthAtMost(64),
 													},
 												},
 											},
@@ -2814,7 +2957,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
 								stringvalidator.UTF8LengthAtMost(256),
-								stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`).String()),
+								stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`).String()),
 							},
 						},
 						"mode": schema.StringAttribute{
@@ -2834,16 +2977,18 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 							Description: `Name of the plan. Not Null`,
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
-								stringvalidator.UTF8LengthAtMost(64),
 							},
 						},
 						"security": schema.SingleNestedAttribute{
 							Optional: true,
 							Attributes: map[string]schema.Attribute{
 								"configuration": schema.StringAttribute{
-									CustomType:  jsontypes.NormalizedType{},
-									Optional:    true,
-									Description: `JSON Object to configure specific attributes of a Plan. Parsed as JSON.`,
+									CustomType: jsontypes.NormalizedType{},
+									Optional:   true,
+									PlanModifiers: []planmodifier.String{
+										custom_stringplanmodifier.IgnoreUndeclaredFields(),
+									},
+									Description: `JSON Object to configure specific attributes of a Plan. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 								},
 								"type": schema.StringAttribute{
 									Computed:    true,
@@ -2977,9 +3122,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 					},
 					Attributes: map[string]schema.Attribute{
 						"configuration": schema.StringAttribute{
-							CustomType:  jsontypes.NormalizedType{},
-							Optional:    true,
-							Description: `JSON Object configuration specific to this resource. Not Null; Parsed as JSON.`,
+							CustomType: jsontypes.NormalizedType{},
+							Optional:   true,
+							PlanModifiers: []planmodifier.String{
+								custom_stringplanmodifier.IgnoreUndeclaredFields(),
+							},
+							Description: `JSON Object configuration specific to this resource. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.`,
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
 							},
@@ -3045,9 +3193,12 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 						},
 						Attributes: map[string]schema.Attribute{
 							"configuration": schema.StringAttribute{
-								CustomType:  jsontypes.NormalizedType{},
-								Optional:    true,
-								Description: `JSON configuration of the service. Not Null; Parsed as JSON.`,
+								CustomType: jsontypes.NormalizedType{},
+								Optional:   true,
+								PlanModifiers: []planmodifier.String{
+									custom_stringplanmodifier.IgnoreUndeclaredFields(),
+								},
+								Description: `JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Not Null; Parsed as JSON.`,
 								Validators: []validator.String{
 									speakeasy_stringvalidators.NotNull(),
 								},
@@ -3119,7 +3270,7 @@ func (r *Apiv4Resource) Schema(ctx context.Context, req resource.SchemaRequest, 
 				Required:    true,
 				Description: `API's version. It's a simple string only used to help manage API versioning.`,
 				Validators: []validator.String{
-					stringvalidator.UTF8LengthBetween(1, 64),
+					stringvalidator.UTF8LengthAtLeast(1),
 				},
 			},
 			"visibility": schema.StringAttribute{

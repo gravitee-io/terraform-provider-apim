@@ -478,6 +478,8 @@ paths:
           $ref: "#/components/responses/Unauthenticated"
         "403":
           $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
         default:
           $ref: "#/components/responses/Error"
       x-speakeasy-entity-operation: Subscription#create,update
@@ -1009,7 +1011,7 @@ components:
   schemas:
     Hrid:
       type: string
-      pattern: '^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$'
+      pattern: '^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$'
       description: A unique human readable id identifying this resource
       examples:
         - demo_api
@@ -1041,7 +1043,6 @@ components:
           examples:
             - 1.0.0
           minLength: 1
-          maxLength: 64
           x-speakeasy-param-computed: false
         type:
           $ref: "#/components/schemas/ApiType"
@@ -1058,7 +1059,6 @@ components:
           description: Sharding tags that restrict deployment to Gateways having those tags on. No tags means "always deploy".
           items:
             type: string
-            maxLength: 64
           default: []
           uniqueItems: true
           examples:
@@ -1169,7 +1169,6 @@ components:
           description: Informative labels for this API.
           items:
             type: string
-            maxLength: 64
           uniqueItems: true
           default: []
           examples:
@@ -1477,8 +1476,15 @@ components:
           x-speakeasy-param-computed: false
         additionalClientMetadata:
           type: object
+          description: |
+            Additional Dynamic Client Registration metadata sent to the client registration provider,
+            as a flat map of DCR field name to value. Only fields defined by the registration request
+            are forwarded, the others are ignored. Use `software_id` to select a client template on
+            the provider; a value set here takes precedence over the provider-wide one.
           additionalProperties:
             type: string
+          examples:
+            - {"software_id": "3d5a2f0e-1c4b-4c8a-9f7e-2b6d8e0a1c34"}
           x-speakeasy-param-computed: false
       required:
         - applicationType
@@ -1747,16 +1753,36 @@ components:
       x-speakeasy-entity: Dictionary
     ManualDictionarySpec:
       description: A manual dictionary with static key/value properties.
+      type: object
       properties:
         properties:
           type: object
-          description: Dictionary data are key/value pairs for `MANUAL` properties
+          description: >-
+            Plain properties, keyed by the property key. A key APIM holds encrypted is never among them.
           additionalProperties:
             type: string
           x-speakeasy-param-computed: false
-      required:
-        - properties
+        encryptedProperties:
+          type: object
+          description: >-
+            Secret properties, keyed by the property key. Terraform sends the values as plaintext and APIM stores them encrypted. Terraform keeps the configured values in its state: a secret key added or removed outside Terraform plans a change, but a value changed outside Terraform is not detected. Removing a key, or the attribute, deletes the secret. A key must not appear in both `properties` and `encrypted_properties`. To make a secret plain again, remove it from `encrypted_properties` and apply, then add it to `properties` and apply. Requires APIM 4.13.2 or later; earlier versions ignore this attribute and store nothing. From APIM 4.13.3, a read returns each key with its value masked, a value of `••••••••••••` keeps the value APIM stores for that key (for instance after an import), and a key APIM holds encrypted must be declared here: declaring it under `properties`, or moving it there in one apply, is rejected with `dictionary.property.encryptedToPlain`. APIM 4.13.2 keeps such a key encrypted instead, and Terraform then plans to add it to `properties` on every run.
+          additionalProperties:
+            $ref: "#/components/schemas/EncryptableValue"
+          x-speakeasy-param-computed: false
       x-speakeasy-param-computed: false
+    EncryptableValue:
+      description: A secret property value.
+      type: object
+      properties:
+        value:
+          description: >-
+            The plaintext to encrypt, or `••••••••••••` to keep the value APIM stores for this key. APIM rejects the mask for a key it does not hold encrypted with `dictionary.property.maskedValue`.
+          type: string
+          minLength: 1
+          x-speakeasy-param-computed: false
+          x-speakeasy-param-sensitive: true
+      required:
+        - value
     DynamicDictionarySpec:
       description: A dynamic dictionary populated from an external provider on a schedule.
       type: object
@@ -1767,6 +1793,9 @@ components:
         trigger:
           $ref: "#/components/schemas/DictionaryTrigger"
           x-speakeasy-param-computed: false
+        encryption:
+          $ref: "#/components/schemas/DictionaryEncryptionPolicy"
+          x-speakeasy-param-computed: true
       required:
         - provider
         - trigger
@@ -1867,6 +1896,16 @@ components:
       required:
         - rate
         - unit
+    DictionaryEncryptionPolicy:
+      type: object
+      description: Encryption of the values the provider fetches. Omitting it turns encryption off, so removing the block takes effect. Values already encrypted stay encrypted. Requires APIM 4.13.2 or later.
+      properties:
+        encryptOnFetch:
+          type: boolean
+          default: false
+          description: 'Store every fetched value encrypted, from the first fetch. When false, APIM keeps each key''s stored classification: a value already encrypted stays encrypted.'
+          x-speakeasy-param-computed: false
+      x-speakeasy-plan-modifiers: DisableEncryptionWhenOmitted
     DictionaryType:
       type: string
       description: Type of dictionary. MANUAL is to be updated manually, DYNAMIC is updated and deployed automatically.
@@ -1960,7 +1999,7 @@ components:
           x-speakeasy-param-computed: false
         entrypointConfiguration:
           type: object
-          description: The configuration to use at subscription time to push to the target service.
+          description: 'The configuration to use at subscription time to push to the target service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           example: |
             {
                 "callbackUrl": "https://webhook.site/aaaaaaaa-ffff-ffff-ffff-aaaaaaaa",
@@ -1977,6 +2016,7 @@ components:
             }
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
       required: [entrypointId]
       x-speakeasy-param-computed: false
     SubscriptionStatus:
@@ -2044,7 +2084,9 @@ components:
           $ref: "#/components/schemas/FlowPhase"
           x-speakeasy-param-computed: false
         steps:
-          description: SharedPolicyGroup Steps
+          description: |-
+            SharedPolicyGroup Steps.
+            A GET returns them only to a caller with the `SHARED_POLICY_GROUP` `UPDATE` permission on the environment.
           items:
             $ref: "#/components/schemas/StepV4"
           type: array
@@ -2086,7 +2128,6 @@ components:
         name:
           type: string
           description: Name of the plan
-          maxLength: 64
           x-speakeasy-param-computed: false
         description:
           type: string
@@ -2100,7 +2141,6 @@ components:
           description: Plan informative characteristics
           items:
             type: string
-            maxLength: 64
           default: []
           x-speakeasy-param-computed: false
         excludedGroups:
@@ -2123,7 +2163,6 @@ components:
           description: Sharding tags that restrict deployment to Gateways having those tags on. No tags means "always deploy". This tags list must be a subset of the API's tags list.
           items:
             type: string
-            maxLength: 64
           uniqueItems: true
           default: []
           x-speakeasy-param-computed: false
@@ -2215,6 +2254,23 @@ components:
             Independent of the parent `enabled` flag: event-metrics reporting and the connection-metrics reporter are gated separately.
           x-speakeasy-param-computed: false
           default: true
+        connectionEvents:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CONNECTED, DISCONNECTED, ERROR]
+          description: |-
+            Which connection lifecycle events the gateway reports, among `CONNECTED`, `DISCONNECTED`, and `ERROR`. Only applicable to Native v4 APIs.
+            Set this attribute to `[]` to clear the selection. Omitting it preserves the existing selection. When the selection is empty, the gateway reports `CONNECTED` and `ERROR`: `DISCONNECTED` is opt-in. To report nothing, set `reporter_metrics_enabled` to false.
+            `ERROR` covers every failure status the gateway emits (`CONNECTION_ERROR`, `SESSION_ERROR`, `INTERNAL_ERROR`).
+          example:
+            - CONNECTED
+            - DISCONNECTED
+            - ERROR
+          x-speakeasy-param-computed: true
+          x-speakeasy-param-suppress-computed-diff: true
+          x-speakeasy-plan-modifiers: IgnoreEmptyList
         otelLogs:
           $ref: "#/components/schemas/OtelLogsV4"
           x-speakeasy-param-computed: false
@@ -2406,6 +2462,12 @@ components:
           description: Allow the Gateway to run policies during in pre-flight request
           type: boolean
           x-speakeasy-param-computed: false
+        allowPrivateNetwork:
+          description: |
+            `Access-Control-Allow-Private-Network`: Allow private network access (PNA) requests during CORS preflight.
+          type: boolean
+          default: false
+          x-speakeasy-param-computed: false
       x-speakeasy-param-computed: false
     Dlq:
       description: Dead Letter Queue to process undelivered messages.
@@ -2445,14 +2507,16 @@ components:
           x-speakeasy-param-computed: false
         configuration:
           type: object
-          description: JSON Configuration specific to this endpoint that cannot be define at the group level.
+          description: 'JSON Configuration specific to this endpoint that cannot be define at the group level. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
         sharedConfigurationOverride:
           type: object
-          description: JSON Configuration that replaces the shared configuration defined at the group level.
+          description: 'JSON Configuration that replaces the shared configuration defined at the group level. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
         services:
           $ref: "#/components/schemas/EndpointServices"
           x-speakeasy-param-computed: false
@@ -2491,10 +2555,11 @@ components:
           $ref: "#/components/schemas/LoadBalancer"
           x-speakeasy-param-computed: false
         sharedConfiguration:
-          description: JSON configuration for the `type` of `endpoints` that will be shared across all endpoints.
+          description: 'JSON configuration for the `type` of `endpoints` that will be shared across all endpoints. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           type: object
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
         endpoints:
           type: array
           description: All endpoints of this API.
@@ -2545,10 +2610,11 @@ components:
           $ref: "#/components/schemas/Dlq"
           x-speakeasy-param-computed: false
         configuration:
-          description: JSON configuration for the selected `type`.
+          description: 'JSON configuration for the selected `type`. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           type: object
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
     FlowV4:
       description: API or PLan Flow
       type: object
@@ -2666,9 +2732,34 @@ components:
               minItems: 1
               items:
                 $ref: "#/components/schemas/PathV4"
+            pathMappings:
+              description: Path patterns used to group analytics by API path. Set this attribute to [] to clear previously configured path mappings. Omitting it preserves the existing mappings.
+              type: array
+              items:
+                type: string
+              examples:
+                - ["/products/:productId"]
+              x-speakeasy-param-computed: true
+              x-speakeasy-param-suppress-computed-diff: true
+              x-speakeasy-plan-modifiers: IgnoreEmptyList
             cors:
               $ref: "#/components/schemas/Cors"
               x-speakeasy-param-computed: false
+            requestValidation:
+              $ref: "#/components/schemas/RequestValidation"
+              x-speakeasy-param-computed: false
+              x-speakeasy-param-suppress-computed-diff: false
+    RequestValidation:
+      description: Validation the Gateway applies to incoming requests before running flows.
+      type: object
+      properties:
+        rejectNullByte:
+          description: Reject requests whose path or query contains a null byte. Remove the request_validation block or set this to false to clear the enabled setting.
+          type: boolean
+          default: false
+          x-speakeasy-param-computed: false
+      x-speakeasy-param-computed: false
+      x-speakeasy-param-suppress-computed-diff: false
     HttpMethod:
       type: string
       description: The method of the selector
@@ -2885,7 +2976,79 @@ components:
           type: boolean
           description: Enable technical tracing to get more details on request execution. Be careful this settings can generate more noise and can impact performance.
           x-speakeasy-param-computed: false
+        redaction:
+          $ref: "#/components/schemas/TracingRedactionConfig"
+          x-speakeasy-param-computed: false
       x-speakeasy-param-computed: false
+    TracingRedactionConfig:
+      description: Masking rules applied to span attributes before traces are exported.
+      type: object
+      properties:
+        defaultReplacement:
+          type: string
+          description: Fallback replacement text for FULL masking rules with no per-rule replacement. Defaults to [REDACTED].
+          examples:
+            - "[REDACTED]"
+          x-speakeasy-param-computed: false
+        rules:
+          type: array
+          items:
+            $ref: "#/components/schemas/TracingRedactionRule"
+          x-speakeasy-param-computed: false
+    TracingRedactionRule:
+      type: object
+      required:
+        - attributeNamePattern
+      properties:
+        attributeNamePattern:
+          type: string
+          description: |
+            Glob pattern, short name (no dots — matches anywhere in key hierarchy),
+            or regex:-prefixed Java regex matching the span attribute key.
+          examples:
+            - http.request.header.authorization
+          x-speakeasy-param-computed: false
+        maskingStrategy:
+          $ref: "#/components/schemas/TracingMaskingStrategy"
+          x-speakeasy-param-computed: false
+        valuePattern:
+          type: string
+          description: Optional Java regex (partial match). Rule only fires when the attribute value matches.
+          examples:
+            - "^Bearer "
+          x-speakeasy-param-computed: false
+    TracingMaskingStrategy:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum: [FULL, PARTIAL]
+          description: FULL replaces the entire value; PARTIAL keeps a visible prefix and/or suffix.
+          examples:
+            - FULL
+          x-speakeasy-param-computed: false
+        replacement:
+          type: string
+          description: |
+            For FULL: replacement text (default [REDACTED]).
+            For PARTIAL: single mask character (default *).
+          examples:
+            - "[REDACTED]"
+          x-speakeasy-param-computed: false
+        prefixLength:
+          type: integer
+          description: PARTIAL only — number of leading characters to keep visible.
+          default: 0
+          minimum: 0
+          x-speakeasy-param-computed: false
+        suffixLength:
+          type: integer
+          description: PARTIAL only — number of trailing characters to keep visible.
+          default: 0
+          minimum: 0
+          x-speakeasy-param-computed: false
     Operator:
       type: string
       description: Operator function to match a URI path
@@ -2925,7 +3088,6 @@ components:
             This field can be edited safely if you want to rename a page.
           examples:
             - My Page
-          maxLength: 64
           x-speakeasy-param-computed: false
         type:
           $ref: "#/components/schemas/PageType"
@@ -3005,13 +3167,13 @@ components:
             - gitlab-fetcher
             - github-fetcher
             - bitbucket-fetcher
-          maxLength: 64
           x-speakeasy-param-computed: false
         configuration:
           type: object
-          description: JSON object configuration of the fetch plugin.
+          description: 'JSON object configuration of the fetch plugin. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
       x-speakeasy-param-computed: false
     PathV4:
       description: API Path specification
@@ -3041,10 +3203,11 @@ components:
           $ref: "#/components/schemas/PlanSecurityType"
           x-speakeasy-param-computed: false
         configuration:
-          description: JSON Object to configure specific attributes of a Plan.
+          description: 'JSON Object to configure specific attributes of a Plan. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           type: object
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
       required:
         - type
       x-speakeasy-param-computed: false
@@ -3193,10 +3356,11 @@ components:
             - content-provider-inline-resource
           x-speakeasy-param-computed: false
         configuration:
-          description: JSON Object configuration specific to this resource.
+          description: 'JSON Object configuration specific to this resource. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           type: object
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
         enabled:
           description: Make it available or not.
           type: boolean
@@ -3327,9 +3491,10 @@ components:
           x-speakeasy-param-computed: false
         configuration:
           type: object
-          description: JSON configuration of the service.
+          description: 'JSON configuration of the service. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
         enabled:
           type: boolean
           description: Is the service enabled or not.
@@ -3351,12 +3516,11 @@ components:
         name:
           type: string
           description: The name of the step
-          maxLength: 64
           x-speakeasy-param-computed: false
         description:
           type: string
           description: A description for the step
-          maxLength: 256
+          maxLength: 4000
           x-speakeasy-param-computed: false
         enabled:
           type: boolean
@@ -3366,13 +3530,13 @@ components:
         policy:
           type: string
           description: The policy of the step (plugin ID)
-          maxLength: 64
           x-speakeasy-param-computed: false
         configuration:
           type: object
-          description: JSON Object configuration of the policy used.
+          description: 'JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
         condition:
           type: string
           description: The EL condition return a boolean to execute this step at runtime. Empty expression implies it is enabled.
@@ -4678,9 +4842,10 @@ components:
         configuration:
           type: object
           additionalProperties: true
-          description: Configuration of the policy, free-form as the policy's own schema defines it; validated against that schema on apply and dry run
+          description: 'Configuration of the policy, free-form as the policy''s own schema defines it; validated against that schema on apply and dry run. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want.'
           x-speakeasy-param-computed: false
           x-speakeasy-type-override: any
+          x-speakeasy-plan-modifiers: IgnoreUndeclaredFields
       required:
         - name
         - policy
@@ -4764,6 +4929,7 @@ components:
               type: string
               description: UserInfo endpoint, same rule as `introspectionEndpoint`
               x-speakeasy-param-computed: false
+              default: /userinfo
             name:
               type: string
               description: Name of the provider, the resource name on the proxy and the value plans reference
@@ -4938,7 +5104,11 @@ components:
     dryRunQueryParam:
       name: dryRun
       in: query
-      description: "For modifying requests, this parameter allow you to test the result of an endpoint without actually persisting \nthe state of the underlying spec.\n"
+      description: |
+        For modifying requests, validates the request without persisting it. A dry run runs every check the same
+        request runs without `dryRun` and fails with the same error, so a request a dry run accepts is accepted when
+        sent without `dryRun`, unless the stored state changes in between. Only the write and its side effects
+        (deployment, events, audit) are skipped.
       schema:
         type: boolean
         default: false

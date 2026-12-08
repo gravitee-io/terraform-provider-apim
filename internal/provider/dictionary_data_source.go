@@ -74,6 +74,16 @@ func (r *DictionaryDataSource) Schema(ctx context.Context, req datasource.Schema
 			"dynamic": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"encryption": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"encrypt_on_fetch": schema.BoolAttribute{
+								Computed:    true,
+								Description: `Store every fetched value encrypted, from the first fetch. When false, APIM keeps each key's stored classification: a value already encrypted stays encrypted.`,
+							},
+						},
+						Description: `Encryption of the values the provider fetches. Omitting it turns encryption off, so removing the block takes effect. Values already encrypted stay encrypted. Requires APIM 4.13.2 or later.`,
+					},
 					"provider": schema.SingleNestedAttribute{
 						Computed: true,
 						Attributes: map[string]schema.Attribute{
@@ -151,7 +161,7 @@ func (r *DictionaryDataSource) Schema(ctx context.Context, req datasource.Schema
 				Description: `A unique human readable id identifying this resource`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthAtMost(256),
-					stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`).String()),
+					stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`).String()),
 				},
 			},
 			"id": schema.StringAttribute{
@@ -161,10 +171,23 @@ func (r *DictionaryDataSource) Schema(ctx context.Context, req datasource.Schema
 			"manual": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"encrypted_properties": schema.MapNestedAttribute{
+						Computed: true,
+						NestedObject: schema.NestedAttributeObject{
+							Attributes: map[string]schema.Attribute{
+								"value": schema.StringAttribute{
+									Computed:    true,
+									Sensitive:   true,
+									Description: `The plaintext to encrypt, or ` + "`" + `••••••••••••` + "`" + ` to keep the value APIM stores for this key. APIM rejects the mask for a key it does not hold encrypted with ` + "`" + `dictionary.property.maskedValue` + "`" + `.`,
+								},
+							},
+						},
+						Description: `Secret properties, keyed by the property key. Terraform sends the values as plaintext and APIM stores them encrypted. Terraform keeps the configured values in its state: a secret key added or removed outside Terraform plans a change, but a value changed outside Terraform is not detected. Removing a key, or the attribute, deletes the secret. A key must not appear in both ` + "`" + `properties` + "`" + ` and ` + "`" + `encrypted_properties` + "`" + `. To make a secret plain again, remove it from ` + "`" + `encrypted_properties` + "`" + ` and apply, then add it to ` + "`" + `properties` + "`" + ` and apply. Requires APIM 4.13.2 or later; earlier versions ignore this attribute and store nothing. From APIM 4.13.3, a read returns each key with its value masked, a value of ` + "`" + `••••••••••••` + "`" + ` keeps the value APIM stores for that key (for instance after an import), and a key APIM holds encrypted must be declared here: declaring it under ` + "`" + `properties` + "`" + `, or moving it there in one apply, is rejected with ` + "`" + `dictionary.property.encryptedToPlain` + "`" + `. APIM 4.13.2 keeps such a key encrypted instead, and Terraform then plans to add it to ` + "`" + `properties` + "`" + ` on every run.`,
+					},
 					"properties": schema.MapAttribute{
 						Computed:    true,
 						ElementType: types.StringType,
-						Description: `Dictionary data are key/value pairs for ` + "`" + `MANUAL` + "`" + ` properties`,
+						Description: `Plain properties, keyed by the property key. A key APIM holds encrypted is never among them.`,
 					},
 				},
 				Description: `A manual dictionary with static key/value properties.`,

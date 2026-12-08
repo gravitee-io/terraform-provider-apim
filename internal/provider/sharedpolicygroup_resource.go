@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	custom_listplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/listplanmodifier"
+	custom_stringplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/stringplanmodifier"
 	speakeasy_stringplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/gravitee-io/terraform-provider-apim/internal/provider/types"
 	"github.com/gravitee-io/terraform-provider-apim/internal/sdk"
@@ -104,7 +105,7 @@ func (r *SharedPolicyGroupResource) Schema(ctx context.Context, req resource.Sch
 				Description: `A unique human readable id identifying this resource. Requires replacement if changed.`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthAtMost(256),
-					stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]+[a-zA-Z0-9]$`).String()),
+					stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`), "must match pattern "+regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]+[a-zA-Z0-9]$`).String()),
 				},
 			},
 			"id": schema.StringAttribute{
@@ -167,15 +168,18 @@ func (r *SharedPolicyGroupResource) Schema(ctx context.Context, req resource.Sch
 							},
 						},
 						"configuration": schema.StringAttribute{
-							CustomType:  jsontypes.NormalizedType{},
-							Optional:    true,
-							Description: `JSON Object configuration of the policy used. Parsed as JSON.`,
+							CustomType: jsontypes.NormalizedType{},
+							Optional:   true,
+							PlanModifiers: []planmodifier.String{
+								custom_stringplanmodifier.IgnoreUndeclaredFields(),
+							},
+							Description: `JSON Object configuration of the policy used. APIM fills each field left out with its default. The resource does not compare those fields, and removing a field does not reset it in APIM: set the value you want. Parsed as JSON.`,
 						},
 						"description": schema.StringAttribute{
 							Optional:    true,
 							Description: `A description for the step`,
 							Validators: []validator.String{
-								stringvalidator.UTF8LengthAtMost(256),
+								stringvalidator.UTF8LengthAtMost(4000),
 							},
 						},
 						"enabled": schema.BoolAttribute{
@@ -194,21 +198,18 @@ func (r *SharedPolicyGroupResource) Schema(ctx context.Context, req resource.Sch
 						"name": schema.StringAttribute{
 							Optional:    true,
 							Description: `The name of the step`,
-							Validators: []validator.String{
-								stringvalidator.UTF8LengthAtMost(64),
-							},
 						},
 						"policy": schema.StringAttribute{
 							Optional:    true,
 							Description: `The policy of the step (plugin ID). Not Null`,
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
-								stringvalidator.UTF8LengthAtMost(64),
 							},
 						},
 					},
 				},
-				Description: `SharedPolicyGroup Steps`,
+				MarkdownDescription: `SharedPolicyGroup Steps.` + "\n" +
+					`A GET returns them only to a caller with the ` + "`" + `SHARED_POLICY_GROUP` + "`" + ` ` + "`" + `UPDATE` + "`" + ` permission on the environment.`,
 			},
 		},
 	}
