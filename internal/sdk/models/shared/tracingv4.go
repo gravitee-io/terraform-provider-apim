@@ -9,7 +9,7 @@ type TracingV4 struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// Enable technical tracing to get more details on request execution. Be careful this settings can generate more noise and can impact performance.
 	Verbose *bool `json:"verbose,omitempty"`
-	// Masking rules applied to span attributes before traces are exported.
+	// Masking rules applied to span attributes before traces are exported. Requires APIM 4.12.21 or later.
 	Redaction *TracingRedactionConfig `json:"redaction,omitempty"`
 }
 

@@ -17,11 +17,11 @@ type HTTPListener struct {
 	Servers []string `json:"servers,omitempty"`
 	// One of the possible context paths of this API
 	Paths []PathV4 `json:"paths,omitempty"`
-	// Path patterns used to group analytics by API path. Set this attribute to [] to clear previously configured path mappings. Omitting it preserves the existing mappings.
+	// Path patterns used to group analytics by API path. Set this attribute to [] to clear previously configured path mappings. Omitting it preserves the existing mappings. Requires APIM 4.12.21 or later.
 	PathMappings []string `json:"pathMappings,omitempty"`
 	// Http listener Cross-Origin Resource Sharing
 	Cors *Cors `json:"cors,omitempty"`
-	// Validation the Gateway applies to incoming requests before running flows.
+	// Validation the Gateway applies to incoming requests before running flows. Requires APIM 4.12.21 or later.
 	RequestValidation *RequestValidation `json:"requestValidation,omitempty"`
 }
 

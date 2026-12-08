@@ -7,7 +7,7 @@ import (
 	"github.com/gravitee-io/terraform-provider-apim/internal/sdk/internal/utils"
 )
 
-// RequestValidation - Validation the Gateway applies to incoming requests before running flows.
+// RequestValidation - Validation the Gateway applies to incoming requests before running flows. Requires APIM 4.12.21 or later.
 type RequestValidation struct {
 	// Reject requests whose path or query contains a null byte. Remove the request_validation block or set this to false to clear the enabled setting.
 	RejectNullByte *bool `default:"false" json:"rejectNullByte"`

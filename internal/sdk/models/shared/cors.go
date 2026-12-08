@@ -80,8 +80,7 @@ type Cors struct {
 	MaxAge *int `default:"-1" json:"maxAge"`
 	// Allow the Gateway to run policies during in pre-flight request
 	RunPolicies *bool `json:"runPolicies,omitempty"`
-	// `Access-Control-Allow-Private-Network`: Allow private network access (PNA) requests during CORS preflight.
-	//
+	// `Access-Control-Allow-Private-Network`: Allow private network access (PNA) requests during CORS preflight. Requires APIM 4.12.21 or later.
 	AllowPrivateNetwork *bool `default:"false" json:"allowPrivateNetwork"`
 }
 

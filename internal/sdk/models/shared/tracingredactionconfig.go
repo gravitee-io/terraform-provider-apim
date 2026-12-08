@@ -3,7 +3,7 @@
 
 package shared
 
-// TracingRedactionConfig - Masking rules applied to span attributes before traces are exported.
+// TracingRedactionConfig - Masking rules applied to span attributes before traces are exported. Requires APIM 4.12.21 or later.
 type TracingRedactionConfig struct {
 	// Fallback replacement text for FULL masking rules with no per-rule replacement. Defaults to [REDACTED].
 	DefaultReplacement *string                `json:"defaultReplacement,omitempty"`

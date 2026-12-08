@@ -261,7 +261,7 @@ func (r *Apiv4DataSource) Schema(ctx context.Context, req datasource.SchemaReque
 										},
 									},
 								},
-								Description: `Masking rules applied to span attributes before traces are exported.`,
+								Description: `Masking rules applied to span attributes before traces are exported. Requires APIM 4.12.21 or later.`,
 							},
 							"verbose": schema.BoolAttribute{
 								Computed:    true,
@@ -898,7 +898,7 @@ func (r *Apiv4DataSource) Schema(ctx context.Context, req datasource.SchemaReque
 										},
 										"allow_private_network": schema.BoolAttribute{
 											Computed:    true,
-											Description: `` + "`" + `Access-Control-Allow-Private-Network` + "`" + `: Allow private network access (PNA) requests during CORS preflight.`,
+											Description: `` + "`" + `Access-Control-Allow-Private-Network` + "`" + `: Allow private network access (PNA) requests during CORS preflight. Requires APIM 4.12.21 or later.`,
 										},
 										"enabled": schema.BoolAttribute{
 											Computed:    true,
@@ -954,7 +954,7 @@ func (r *Apiv4DataSource) Schema(ctx context.Context, req datasource.SchemaReque
 								"path_mappings": schema.ListAttribute{
 									Computed:    true,
 									ElementType: types.StringType,
-									Description: `Path patterns used to group analytics by API path. Set this attribute to [] to clear previously configured path mappings. Omitting it preserves the existing mappings.`,
+									Description: `Path patterns used to group analytics by API path. Set this attribute to [] to clear previously configured path mappings. Omitting it preserves the existing mappings. Requires APIM 4.12.21 or later.`,
 								},
 								"paths": schema.ListNestedAttribute{
 									Computed: true,
@@ -983,7 +983,7 @@ func (r *Apiv4DataSource) Schema(ctx context.Context, req datasource.SchemaReque
 											Description: `Reject requests whose path or query contains a null byte. Remove the request_validation block or set this to false to clear the enabled setting.`,
 										},
 									},
-									Description: `Validation the Gateway applies to incoming requests before running flows.`,
+									Description: `Validation the Gateway applies to incoming requests before running flows. Requires APIM 4.12.21 or later.`,
 								},
 								"servers": schema.ListAttribute{
 									Computed:    true,
