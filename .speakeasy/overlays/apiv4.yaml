@@ -4,6 +4,48 @@ info:
   title: V4API Terraform overlay
   version: 0.0.1
 actions:
+  - target: $.components.schemas.HttpListener.allOf[*].properties.pathMappings
+    description: Allow explicitly clearing listener path mappings
+    update:
+      x-speakeasy-param-computed: true
+      x-speakeasy-param-suppress-computed-diff: true
+      x-speakeasy-plan-modifiers: IgnoreEmptyList
+      description: >-
+        Path patterns used to group analytics by API path. Set this attribute
+        to [] to clear previously configured path mappings. Omitting it preserves
+        the existing mappings. Requires APIM 4.12.21 or later.
+  - target: $.components.schemas.HttpListener.allOf[*].properties.requestValidation
+    description: Allow removing listener validation from configuration
+    update:
+      x-speakeasy-param-computed: false
+      x-speakeasy-param-suppress-computed-diff: false
+  - target: $.components.schemas.RequestValidation
+    description: Allow removing referenced listener validation from configuration
+    update:
+      x-speakeasy-param-computed: false
+      x-speakeasy-param-suppress-computed-diff: false
+      description: >-
+        Validation the Gateway applies to incoming requests before running flows.
+        Requires APIM 4.12.21 or later.
+
+  - target: $.components.schemas.RequestValidation.properties.rejectNullByte
+    description: Explain how to clear the request validation setting
+    update:
+      description: >-
+        Reject requests whose path or query contains a null byte. Remove the
+        request_validation block or set this to false to clear the enabled setting.
+  - target: $.components.schemas.Cors.properties.allowPrivateNetwork
+    description: Say which APIM version accepts it
+    update:
+      description: >-
+        `Access-Control-Allow-Private-Network`: Allow private network access (PNA) requests during
+        CORS preflight. Requires APIM 4.12.21 or later.
+  - target: $.components.schemas.TracingRedactionConfig
+    description: Say which APIM version accepts it
+    update:
+      description: >-
+        Masking rules applied to span attributes before traces are exported.
+        Requires APIM 4.12.21 or later.
 
 
   # Entity management

@@ -884,3 +884,117 @@ func TestAPIV4Resource_allow_fields(t *testing.T) {
 		},
 	})
 }
+
+// Verifies omission and explicit clearing of HTTP listener settings, which need APIM 4.12.21 or later.
+func TestAPIV4Resource_clearComputedListenerSettings(t *testing.T) {
+	utils.SkipFor(t, utils.ApimV4_9, utils.ApimV4_10, utils.ApimV4_11)
+	t.Parallel()
+
+	environmentId := "DEFAULT"
+	organizationId := "DEFAULT"
+	randomId := "test-" + acctest.RandString(10)
+	resourceAddress := "apim_apiv4.test"
+	clearCheck := resource.ComposeTestCheckFunc(
+		resource.TestCheckResourceAttr(resourceAddress, "listeners.0.http.path_mappings.#", "0"),
+		resource.TestCheckResourceAttr(resourceAddress, "listeners.0.http.request_validation.reject_null_byte", "false"),
+	)
+	resource.Test(t, resource.TestCase{Steps: []resource.TestStep{
+		{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables: config.Variables{
+				"environment_id":  config.StringVariable(environmentId),
+				"hrid":            config.StringVariable(randomId),
+				"organization_id": config.StringVariable(organizationId),
+				"clear":           config.BoolVariable(false),
+			},
+			Check: resource.ComposeTestCheckFunc(
+				resource.TestCheckResourceAttr(resourceAddress, "listeners.0.http.path_mappings.#", "1"),
+				resource.TestCheckResourceAttr(resourceAddress, "listeners.0.http.request_validation.reject_null_byte", "true"),
+			),
+		},
+		{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables: config.Variables{
+				"environment_id":  config.StringVariable(environmentId),
+				"hrid":            config.StringVariable(randomId),
+				"organization_id": config.StringVariable(organizationId),
+				"clear":           config.BoolVariable(false),
+			},
+			ResourceName:            resourceAddress,
+			ImportState:             true,
+			ImportStateIdFunc:       importStateIDFunc(resourceAddress, []string{"environment_id", "hrid", "organization_id"}, nil),
+			ImportStateVerify:       true,
+			ImportStateVerifyIgnore: []string{"notify_members", "version", "listeners.0.http.paths.0.override_access"},
+		},
+		{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables: config.Variables{
+				"environment_id":  config.StringVariable(environmentId),
+				"hrid":            config.StringVariable(randomId),
+				"organization_id": config.StringVariable(organizationId),
+				"clear":           config.BoolVariable(false),
+				"omit_settings":   config.BoolVariable(true),
+			},
+			Check: resource.ComposeTestCheckFunc(
+				resource.TestCheckResourceAttr(resourceAddress, "listeners.0.http.path_mappings.#", "1"),
+				resource.TestCheckNoResourceAttr(resourceAddress, "listeners.0.http.request_validation.reject_null_byte"),
+			),
+		},
+		{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables: config.Variables{
+				"environment_id":  config.StringVariable(environmentId),
+				"hrid":            config.StringVariable(randomId),
+				"organization_id": config.StringVariable(organizationId),
+				"clear":           config.BoolVariable(false),
+				"omit_settings":   config.BoolVariable(true),
+			},
+			ResourceName:            resourceAddress,
+			ImportState:             true,
+			ImportStateIdFunc:       importStateIDFunc(resourceAddress, []string{"environment_id", "hrid", "organization_id"}, nil),
+			ImportStateVerify:       true,
+			ImportStateVerifyIgnore: []string{"notify_members", "version", "listeners.0.http.paths.0.override_access"},
+		},
+		{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables: config.Variables{
+				"environment_id":  config.StringVariable(environmentId),
+				"hrid":            config.StringVariable(randomId),
+				"organization_id": config.StringVariable(organizationId),
+				"clear":           config.BoolVariable(false),
+			},
+			Check: resource.ComposeTestCheckFunc(
+				resource.TestCheckResourceAttr(resourceAddress, "listeners.0.http.path_mappings.#", "1"),
+				resource.TestCheckResourceAttr(resourceAddress, "listeners.0.http.request_validation.reject_null_byte", "true"),
+			),
+		},
+		{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables: config.Variables{
+				"environment_id":  config.StringVariable(environmentId),
+				"hrid":            config.StringVariable(randomId),
+				"organization_id": config.StringVariable(organizationId),
+				"clear":           config.BoolVariable(true),
+			},
+			Check: clearCheck,
+		},
+		{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables: config.Variables{
+				"environment_id":  config.StringVariable(environmentId),
+				"hrid":            config.StringVariable(randomId),
+				"organization_id": config.StringVariable(organizationId),
+				"clear":           config.BoolVariable(true),
+			},
+			PlanOnly: true,
+			Check:    clearCheck,
+		},
+	}})
+}
