@@ -60,6 +60,100 @@ func TestAPIV4Resource_minimal(t *testing.T) {
 	})
 }
 
+// Verifies that the fields APIM fills with their defaults in a plugin configuration
+// never show as a change: a field the configuration leaves out belongs to APIM.
+func TestAPIV4Resource_minimal_plugin_configuration(t *testing.T) {
+	// APIM 4.9 requires the HTTP timeouts this configuration leaves out instead of filling them.
+	utils.SkipFor(t, utils.ApimV4_9)
+	t.Parallel()
+
+	randomId := "test-" + acctest.RandString(10)
+	resourceAddress := "apim_apiv4.test"
+	dataSourceAddress := "data.apim_apiv4.test"
+	variables := config.Variables{
+		"environment_id":  config.StringVariable("DEFAULT"),
+		"hrid":            config.StringVariable(randomId),
+		"organization_id": config.StringVariable("DEFAULT"),
+	}
+	configDirectory := func(step string) config.TestStepConfigFunc {
+		return config.StaticDirectory("testdata/TestAPIV4Resource_minimal_plugin_configuration/" + step)
+	}
+	storedReadTimeout := func(value string) resource.TestCheckFunc {
+		return resource.TestMatchResourceAttr(dataSourceAddress, "endpoint_groups.0.shared_configuration",
+			regexp.MustCompile(`"readTimeout":`+value+`[,}]`))
+	}
+
+	resource.Test(t, resource.TestCase{
+		Steps: []resource.TestStep{
+			// Create: the plan after apply is empty although APIM returns every default.
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          configDirectory("create"),
+				ConfigVariables:          variables,
+				Check:                    storedReadTimeout("5000"),
+			},
+			// Removing a field plans nothing: APIM keeps its last value.
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          configDirectory("remove_key"),
+				ConfigVariables:          variables,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
+				},
+				Check: storedReadTimeout("5000"),
+			},
+			// Setting a field again updates the API.
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          configDirectory("set_key"),
+				ConfigVariables:          variables,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(resourceAddress, plancheck.ResourceActionUpdate),
+					},
+				},
+				Check: storedReadTimeout("10000"),
+			},
+			// The imported state holds APIM's configurations, defaults included.
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          configDirectory("set_key"),
+				ConfigVariables:          variables,
+				ResourceName:             resourceAddress,
+				ImportState:              true,
+				ImportStateIdFunc:        importStateIDFunc(resourceAddress, []string{"environment_id", "hrid", "organization_id"}, nil),
+				ImportStateVerify:        true,
+				ImportStateVerifyIgnore: []string{
+					"notify_members",
+					"version",
+					"listeners.0.http.paths.0.override_access",
+					// The configured JSON after an apply, APIM's with every default after an import.
+					"endpoint_groups.0.shared_configuration",
+				},
+			},
+			// Planned with an import block, the configuration keeps APIM's JSON rather than the declared one.
+			// The plan is not empty: an import leaves notify_members unset.
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          configDirectory("set_key"),
+				ConfigVariables:          variables,
+				ResourceName:             resourceAddress,
+				ImportState:              true,
+				ImportStateKind:          resource.ImportBlockWithID,
+				ImportStateIdFunc:        importStateIDFunc(resourceAddress, []string{"environment_id", "hrid", "organization_id"}, nil),
+				ExpectNonEmptyPlan:       true,
+				ImportPlanChecks: resource.ImportPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectKnownValue(resourceAddress,
+							tfjsonpath.New("endpoint_groups").AtSliceIndex(0).AtMapKey("shared_configuration"),
+							knownvalue.StringRegexp(regexp.MustCompile(`"connectTimeout":3000[,}]`))),
+					},
+				},
+			},
+		},
+	})
+}
+
 // Verifies the create, read, import, and delete lifecycle of the
 // `apim_apiv4` resource.
 func TestAPIV4Resource_all(t *testing.T) {
@@ -99,6 +193,8 @@ func TestAPIV4Resource_all(t *testing.T) {
 					"notify_members",
 					"version",
 					"listeners.0.http.paths.0.override_access",
+					// The configured JSON after an apply, APIM's with every default after an import.
+					"endpoint_groups.0.shared_configuration",
 					"pages.1.homepage",
 					"pages.2.homepage",
 					"pages.3.homepage",
@@ -203,6 +299,8 @@ func TestAPIV4Resource_plans(t *testing.T) {
 					"notify_members",
 					"version",
 					"listeners.0.http.paths.0.override_access",
+					// The configured JSON after an apply, APIM's with every default after an import.
+					"endpoint_groups.0.shared_configuration",
 				},
 			},
 			// Verifies resource update.
@@ -330,6 +428,8 @@ func TestAPIV4Resource_pages(t *testing.T) {
 					"notify_members",
 					"version",
 					"listeners.0.http.paths.0.override_access",
+					// The configured JSON after an apply, APIM's with every default after an import.
+					"endpoint_groups.0.shared_configuration",
 				},
 			},
 			// Verifies resource update.
@@ -496,6 +596,8 @@ func TestAPIV4Resource_cors(t *testing.T) {
 					"notify_members",
 					"version",
 					"listeners.0.http.paths.0.override_access",
+					// The configured JSON after an apply, APIM's with every default after an import.
+					"endpoint_groups.0.shared_configuration",
 				},
 			},
 			// Update `allow_headers`.
