@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: b5451c3d-2473-444c-bd62-9bf8987cd90b
 management:
-  docChecksum: 86007c3a3cfd652e8d33fa49b1cb79e2
+  docChecksum: 5ff67ba9336fe94bd2013ae51b793c36
   docVersion: 1.0.0
   speakeasyVersion: 1.786.1
   generationVersion: 2.913.3
   releaseVersion: 1.0.3
   configChecksum: 4b3a6353e2e3b27cab7772909bcdbab1
 persistentEdits:
-  generation_id: 6ffc3353-b4fa-4cc9-9903-ed5b2492399d
-  pristine_commit_hash: fe03088f47e345d62e6922835aef19accaf4f497
-  pristine_tree_hash: a92eb4116080e9946863e0a29638c5cb4c13cbbd
+  generation_id: 7447eda3-4743-449f-bf04-c57cc0c0ab75
+  pristine_commit_hash: d94e15d337bfec3a7873e0f0672fb4bae8b39301
+  pristine_tree_hash: 37457a2d29dec48b7cac3c944d27f6e200ab41f7
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -21,6 +21,7 @@ features:
     globalServerURLs: 2.83.2
     globals: 3.0.5
     groups: 2.81.3
+    ignores: 2.82.0
     inputOutputModels: 2.83.0
     nameOverrides: 2.81.7
     retries: 2.81.5
@@ -84,8 +85,8 @@ trackedFiles:
     pristine_git_object: 61c8795f8d113867da78d3095a87072eb05a15c1
   go.mod:
     id: c47645c391ad
-    last_write_checksum: sha1:73eb3d1c863d81c9b5993254763d2b29392c4bea
-    pristine_git_object: ea2eda343c8e25526be14b9879d330612bc1d486
+    last_write_checksum: sha1:4db3afd3ad85bce185721742acd28eacf4a17c0a
+    pristine_git_object: 8d4a416e65163b7e52155baad5fc1ad402e6d165
   internal/planmodifiers/boolplanmodifier/suppress_diff.go:
     id: 3cf85b98963e
     last_write_checksum: sha1:70b2947d6f36ee573a1b8668684abf94304b7ba7
@@ -228,71 +229,71 @@ trackedFiles:
     pristine_git_object: cd0dbf813362d30f2c7b2f489f99a65ea2d528e0
   internal/provider/apiv4_data_source.go:
     id: 1b5cb67c37e9
-    last_write_checksum: sha1:9e44a76fb858fefc7dc4231b93b3afd87a473e62
-    pristine_git_object: be0571d4001d69c6abb2b87c0e0adbcc9bb722cd
+    last_write_checksum: sha1:aa49aedd2889dda3e13d89c77fa66aac61fce02e
+    pristine_git_object: db2de189a1b5e1066fd43109afd6490499a255c7
   internal/provider/apiv4_data_source_sdk.go:
     id: 0f327fef7ee2
-    last_write_checksum: sha1:ca57969dd53f9248c84cce82641d3f94891bcfd0
-    pristine_git_object: 22355e514c392cfa9df4645bef9d3cc7eb3cb308
+    last_write_checksum: sha1:76fe9a6a432311ba1248a72e50901c61f246824b
+    pristine_git_object: db01dc2be4e53a456c209f8175c0c8e37b061881
   internal/provider/apiv4_resource.go:
     id: 333e3a57e1ff
-    last_write_checksum: sha1:a3ebeb61f5255dbde13ffe79b2d4fe29f2928654
-    pristine_git_object: 7ea14e2cc42ead68feded473607d966a38e7a819
+    last_write_checksum: sha1:e159bdd83d3b0ec7ec31db95b98f89ec253aa8a8
+    pristine_git_object: 46f9c983a12a5ce35f4a9e3aea09424c7313bcfd
   internal/provider/apiv4_resource_sdk.go:
     id: ba8026d69f87
-    last_write_checksum: sha1:8371082b7f6e75d791c61b51326617183024fe7b
-    pristine_git_object: c91adaa09d446db047e2d7acfea45679c6cc3ad2
+    last_write_checksum: sha1:f6afd7c5d7de5ccc12f932c54b7be1ba426be7b8
+    pristine_git_object: b171303cfba9946abc2a52dbdfc705a2dd26262e
   internal/provider/application_data_source.go:
     id: bc1a3e0c6e41
-    last_write_checksum: sha1:d08e7014ca8911498df76774aa0815414f708777
-    pristine_git_object: e5f24c0c7076273e22c86b35b36af4d8a90a3d87
+    last_write_checksum: sha1:92274519381d828dcba033997e84219c5de8b5c4
+    pristine_git_object: cfd2440469cae0aa8d2263c8b549605814c1b437
   internal/provider/application_data_source_sdk.go:
     id: c8d852b89fb1
     last_write_checksum: sha1:0060cebce5467ad6176001c7692141506b435992
     pristine_git_object: 1d3a0057cd11804fd40569c7651a97086cc8859c
   internal/provider/application_resource.go:
     id: 7f6eb7925aae
-    last_write_checksum: sha1:ff193048a00f2e8c495d6c39feaacc3fa65dac49
-    pristine_git_object: 23ffaa103753e4c13a1a713713d3c7cf2bea5323
+    last_write_checksum: sha1:05581d107df0b6bb2d2cba2df21371e5d9cf287a
+    pristine_git_object: 9ee161025fa98bc400d0f1ab7b7d2bbb5d1bb6fd
   internal/provider/application_resource_sdk.go:
     id: e222f1f0cfa7
     last_write_checksum: sha1:8dc7cdae0fd416f110c161dab24512143f347698
     pristine_git_object: cb10c715d6d0333ca4a33e2231c7278b43dc523f
   internal/provider/dictionary_data_source.go:
     id: 4903f0ba16b5
-    last_write_checksum: sha1:23f6d7bf8e9305da0a369dbd5635072ba55a7430
-    pristine_git_object: 489bd53a213005b24b60a2e00ef391ee6ba30e06
+    last_write_checksum: sha1:41b7b6c2de2c55d6535257a2dcf3b21146d2d711
+    pristine_git_object: 7193ce03844354e8b45cbf61539210cd644fb85d
   internal/provider/dictionary_data_source_sdk.go:
     id: 2b0e2626c673
     last_write_checksum: sha1:5ca992d4d136d07ee21b934eebb23e805c548cce
     pristine_git_object: 7c4d4aa706a876f35f1db1bc88930ab4af73f254
   internal/provider/dictionary_resource.go:
     id: 4e5315a19546
-    last_write_checksum: sha1:6f205c8e6a421c1eafc7211ade71e2eeadac07ce
-    pristine_git_object: b3ff87230fcd813a22916e8dee0ca7be023da501
+    last_write_checksum: sha1:085791269dc6d6b8a1943ff500dbcdc39abd826d
+    pristine_git_object: f30ea53f0ae3c18b66dc93109c79f63749f41506
   internal/provider/dictionary_resource_sdk.go:
     id: 1dc3aa1cf6a1
     last_write_checksum: sha1:f5f9e120557a1ecf6051b3b5654d906b9a74ef6f
     pristine_git_object: ac65bd11d6d5a393277968965abff182ab1f9090
   internal/provider/group_data_source.go:
     id: 42985a05e298
-    last_write_checksum: sha1:969ef1cf2ec6e98af23eb512a86bda7c782af317
-    pristine_git_object: eb568866ff1ad316136228b30d61306f130fe3d0
+    last_write_checksum: sha1:7c160d1122c04617fb1f70d0caf8e245621476fd
+    pristine_git_object: c45920ec1e166e85c5660eeeffb655009d843fbd
   internal/provider/group_data_source_sdk.go:
     id: 987dcf32f584
     last_write_checksum: sha1:6d50111468ef003185434c10393f93e30fb77bbf
     pristine_git_object: 89bd39a64bdbd4bf2a31606ee11e9c139e863a84
   internal/provider/group_resource.go:
     id: 77b83309e259
-    last_write_checksum: sha1:34156a51ea184a34478cf8a7b48aea70fde26740
-    pristine_git_object: db1c2454555a898d67d7044f7c56d345ad0f82bb
+    last_write_checksum: sha1:e19d87128ed0e4c389083f824a8c09654be1ff23
+    pristine_git_object: eb0b39d1b31ea9cff110e1ddf56cbb1fddbfb272
   internal/provider/group_resource_sdk.go:
     id: 318ed979ef04
     last_write_checksum: sha1:72813a05d5343414f3832adcda2db3a810938153
     pristine_git_object: 82a8266240c0a51f132fcb29c88ec4679649ad08
   internal/provider/provider.go:
     id: 1e7e86841cf3
-    last_write_checksum: sha1:dd0c04e006646bfbc47d66e190491506713350e3
+    last_write_checksum: sha1:45c95fc474a4b5c710849a16808448d0fc9409aa
     pristine_git_object: c2778feb2568c75764140322353ef7d5dd0506d8
   internal/provider/reflect/diags.go:
     id: 35b6b44972e2
@@ -352,32 +353,32 @@ trackedFiles:
     pristine_git_object: 2e7d63a4864472f1837e48f18da0524ea87f3c3b
   internal/provider/sharedpolicygroup_data_source.go:
     id: 46320b35e95c
-    last_write_checksum: sha1:fc607be78c22b5d7a3d55b679923288f74b9e8c9
-    pristine_git_object: 1932bf518ebecd935fe36bfb8ce267e4d0cdc85f
+    last_write_checksum: sha1:d2c690e88c302b74fb2d7c4db272b9e346ec2762
+    pristine_git_object: 5f2a01fec33625f1f949f7c7735953be0d22e9d2
   internal/provider/sharedpolicygroup_data_source_sdk.go:
     id: 7431f78d34d8
     last_write_checksum: sha1:dc94897c4ae5509d3c01fad0a413f7c041fb9095
     pristine_git_object: bac7bf763b4395f5e0a689fc2390ce72a8940a98
   internal/provider/sharedpolicygroup_resource.go:
     id: b8d307a6ab72
-    last_write_checksum: sha1:95536aba578c4f02cc91e48f6d9ece2c6c58f654
-    pristine_git_object: dd7539798e207310dd016904a4492a53bae699b2
+    last_write_checksum: sha1:fad2e3a5f764a2b76743753ddd1249f251c4d840
+    pristine_git_object: 08e9a8f4df2cad6938331ac05827f54827949a53
   internal/provider/sharedpolicygroup_resource_sdk.go:
     id: d0406f2ae70c
     last_write_checksum: sha1:b82d6fa67258f3176e7a5dcafabe93084f3d239e
     pristine_git_object: 03b6a225fe3875902bb1eb4dbd04ce8b58d851ca
   internal/provider/subscription_data_source.go:
     id: 228db6b8d459
-    last_write_checksum: sha1:58570a68302084e91e928159885afc3846ed88f6
-    pristine_git_object: 2ab1a7acefe239b1f1c2a31bbcab35bae3afd376
+    last_write_checksum: sha1:28395e6bf830f9fd4faa39e0bd8dc1588f4a3df3
+    pristine_git_object: e8c20a4a9e214cdc13fdc4686958df09894be2aa
   internal/provider/subscription_data_source_sdk.go:
     id: 7861a4c1da39
     last_write_checksum: sha1:ef0dcc7f60e1315fbb70cebbe72d7bdd42d5d5f4
     pristine_git_object: b8e49e0ec32e45f0a5bd4f85569dfa799c1eaf3c
   internal/provider/subscription_resource.go:
     id: 466e40c89aec
-    last_write_checksum: sha1:6b3ee05051d64da6456f733648bfd3f3f17b5a4f
-    pristine_git_object: 5e40e27e2279b83130fce3ab92c835e28633115f
+    last_write_checksum: sha1:1628907086558907fd20a624baa0faf906ff2861
+    pristine_git_object: 9d74c7c7f515898b0bf892556cfdffb8ac073e69
   internal/provider/subscription_resource_sdk.go:
     id: 9ba4a8b00592
     last_write_checksum: sha1:4fd3fe99379aced058625abe50e23c5cfdc4558c
@@ -449,8 +450,8 @@ trackedFiles:
     pristine_git_object: 8f035be9db6176ba87177b4555d1b28519f6f081
   internal/provider/types/cors.go:
     id: c0daafffd968
-    last_write_checksum: sha1:6ac7d6aa070f3d65e4d52856d9f1adafbc7b3dfd
-    pristine_git_object: 782bc1da1ec98634e4b21805388c7e07b0fdcac2
+    last_write_checksum: sha1:fdf3cd1cc8f8a03cce741d5e3a2b16ec443a2aa9
+    pristine_git_object: 4bfa1c84057ae8ed9d5aa97dc479f344c8289556
   internal/provider/types/dictionary_provider.go:
     id: cde9a14f33d2
     last_write_checksum: sha1:5749aa8e23e439295d3b63331e9cf52f5cd8afbc
@@ -513,8 +514,8 @@ trackedFiles:
     pristine_git_object: 7af328e77005b3c516cddede61eae41b450a03ee
   internal/provider/types/http_listener.go:
     id: 301a8d6df628
-    last_write_checksum: sha1:9a66827fd6669b434e33c8d183e977bb8b5aa6a3
-    pristine_git_object: b4fc86a39a698f29d05a850095f4904785cb168c
+    last_write_checksum: sha1:031d2ff1913f87375bea05d9729b5cc0dfb3ed29
+    pristine_git_object: de7e13bc2164661310e52862adfb2ea013706930
   internal/provider/types/http_selector.go:
     id: 3ff9e6240370
     last_write_checksum: sha1:f442ab0dddf72ba154b0c6d8fca2fb8d8960963b
@@ -599,6 +600,10 @@ trackedFiles:
     id: bc4183197528
     last_write_checksum: sha1:bef346ddecf52e625ac5d586979ca6bc215bc204
     pristine_git_object: 7e86a9e537c7690c7c675799f9cb870eab2ab289
+  internal/provider/types/request_validation.go:
+    id: b59c8c96fbc6
+    last_write_checksum: sha1:24450f38f5222741bed199c1b82f7f8b07e48e5f
+    pristine_git_object: 2fedc209e13aaed7292c01d97b1247b1c5d70f6a
   internal/provider/types/response_template.go:
     id: 6f7a42b60609
     last_write_checksum: sha1:5ca3da4db79d7b997e591ef96327ebc762788983
@@ -636,10 +641,22 @@ trackedFiles:
     id: 7d1046791ef3
     last_write_checksum: sha1:7411177eec4884aa7762f30767526b56e75ed306
     pristine_git_object: aa36f9484ba0952c2eafe8ace77794e9b9863f7f
+  internal/provider/types/tracing_masking_strategy.go:
+    id: d728f4fe9ebd
+    last_write_checksum: sha1:9d539c1180e805b84e07ca940f1501b883125c46
+    pristine_git_object: c1c0288db294ae18a8aa4a9540c9d1e47f44ba01
+  internal/provider/types/tracing_redaction_config.go:
+    id: fefc0d339965
+    last_write_checksum: sha1:6e0e7f17a182d58a31aebdfa9fc90592b723eb26
+    pristine_git_object: 887c4ea78aa418a4069692335f5d6bf7158cabc0
+  internal/provider/types/tracing_redaction_rule.go:
+    id: 0bca02f23b45
+    last_write_checksum: sha1:e7df2b99ae9dcfa76911a6201d49aed6ee7e3684
+    pristine_git_object: 7488d9f359516cd09b3b13672aa742b9cadc34b9
   internal/provider/types/tracing_v4.go:
     id: 473435d8fab8
-    last_write_checksum: sha1:5765eb9dcc434cd4200bc3230fdedc48197d5588
-    pristine_git_object: 48b6a72efa5041edd636a48050afa0fd558f6424
+    last_write_checksum: sha1:a4aed788218aae0e736397c34e34ee84e11653c0
+    pristine_git_object: ad8a44039ef57c7f6740a429e64d570bd042d92b
   internal/provider/utils.go:
     id: 312d50f148af
     last_write_checksum: sha1:044ab01666f50ea8d7d953442811969cad09a9bf
@@ -650,8 +667,8 @@ trackedFiles:
     pristine_git_object: e6a994416d0f527912d2d272e2583458f4fc9bcb
   internal/sdk/apis.go:
     id: a39b4e1e4851
-    last_write_checksum: sha1:89afcc4243d932e5bc4d848537ae22487d1e2785
-    pristine_git_object: 300f06aa2ba6994a0b64e64eb0064c487bee6996
+    last_write_checksum: sha1:e491a3cd260a373a5db5aefe5cc9853625982d47
+    pristine_git_object: ccb7bec69568437dc24c77b7c981add0d52dd63f
   internal/sdk/applications.go:
     id: 5006ded62046
     last_write_checksum: sha1:8a4edd2becae887555eed346b8651b42a807b21a
@@ -742,36 +759,36 @@ trackedFiles:
     pristine_git_object: aac3bd31bc35ca9cfa535f71be8a234594bd6762
   internal/sdk/models/operations/createorupdateapis.go:
     id: 5d2f4552edfd
-    last_write_checksum: sha1:cb004468c3bbe665fba3f02bfb428531a4343dec
-    pristine_git_object: 55bc7f166bed0ad7dff7abd74d542b2fdc2178cd
+    last_write_checksum: sha1:09a6ef1a77039ac54bd8409f7de04c8c2f61df0b
+    pristine_git_object: a1bad24bfda5065e5d149d3150ad5d5912e2dda7
   internal/sdk/models/operations/createorupdateapisubscriptions.go:
     id: 92e4a5c690b3
-    last_write_checksum: sha1:26b7b26978cf96ac19048895be794b11da0254cf
-    pristine_git_object: 24ec74f9848350fb6296493855f8cdfb986d3d05
+    last_write_checksum: sha1:1e79d92bc5864613755672604b8e24b0762e583d
+    pristine_git_object: 15b979bdf3f49d59fa9ba0dfd900f6ed7e5e4ed0
   internal/sdk/models/operations/createorupdateapplications.go:
     id: abfc8c92b8d2
-    last_write_checksum: sha1:d25c9c1b5310cd5d5eaf089c5fb0c028b7cfa95a
-    pristine_git_object: c0190ad314eb0be2f99d12b3e77a838a4ab4c723
+    last_write_checksum: sha1:a28f7752d9bcaf4bea29ba58d37099aec5bc1b9d
+    pristine_git_object: 4005dc371d476b93af7c66c3d8df7f4f27e66a9c
   internal/sdk/models/operations/createorupdatedictionaries.go:
     id: 456099f6d215
-    last_write_checksum: sha1:e564905c86c6d1a8e0383a9dc07adcf3e660b2db
-    pristine_git_object: 2c8dc0b171e607546e07cef958d9641cb16be496
+    last_write_checksum: sha1:4b879c5bf1472ef4f36fedee398036f164e365a9
+    pristine_git_object: 1cf284f76ff47c67c5d645bbfb297689707a66bf
   internal/sdk/models/operations/createorupdategroup.go:
     id: 12af20c4aeb9
-    last_write_checksum: sha1:0e7d224985c3ce4a008e8ffb23cd02204b671254
-    pristine_git_object: 4a86b21162467e76b90b182dc1f47cbe9476f6e3
+    last_write_checksum: sha1:a30fc1eeb825c52566901bc11b638c25dc6ec637
+    pristine_git_object: 7f5b39eb1c9f39dd1e47b70e7009c44e37f27153
   internal/sdk/models/operations/createorupdatepolicygroup.go:
     id: 1f293a47cd0b
-    last_write_checksum: sha1:46f6ee9565ab0d1366b5fcd7a97487807a52d13d
-    pristine_git_object: 4e4d03db4aa07cf3b40ccc5172b179fbefd8892a
+    last_write_checksum: sha1:0764f68459c9941fe4ed2d5a73d8a72c0b8f4649
+    pristine_git_object: 1771954d22e227e91e8e76ac58a63f4b48b3c946
   internal/sdk/models/operations/deleteapi.go:
     id: 452cbeb96903
-    last_write_checksum: sha1:a57932627943b24d800810a177eaccfd2b0eb9fc
-    pristine_git_object: e957bb59d08083954a309ce2fcf8b16c1ec7c1fd
+    last_write_checksum: sha1:b4f91d129651669d93f93184205ae3869b701d7f
+    pristine_git_object: 93236d46766f49c0f8d13ceb0733831620e6e88f
   internal/sdk/models/operations/deleteapisubscription.go:
     id: 97bf06ebebf1
-    last_write_checksum: sha1:383e218c620f6d0cada2da80cfa0d13c0eeec621
-    pristine_git_object: 00412260321053a0408bb3e80ce3b2520dab9f37
+    last_write_checksum: sha1:8134cb39143f6307fa2d18bf142cfe96f4796987
+    pristine_git_object: 6dd2d0b8a294bc1a1b4fd4950b49dc1e7d285e44
   internal/sdk/models/operations/deleteapplication.go:
     id: 2a25b08fb4aa
     last_write_checksum: sha1:6c7b6836f47e5d87b1cf339dd155aa5a3221c424
@@ -786,16 +803,16 @@ trackedFiles:
     pristine_git_object: 427f1df6ce5f81d2832bbdc1fd002742797ac757
   internal/sdk/models/operations/deletepolicygroup.go:
     id: 7e11b9f22aca
-    last_write_checksum: sha1:a06b8554a2b1787672c5909f7b77771c13aec06c
-    pristine_git_object: 293762c3a51218dd43d38e1316fbf0250d092216
+    last_write_checksum: sha1:2f3ee2072e5360fe6bb49811d5ee8ac2ce6212c4
+    pristine_git_object: 24385def3f2f524f6e033e935373000e123f686f
   internal/sdk/models/operations/getapi.go:
     id: 802d9b66b302
-    last_write_checksum: sha1:e12bfd3e480c8172415c6e69a3e96b27eb5abe1b
-    pristine_git_object: 404778622ca6f35c5ef0aab74b50082e34297928
+    last_write_checksum: sha1:00a054c0cd523050d2b0ef533a7e07a8d517eb44
+    pristine_git_object: 319f4d0bc7f8cd12ac2cdda0a8d0277434c95f31
   internal/sdk/models/operations/getapisubscription.go:
     id: 1397776d0e22
-    last_write_checksum: sha1:e43bcf217f7002b54e47d5e51fa3cf4b186064e6
-    pristine_git_object: 98948882ae40ccbbaa8451b9dad67856cb6fb374
+    last_write_checksum: sha1:ca01d0d2900254390179c16e0fbfe6768b9907f3
+    pristine_git_object: 9316e8faac41e830c10983faeae493918674461d
   internal/sdk/models/operations/getapplication.go:
     id: 42beb30dc36f
     last_write_checksum: sha1:f2935b21b0f7ad3d3c82021dd0c635ccf76a74a9
@@ -842,12 +859,12 @@ trackedFiles:
     pristine_git_object: 08eca538c139501030f08d534a0371a9ccc3bd2c
   internal/sdk/models/shared/apiv4spec.go:
     id: 6c5c5a09f889
-    last_write_checksum: sha1:3270259e9e96392feca4ea690c2d7679889c7d48
-    pristine_git_object: 932a8d46a2ebe7838d462d5378c50ffdda4f4c6f
+    last_write_checksum: sha1:0dd962c23e9efcbc5148f7927471780e3900dde5
+    pristine_git_object: bc40ae56b3ff8c5457fa79bf4efa1e9c922deb1c
   internal/sdk/models/shared/apiv4state.go:
     id: 2ad848155b2e
-    last_write_checksum: sha1:840b5acbb5d47b7d16934d1ebf602108db56e184
-    pristine_git_object: d46c2b96f51bc0e32f3db6038c4ee8bc8d200a83
+    last_write_checksum: sha1:c276c442e58901ca63ffebc833d5ece434362906
+    pristine_git_object: a332637bfdb6c05c20a69c23173d89e8d9d733ac
   internal/sdk/models/shared/applicationoauthclientsettings.go:
     id: 8b9beea5ce54
     last_write_checksum: sha1:84135815b551899eec2c8014d8a625f03c9ae95e
@@ -855,8 +872,8 @@ trackedFiles:
     deleted: true
   internal/sdk/models/shared/applicationsettings.go:
     id: 23b3970475e7
-    last_write_checksum: sha1:ed996bd54d69a630601be6233df9299abedddf22
-    pristine_git_object: 30bba42034e095c1cecb048d7f6b90e076862da1
+    last_write_checksum: sha1:1cd4b21eacd64687fbfbcb82a372df34fa1f0244
+    pristine_git_object: d12ed3fc50d01ed865a435e9bf9e24a20e5ef5a5
   internal/sdk/models/shared/applicationspec.go:
     id: 9b88f9f8e528
     last_write_checksum: sha1:d0a5a73afcfbffc851122a09e47c709ec7c6b5c8
@@ -883,8 +900,8 @@ trackedFiles:
     pristine_git_object: deef295bafefe0287ff5c282eb0d2c90fc4bfe26
   internal/sdk/models/shared/cors.go:
     id: c5431c36f440
-    last_write_checksum: sha1:abdfc018ed7e17b03badb9d86d82a694f9498e27
-    pristine_git_object: 79442ddb9a8cf5fdb0bcd00d3ae2607ea846d8f3
+    last_write_checksum: sha1:c05c8f786a74c288eca7119ddd69c3869001ed10
+    pristine_git_object: 318a24f3c930d682a154c2753b9f5685b21a5a5c
   internal/sdk/models/shared/dictionaryprovider.go:
     id: 5e6f38a0f60b
     last_write_checksum: sha1:250f7bfa21218919f54c01a0e387b86ffb65bbcb
@@ -983,8 +1000,8 @@ trackedFiles:
     pristine_git_object: 86395ce829485ab7883cf5281c3ae95f94acbbeb
   internal/sdk/models/shared/httplistener.go:
     id: 1ed1ea7d46a3
-    last_write_checksum: sha1:47470dfaa4bcb994f882829c371d06754df64ca7
-    pristine_git_object: bcf902c967113c2cf9ddd0148b2be579380f11a3
+    last_write_checksum: sha1:496e8143cda352624344a6cf4b1d746b501d2c5a
+    pristine_git_object: cf2ea0d5fbcdcc80bd5fb97c649c7f409806f61d
   internal/sdk/models/shared/httpmethod.go:
     id: 30f139dd0ff9
     last_write_checksum: sha1:3a13d70675a9e9cbf57bb3b9a52c03f7b50c56c4
@@ -1125,6 +1142,10 @@ trackedFiles:
     id: 588c8db56663
     last_write_checksum: sha1:62c34ee2c7f49f4d5f3e275f56f5cf11d0e785ae
     pristine_git_object: 6524ab468991b0bff75bd5d5c2eda51f4bd67fbd
+  internal/sdk/models/shared/requestvalidation.go:
+    id: 506767e74f26
+    last_write_checksum: sha1:ba472c3bf3a2ba456787f2518585c2a2c2871a52
+    pristine_git_object: 97a8d75b206ad15cd97ae1717a0f1f5e9d10fd7c
   internal/sdk/models/shared/responsetemplate.go:
     id: e4a7af46b81c
     last_write_checksum: sha1:8182d3bc346901e694a64f6f4975d81546274753
@@ -1155,12 +1176,12 @@ trackedFiles:
     pristine_git_object: 0308d3cc3098e36d0ef9211004807a524fb6525f
   internal/sdk/models/shared/sharedpolicygroupspec.go:
     id: 71c3eb97410e
-    last_write_checksum: sha1:7a339e75a22f976e4b8f118e94c4630b87962889
-    pristine_git_object: 9b27fc8e6912282823a354990d9cc0050fcf1802
+    last_write_checksum: sha1:7982737ea91169b64af550f11d079c526d24ae48
+    pristine_git_object: e9930f25f2e4f5e646fc834c8dfacd0f375158ce
   internal/sdk/models/shared/sharedpolicygroupstate.go:
     id: f7cf17b664f1
-    last_write_checksum: sha1:49910d0864c6cbd363704fbad4d28872cef44659
-    pristine_git_object: 21e48124276cc00ffd231036605f0d77184226b2
+    last_write_checksum: sha1:e93c905403a7fb1b335e7955f29ece00dfaf7482
+    pristine_git_object: 7bd6c85ce740eabc7e424497960e2a9a9ea5f2a2
   internal/sdk/models/shared/simpleapplicationsettings.go:
     id: dd7aed778b5d
     last_write_checksum: sha1:56bae5e9b85acdc7fd3440d441018362e8884215
@@ -1190,10 +1211,22 @@ trackedFiles:
     id: 3a59ed94fc76
     last_write_checksum: sha1:5b4246b380fa7d68036f66e4ca0a176e7ec02117
     pristine_git_object: 7fff951c137c2ba0259554427d35562b36159026
+  internal/sdk/models/shared/tracingmaskingstrategy.go:
+    id: c5041465dd96
+    last_write_checksum: sha1:b5ba0e84a5472c85b9216b0cefabf84d9c9557d0
+    pristine_git_object: eff29121f1f4bbc7bd29e746fdf109427085074e
+  internal/sdk/models/shared/tracingredactionconfig.go:
+    id: 7c4c7e630b89
+    last_write_checksum: sha1:c4052db3dfe6f70dc3a7da5e04ace5d292b3bf93
+    pristine_git_object: b574464e99bfa86689f866d36a29a377aedb225e
+  internal/sdk/models/shared/tracingredactionrule.go:
+    id: d50d0aae3389
+    last_write_checksum: sha1:953802fecb8b827716cfdba01b192774c150de8c
+    pristine_git_object: 1a0abdd143674652836e42a3fc4d13cebe55f756
   internal/sdk/models/shared/tracingv4.go:
     id: e1d61eaeb1c3
-    last_write_checksum: sha1:8657fe4558a4f7e3f947b7675ca58ca01e3dfdc9
-    pristine_git_object: 87f61f9d06bec2bc340ce66806433b40a9926a8f
+    last_write_checksum: sha1:3728cc7f04b1e3c87a01799457230fbcc913ccdd
+    pristine_git_object: 5c047e53e29d6286649d1e7d2f7919d2187f9406
   internal/sdk/models/shared/visibility.go:
     id: 67300ab25b55
     last_write_checksum: sha1:4ccdb555259d1093c9e86d8e50ea3436509af1ca
@@ -1216,8 +1249,8 @@ trackedFiles:
     pristine_git_object: 0c2471e69dc200715d31fbc3bb5dfb5e239f849a
   internal/sdk/subscriptions.go:
     id: 6c0fb6924ba6
-    last_write_checksum: sha1:a1ea703f8861588c9cb96b1d8b7b0d26fb7c0622
-    pristine_git_object: f0706cc8476e9b02ef9e8013404ece0901168c66
+    last_write_checksum: sha1:c357b144462ef140f0f9e6a9cd617a1648bb6f42
+    pristine_git_object: 70f05a3c44b1e9a148432211d0263ae3f30f0bd0
   internal/sdk/types/bigint.go:
     id: fc530b70337e
     last_write_checksum: sha1:c1ec8524ee4ed730b8514bb36c6abbb3c063d787
@@ -1316,10 +1349,10 @@ examples:
         query:
           dryRun: true
       requestBody:
-        application/json: {"hrid": "my_demo_api", "name": "My Api", "version": "1.0.0", "type": "MESSAGE", "description": "I can use many characters to describe this API.", "tags": ["europe"], "listeners": [], "endpointGroups": [{"name": "default-endpoint-group", "type": "default", "loadBalancer": {"type": "ROUND_ROBIN"}, "endpoints": [{"name": "default-endpoint", "type": "mock", "weight": 1, "inheritConfiguration": false, "services": {}, "secondary": false, "tenants": []}]}], "analytics": {"reporterMetricsEnabled": true, "logging": {"condition": "{#request.headers['Content-Type'][0] == 'application/json'}", "messageCondition": "{ #message.headers['Content-Type'][0] == 'application/json'}"}}, "properties": [], "resources": [], "plans": [], "flowExecution": {"mode": "BEST_MATCH", "matchRequired": false}, "flows": [], "groups": ["developers"], "visibility": "PUBLIC", "state": "STARTED", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "labels": ["example"], "metadata": [], "lifecycleState": "CREATED", "categories": ["Example APIs"], "members": [], "notifyMembers": true, "pages": [], "allowedInApiProducts": false, "allowMultiJwtOauth2Subscriptions": false}
+        application/json: {"hrid": "my_demo_api", "name": "My Api", "version": "1.0.0", "type": "MESSAGE", "description": "I can use many characters to describe this API.", "tags": ["europe"], "listeners": [], "endpointGroups": [{"name": "default-endpoint-group", "type": "default", "loadBalancer": {"type": "ROUND_ROBIN"}, "endpoints": [{"name": "default-endpoint", "type": "mock", "weight": 1, "inheritConfiguration": false, "services": {}, "secondary": false, "tenants": []}]}], "analytics": {"reporterMetricsEnabled": true, "logging": {"condition": "{#request.headers['Content-Type'][0] == 'application/json'}", "messageCondition": "{ #message.headers['Content-Type'][0] == 'application/json'}"}, "tracing": {"redaction": {"defaultReplacement": "[REDACTED]", "rules": [{"attributeNamePattern": "http.request.header.authorization", "maskingStrategy": {"type": "FULL", "replacement": "[REDACTED]", "prefixLength": 0, "suffixLength": 0}, "valuePattern": "^Bearer "}]}}}, "properties": [], "resources": [], "plans": [], "flowExecution": {"mode": "BEST_MATCH", "matchRequired": false}, "flows": [], "groups": ["developers"], "visibility": "PUBLIC", "state": "STARTED", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "labels": ["example"], "metadata": [], "lifecycleState": "CREATED", "categories": ["Example APIs"], "members": [], "notifyMembers": true, "pages": [], "allowedInApiProducts": false, "allowMultiJwtOauth2Subscriptions": false}
       responses:
         "200":
-          application/json: {"hrid": "my_demo_api", "name": "My Api", "version": "1.0.0", "type": "MESSAGE", "description": "I can use many characters to describe this API.", "tags": ["europe"], "listeners": [], "endpointGroups": [{"name": "default-endpoint-group", "type": "default", "loadBalancer": {"type": "ROUND_ROBIN"}, "endpoints": [{"name": "default-endpoint", "type": "mock", "weight": 1, "inheritConfiguration": false, "services": {}, "secondary": false, "tenants": []}]}], "analytics": {"reporterMetricsEnabled": true, "logging": {"condition": "{#request.headers['Content-Type'][0] == 'application/json'}", "messageCondition": "{ #message.headers['Content-Type'][0] == 'application/json'}"}}, "properties": [], "resources": [], "plans": [], "flowExecution": {"mode": "BEST_MATCH", "matchRequired": false}, "flows": [], "groups": ["developers"], "visibility": "PUBLIC", "state": "STARTED", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "labels": ["example"], "metadata": [], "lifecycleState": "CREATED", "categories": ["Example APIs"], "members": [], "pages": [], "allowedInApiProducts": false, "allowMultiJwtOauth2Subscriptions": false}
+          application/json: {"hrid": "my_demo_api", "name": "My Api", "version": "1.0.0", "type": "MESSAGE", "description": "I can use many characters to describe this API.", "tags": ["europe"], "listeners": [], "endpointGroups": [{"name": "default-endpoint-group", "type": "default", "loadBalancer": {"type": "ROUND_ROBIN"}, "endpoints": [{"name": "default-endpoint", "type": "mock", "weight": 1, "inheritConfiguration": false, "services": {}, "secondary": false, "tenants": []}]}], "analytics": {"reporterMetricsEnabled": true, "logging": {"condition": "{#request.headers['Content-Type'][0] == 'application/json'}", "messageCondition": "{ #message.headers['Content-Type'][0] == 'application/json'}"}, "tracing": {"redaction": {"defaultReplacement": "[REDACTED]", "rules": [{"attributeNamePattern": "http.request.header.authorization", "maskingStrategy": {"type": "FULL", "replacement": "[REDACTED]", "prefixLength": 0, "suffixLength": 0}, "valuePattern": "^Bearer "}]}}}, "properties": [], "resources": [], "plans": [], "flowExecution": {"mode": "BEST_MATCH", "matchRequired": false}, "flows": [], "groups": ["developers"], "visibility": "PUBLIC", "state": "STARTED", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "labels": ["example"], "metadata": [], "lifecycleState": "CREATED", "categories": ["Example APIs"], "members": [], "pages": [], "allowedInApiProducts": false, "allowMultiJwtOauth2Subscriptions": false}
         "400":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key"}]}
         default:
@@ -1331,9 +1364,13 @@ examples:
           orgId: "dedd0e0f-b3e9-4d2f-89cd-b2a9de7cb145"
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           hrid: "my_demo_api"
+        query:
+          hridContainsUUID: false
+        header:
+          X-Gravitee-Set-Hrid: false
       responses:
         "200":
-          application/json: {"hrid": "my_demo_api", "name": "My Api", "version": "1.0.0", "type": "MESSAGE", "description": "I can use many characters to describe this API.", "tags": ["europe"], "listeners": [{"type": "KAFKA", "servers": [], "host": "unique-king.org", "port": 609571}], "endpointGroups": [{"name": "default-endpoint-group", "type": "default", "loadBalancer": {"type": "ROUND_ROBIN"}, "endpoints": [{"name": "default-endpoint", "type": "mock", "weight": 1, "inheritConfiguration": false, "services": {}, "secondary": false, "tenants": []}]}], "analytics": {"reporterMetricsEnabled": true, "logging": {"condition": "{#request.headers['Content-Type'][0] == 'application/json'}", "messageCondition": "{ #message.headers['Content-Type'][0] == 'application/json'}"}}, "properties": [], "resources": [], "plans": [], "flowExecution": {"mode": "BEST_MATCH", "matchRequired": false}, "flows": [], "groups": ["developers"], "visibility": "PUBLIC", "state": "STARTED", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "labels": ["example"], "metadata": [], "lifecycleState": "CREATED", "categories": ["Example APIs"], "members": [], "pages": [], "allowedInApiProducts": false, "allowMultiJwtOauth2Subscriptions": false}
+          application/json: {"hrid": "my_demo_api", "name": "My Api", "version": "1.0.0", "type": "MESSAGE", "description": "I can use many characters to describe this API.", "tags": ["europe"], "listeners": [{"type": "KAFKA", "servers": [], "host": "unique-king.org", "port": 609571}], "endpointGroups": [{"name": "default-endpoint-group", "type": "default", "loadBalancer": {"type": "ROUND_ROBIN"}, "endpoints": [{"name": "default-endpoint", "type": "mock", "weight": 1, "inheritConfiguration": false, "services": {}, "secondary": false, "tenants": []}]}], "analytics": {"reporterMetricsEnabled": true, "logging": {"condition": "{#request.headers['Content-Type'][0] == 'application/json'}", "messageCondition": "{ #message.headers['Content-Type'][0] == 'application/json'}"}, "tracing": {"redaction": {"defaultReplacement": "[REDACTED]", "rules": [{"attributeNamePattern": "http.request.header.authorization", "maskingStrategy": {"type": "FULL", "replacement": "[REDACTED]", "prefixLength": 0, "suffixLength": 0}, "valuePattern": "^Bearer "}]}}}, "properties": [], "resources": [], "plans": [], "flowExecution": {"mode": "BEST_MATCH", "matchRequired": false}, "flows": [], "groups": ["developers"], "visibility": "PUBLIC", "state": "STARTED", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "labels": ["example"], "metadata": [], "lifecycleState": "CREATED", "categories": ["Example APIs"], "members": [], "pages": [], "allowedInApiProducts": false, "allowMultiJwtOauth2Subscriptions": false}
         "401":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key"}]}
         default:
@@ -1345,6 +1382,8 @@ examples:
           orgId: "dedd0e0f-b3e9-4d2f-89cd-b2a9de7cb145"
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           hrid: "my_demo_api"
+        query:
+          hridContainsUUID: false
       responses:
         "401":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key"}]}
@@ -1359,14 +1398,14 @@ examples:
         query:
           dryRun: true
       requestBody:
-        application/json: {"hrid": "my_demo_api", "name": "Example Application", "description": "This is the documentation explaining purpose of this Application.", "domain": "examples.com", "groups": ["developers"], "pictureUrl": "https://upload.wikimedia.org/wikipedia/fr/0/09/Logo_App_Store_d%27Apple.png", "notifyMembers": false, "background": "https://upload.wikimedia.org/wikipedia/commons/d/df/Green_Red_Gradient_Background.png", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "settings": {"app": {"type": "web", "clientId": "example-client-id"}, "oauth": {"applicationType": "browser", "grantTypes": ["authorization_code"], "redirectUris": ["https://myapp.example.com/oauth/callback"]}, "tls": {}}, "metadata": [], "members": [], "status": "ACTIVE"}
+        application/json: {"hrid": "my_demo_api", "name": "Example Application", "description": "This is the documentation explaining purpose of this Application.", "domain": "examples.com", "groups": ["developers"], "pictureUrl": "https://upload.wikimedia.org/wikipedia/fr/0/09/Logo_App_Store_d%27Apple.png", "notifyMembers": false, "background": "https://upload.wikimedia.org/wikipedia/commons/d/df/Green_Red_Gradient_Background.png", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "settings": {"app": {"type": "web", "clientId": "example-client-id"}, "oauth": {"applicationType": "browser", "grantTypes": ["authorization_code"], "redirectUris": ["https://myapp.example.com/oauth/callback"], "additionalClientMetadata": {"software_id": "3d5a2f0e-1c4b-4c8a-9f7e-2b6d8e0a1c34"}}, "tls": {}}, "metadata": [], "members": [], "status": "ACTIVE"}
       responses:
         "400":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key"}]}
         default:
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key"}]}
         "200":
-          application/json: {"hrid": "my_demo_api", "name": "Example Application", "description": "This is the documentation explaining purpose of this Application.", "domain": "examples.com", "groups": ["developers"], "pictureUrl": "https://upload.wikimedia.org/wikipedia/fr/0/09/Logo_App_Store_d%27Apple.png", "notifyMembers": false, "background": "https://upload.wikimedia.org/wikipedia/commons/d/df/Green_Red_Gradient_Background.png", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "settings": {"app": {"type": "web", "clientId": "example-client-id"}, "oauth": {"applicationType": "browser", "grantTypes": ["authorization_code"], "redirectUris": ["https://myapp.example.com/oauth/callback"]}, "tls": {}}, "metadata": [], "members": [], "status": "ACTIVE"}
+          application/json: {"hrid": "my_demo_api", "name": "Example Application", "description": "This is the documentation explaining purpose of this Application.", "domain": "examples.com", "groups": ["developers"], "pictureUrl": "https://upload.wikimedia.org/wikipedia/fr/0/09/Logo_App_Store_d%27Apple.png", "notifyMembers": false, "background": "https://upload.wikimedia.org/wikipedia/commons/d/df/Green_Red_Gradient_Background.png", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "settings": {"app": {"type": "web", "clientId": "example-client-id"}, "oauth": {"applicationType": "browser", "grantTypes": ["authorization_code"], "redirectUris": ["https://myapp.example.com/oauth/callback"], "additionalClientMetadata": {"software_id": "3d5a2f0e-1c4b-4c8a-9f7e-2b6d8e0a1c34"}}, "tls": {}}, "metadata": [], "members": [], "status": "ACTIVE"}
   getApplication:
     speakeasy-default-get-application:
       parameters:
@@ -1376,7 +1415,7 @@ examples:
           hrid: "my_demo_api"
       responses:
         "200":
-          application/json: {"hrid": "my_demo_api", "name": "Example Application", "description": "This is the documentation explaining purpose of this Application.", "domain": "examples.com", "groups": ["developers"], "pictureUrl": "https://upload.wikimedia.org/wikipedia/fr/0/09/Logo_App_Store_d%27Apple.png", "notifyMembers": false, "background": "https://upload.wikimedia.org/wikipedia/commons/d/df/Green_Red_Gradient_Background.png", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "settings": {"app": {"type": "web", "clientId": "example-client-id"}, "oauth": {"applicationType": "browser", "grantTypes": ["authorization_code"], "redirectUris": ["https://myapp.example.com/oauth/callback"]}, "tls": {}}, "metadata": [], "members": [], "status": "ACTIVE"}
+          application/json: {"hrid": "my_demo_api", "name": "Example Application", "description": "This is the documentation explaining purpose of this Application.", "domain": "examples.com", "groups": ["developers"], "pictureUrl": "https://upload.wikimedia.org/wikipedia/fr/0/09/Logo_App_Store_d%27Apple.png", "notifyMembers": false, "background": "https://upload.wikimedia.org/wikipedia/commons/d/df/Green_Red_Gradient_Background.png", "primaryOwner": {"id": "00f8c9e7-78fc-4907-b8c9-e778fc790750", "email": "john.doe@example.com", "displayName": "John Doe", "type": "USER"}, "settings": {"app": {"type": "web", "clientId": "example-client-id"}, "oauth": {"applicationType": "browser", "grantTypes": ["authorization_code"], "redirectUris": ["https://myapp.example.com/oauth/callback"], "additionalClientMetadata": {"software_id": "3d5a2f0e-1c4b-4c8a-9f7e-2b6d8e0a1c34"}}, "tls": {}}, "metadata": [], "members": [], "status": "ACTIVE"}
         "401":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key"}]}
         default:
@@ -1489,6 +1528,10 @@ examples:
           orgId: "dedd0e0f-b3e9-4d2f-89cd-b2a9de7cb145"
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           apiHrid: "my_demo_api"
+        query:
+          hridContainsUUID: false
+          hridContainsApiUUID: false
+          hridContainsAppUUID: false
       requestBody:
         application/json: {"hrid": "my_demo_api", "applicationHrid": "demo-app", "planHrid": "demo-plan", "endingAt": "2040-12-25T09:12:28Z", "metadata": {"key1": "value1", "key2": "value2"}, "apiKeys": [{"key": "my-custom-api-key", "expireAt": "2040-12-25T09:12:28Z"}], "consumerConfiguration": {"entrypointId": "webhook", "channel": "/channel1"}}
       responses:
@@ -1506,6 +1549,9 @@ examples:
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           apiHrid: "my_demo_api"
           hrid: "my_demo_api"
+        query:
+          hridContainsUUID: false
+          hridContainsApiUUID: false
       responses:
         "200":
           application/json: {"apiHrid": "demo-api", "startingAt": "2040-12-25T09:12:28+01:00", "hrid": "my_demo_api", "applicationHrid": "demo-app", "planHrid": "demo-plan", "endingAt": "2040-12-25T09:12:28Z", "metadata": {"key1": "value1", "key2": "value2"}, "consumerConfiguration": {"entrypointId": "webhook", "channel": "/channel1"}}
@@ -1521,6 +1567,9 @@ examples:
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           apiHrid: "my_demo_api"
           hrid: "my_demo_api"
+        query:
+          hridContainsUUID: false
+          hridContainsApiUUID: false
       responses:
         "401":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key"}]}
