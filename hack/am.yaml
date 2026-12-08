@@ -1,0 +1,25 @@
+# Copyright (C) 2015 The Gravitee team (http://gravitee.io)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#         http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# The AM that serves as Dynamic Client Registration provider of APIM in the test cluster (make start-cluster).
+# Every CI matrix entry uses it, whatever APIM line it tests.
+# A maintenance branch tracking APIM 4.N sets image 4.N.x-latest and chart <4.(N+1).0: graviteeio/am holds
+# released charts only, and 4.N.* resolves to nothing until AM tags 4.N.0.
+am:
+  image:
+    registry: graviteeio.azurecr.io
+    version: 4.13.x-latest
+  chart:
+    registry: graviteeio/am
+    version: "<4.14.0"
