@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: b5451c3d-2473-444c-bd62-9bf8987cd90b
 management:
-  docChecksum: 2c1a0fb2c57796f9a63b7dfdaab04167
+  docChecksum: 4c751377554bb08866bc6d5a7786e0b5
   docVersion: 1.0.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
   releaseVersion: 1.3.0
   configChecksum: 20e745b599dd0c942fc79ebd09dbf82e
 persistentEdits:
-  generation_id: 8fda2970-dcdf-4d46-93a4-4732e224204a
-  pristine_commit_hash: 046891c1831fa73eba816b71312fcd4bd3416cf9
-  pristine_tree_hash: 965ff7c64d8bb450f39f5f1e877ddf36aeb4651d
+  generation_id: dc1acdbf-5d68-41b5-b784-ba56664a52b0
+  pristine_commit_hash: cb8e7df3a32f66599d30039dbb8d3c8c25021b56
+  pristine_tree_hash: 13e7e694668cc4299972cd6886ef7370aefb91c8
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -1192,8 +1192,8 @@ trackedFiles:
     pristine_git_object: 669d4047864f94802dda1186bc3d6807c11f6d0a
   internal/sdk/apis.go:
     id: a39b4e1e4851
-    last_write_checksum: sha1:577ea9874782755c0dabb2efd54d086720558566
-    pristine_git_object: 6defc50886b78f4bfe910e9079d7db6a79a02f1e
+    last_write_checksum: sha1:d95279fa588998286ace8a5c2950005633b5c142
+    pristine_git_object: 938c0206510987791873c80e52c2799890083cfc
   internal/sdk/applications.go:
     id: 5006ded62046
     last_write_checksum: sha1:8a4edd2becae887555eed346b8651b42a807b21a
