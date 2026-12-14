@@ -68,6 +68,18 @@ components:
             - name: gravitee_modules_aim_catalog_mcpdiscovery_allowprivateendpoints
               value: "true"
 
+  # AM refuses to start on the chart's former default jwt.secret or one under 32 bytes (AM-8254, master),
+  # and the released chart still defaults to it. The Management API and the gateway need the same value.
+  - name: am
+    helm:
+      values:
+        api:
+          jwt:
+            secret: gck-tf-throwaway-am-jwt-secret-not-for-production
+        gateway:
+          jwt:
+            secret: gck-tf-throwaway-am-jwt-secret-not-for-production
+
   # The tests read its URL from APIM_MCP_STUB_URL: http://fastmcp.default.svc.cluster.local:8000/mcp.
   - name: mcp-server
     type: k8s
