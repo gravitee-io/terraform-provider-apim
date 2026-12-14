@@ -32,7 +32,9 @@ func newApis(rootSDK *GraviteeApim, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateOrUpdate - Create or update APIs from APISpec
-// Create/update APIs from API Spec
+// Create/update APIs from API Spec.
+//
+// Updating an existing API replaces its plans with the ones of the spec, so it also requires API_PLAN[READ] and API_GATEWAY_DEFINITION[READ] on that API.
 func (s *Apis) CreateOrUpdate(ctx context.Context, request operations.CreateOrUpdateApisRequest, opts ...operations.Option) (*operations.CreateOrUpdateApisResponse, error) {
 	globals := operations.CreateOrUpdateApisGlobals{
 		OrganizationID: s.sdkConfiguration.Globals.OrganizationID,
@@ -287,7 +289,9 @@ func (s *Apis) CreateOrUpdate(ctx context.Context, request operations.CreateOrUp
 }
 
 // Get one API
-// Get an API using HRID
+// Get an API using HRID.
+//
+// The state holds the full plans, so it also requires API_PLAN[READ] and API_GATEWAY_DEFINITION[READ] on the API.
 func (s *Apis) Get(ctx context.Context, request operations.GetAPIRequest, opts ...operations.Option) (*operations.GetAPIResponse, error) {
 	globals := operations.GetAPIGlobals{
 		OrganizationID: s.sdkConfiguration.Globals.OrganizationID,
