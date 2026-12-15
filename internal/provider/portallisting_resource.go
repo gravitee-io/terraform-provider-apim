@@ -79,6 +79,12 @@ func (r *PortalListingResource) Schema(ctx context.Context, req resource.SchemaR
 								speakeasy_stringvalidators.NotNull(),
 							},
 						},
+						"api_hrid_contains_uuid": schema.BoolAttribute{
+							Optional: true,
+							MarkdownDescription: `When true, apiHrid is treated as the existing UUID of an API rather than a human-readable identifier,` + "\n" +
+								`and the API's navigation item takes its path from the API's name. This is to support APIs created` + "\n" +
+								`before migration to the automation API and should not be used for new APIs.`,
+						},
 						"location": schema.StringAttribute{
 							Optional: true,
 							MarkdownDescription: `The path in the portal's navigation where this API should appear.` + "\n" +

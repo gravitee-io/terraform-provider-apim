@@ -22,6 +22,7 @@ func (r *PortalListingResourceModel) RefreshFromSharedPortalListingState(ctx con
 			var apis tfTypes.PortalListingAPIEntry
 
 			apis.APIHrid = types.StringValue(apisItem.APIHrid)
+			apis.APIHridContainsUUID = types.BoolPointerValue(apisItem.APIHridContainsUUID)
 			apis.Location = types.StringValue(apisItem.Location)
 			apis.Order = types.Int64PointerValue(apisItem.Order)
 			if apisItem.Visibility != nil {
@@ -150,6 +151,12 @@ func (r *PortalListingResourceModel) ToSharedPortalListingSpec(ctx context.Conte
 		var apiHrid string
 		apiHrid = r.Apis[apisIndex].APIHrid.ValueString()
 
+		apiHridContainsUUID := new(bool)
+		if !r.Apis[apisIndex].APIHridContainsUUID.IsUnknown() && !r.Apis[apisIndex].APIHridContainsUUID.IsNull() {
+			*apiHridContainsUUID = r.Apis[apisIndex].APIHridContainsUUID.ValueBool()
+		} else {
+			apiHridContainsUUID = nil
+		}
 		var location string
 		location = r.Apis[apisIndex].Location.ValueString()
 
@@ -166,10 +173,11 @@ func (r *PortalListingResourceModel) ToSharedPortalListingSpec(ctx context.Conte
 			visibility = nil
 		}
 		apis = append(apis, shared.PortalListingAPIEntry{
-			APIHrid:    apiHrid,
-			Location:   location,
-			Order:      order,
-			Visibility: visibility,
+			APIHrid:             apiHrid,
+			APIHridContainsUUID: apiHridContainsUUID,
+			Location:            location,
+			Order:               order,
+			Visibility:          visibility,
 		})
 	}
 	out := shared.PortalListingSpec{

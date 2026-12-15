@@ -50,6 +50,11 @@ type DeleteAPIDocumentationRequest struct {
 	APIHrid string `pathParam:"style=simple,explode=false,name=apiHrid"`
 	// Human-readable ID of a spec
 	Hrid string `pathParam:"style=simple,explode=false,name=hrid"`
+	// When true, the apiHrid path value (and, on a subscription's create or update, the spec's planHrid) is
+	// treated as an existing UUID rather than a human-readable identifier. This is to support backward compatibility for
+	// resources created before migration to the automation API and should not be used for new resources.
+	//
+	HridContainsAPIUUID *bool `default:"false" queryParam:"style=form,explode=true,name=hridContainsApiUUID"`
 }
 
 func (d DeleteAPIDocumentationRequest) MarshalJSON() ([]byte, error) {
@@ -89,6 +94,13 @@ func (d *DeleteAPIDocumentationRequest) GetHrid() string {
 		return ""
 	}
 	return d.Hrid
+}
+
+func (d *DeleteAPIDocumentationRequest) GetHridContainsAPIUUID() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.HridContainsAPIUUID
 }
 
 type DeleteAPIDocumentationResponse struct {

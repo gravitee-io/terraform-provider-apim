@@ -7,6 +7,11 @@ package shared
 type PortalListingAPIEntry struct {
 	// Human-readable ID of the API to publish
 	APIHrid string `json:"apiHrid"`
+	// When true, apiHrid is treated as the existing UUID of an API rather than a human-readable identifier,
+	// and the API's navigation item takes its path from the API's name. This is to support APIs created
+	// before migration to the automation API and should not be used for new APIs.
+	//
+	APIHridContainsUUID *bool `json:"apiHridContainsUUID,omitempty"`
 	// The path in the portal's navigation where this API should appear.
 	// Must match a path defined in the Portal's navigation for the API to be visible.
 	//
@@ -24,6 +29,13 @@ func (p *PortalListingAPIEntry) GetAPIHrid() string {
 		return ""
 	}
 	return p.APIHrid
+}
+
+func (p *PortalListingAPIEntry) GetAPIHridContainsUUID() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.APIHridContainsUUID
 }
 
 func (p *PortalListingAPIEntry) GetLocation() string {

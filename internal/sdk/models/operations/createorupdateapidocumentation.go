@@ -48,6 +48,11 @@ type CreateOrUpdateAPIDocumentationRequest struct {
 	EnvironmentID *string `default:"DEFAULT" pathParam:"style=simple,explode=false,name=envId"`
 	// Human-readable ID of api
 	APIHrid string `pathParam:"style=simple,explode=false,name=apiHrid"`
+	// When true, the apiHrid path value (and, on a subscription's create or update, the spec's planHrid) is
+	// treated as an existing UUID rather than a human-readable identifier. This is to support backward compatibility for
+	// resources created before migration to the automation API and should not be used for new resources.
+	//
+	HridContainsAPIUUID *bool `default:"false" queryParam:"style=form,explode=true,name=hridContainsApiUUID"`
 	// For modifying requests, validates the request without persisting it. A dry run runs every check the same
 	// request runs without `dryRun` and fails with the same error, so a request a dry run accepts is accepted when
 	// sent without `dryRun`, unless the stored state changes in between. Only the write and its side effects
@@ -88,6 +93,13 @@ func (c *CreateOrUpdateAPIDocumentationRequest) GetAPIHrid() string {
 		return ""
 	}
 	return c.APIHrid
+}
+
+func (c *CreateOrUpdateAPIDocumentationRequest) GetHridContainsAPIUUID() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.HridContainsAPIUUID
 }
 
 func (c *CreateOrUpdateAPIDocumentationRequest) GetDryRun() *bool {
