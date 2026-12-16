@@ -14,6 +14,7 @@ func TestApimVersion_String(t *testing.T) {
 		{ApimV4_10, "4.10"},
 		{ApimV4_11, "4.11"},
 		{ApimV4_12, "4.12"},
+		{ApimV4_14, "4.14"},
 		{ApimMaster, "master"},
 		{ApimUnknown, "unknown"},
 		{ApimVersion(99), "unknown"},
@@ -72,6 +73,11 @@ func TestParseApimVersion(t *testing.T) {
 			name:    "parse 4.12 with patch",
 			version: "4.12.0",
 			want:    ApimV4_12,
+		},
+		{
+			name:    "parse 4.14 latest",
+			version: "4.14.x-latest",
+			want:    ApimV4_14,
 		},
 		{
 			name:    "parse empty string",
