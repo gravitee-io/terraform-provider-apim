@@ -15,7 +15,6 @@ const (
 	ApimV4_10
 	ApimV4_11
 	ApimV4_12
-	ApimV4_14
 )
 
 func (v ApimVersion) String() string {
@@ -30,8 +29,6 @@ func (v ApimVersion) String() string {
 		return "4.11"
 	case ApimV4_12:
 		return "4.12"
-	case ApimV4_14:
-		return "4.14"
 	case ApimUnknown:
 		fallthrough
 	default:
@@ -51,8 +48,6 @@ func ParseApimVersion(s string) ApimVersion {
 		return ApimV4_11
 	case strings.HasPrefix(s, "4.12"):
 		return ApimV4_12
-	case strings.HasPrefix(s, "4.14"):
-		return ApimV4_14
 	default:
 		return ApimUnknown
 	}

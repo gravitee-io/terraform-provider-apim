@@ -52,7 +52,7 @@ func TestPortalListingResource_minimal(t *testing.T) {
 
 // An API created before 4.12 has no HRID: the listing names it by its id.
 func TestPortalListingResource_apiId(t *testing.T) {
-	utils.SkipFor(t, utils.ApimV4_9, utils.ApimV4_10, utils.ApimV4_11, utils.ApimV4_12, utils.ApimV4_14)
+	utils.SkipFor(t, utils.ApimV4_9, utils.ApimV4_10, utils.ApimV4_11, utils.ApimV4_12)
 	t.Parallel()
 	lockPortalAcceptanceTest(t)
 
