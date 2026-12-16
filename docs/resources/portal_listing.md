@@ -68,6 +68,9 @@ resource "apim_portal_listing" "public-apis" {
 Optional:
 
 - `api_hrid` (String) Human-readable ID of the API to publish. Not Null
+- `api_hrid_contains_uuid` (Boolean) When true, apiHrid is treated as the existing UUID of an API rather than a human-readable identifier,
+and the API's navigation item takes its path from the API's name. This is to support APIs created
+before migration to the automation API and should not be used for new APIs.
 - `location` (String) The path in the portal's navigation where this API should appear.
 Must match a path defined in the Portal's navigation for the API to be visible.
 Not Null

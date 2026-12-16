@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: b5451c3d-2473-444c-bd62-9bf8987cd90b
 management:
-  docChecksum: 4c751377554bb08866bc6d5a7786e0b5
+  docChecksum: 73b24d332ad60e265b2e8d9d708a6540
   docVersion: 1.0.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
   releaseVersion: 1.3.0
   configChecksum: 20e745b599dd0c942fc79ebd09dbf82e
 persistentEdits:
-  generation_id: dc1acdbf-5d68-41b5-b784-ba56664a52b0
-  pristine_commit_hash: cb8e7df3a32f66599d30039dbb8d3c8c25021b56
-  pristine_tree_hash: 13e7e694668cc4299972cd6886ef7370aefb91c8
+  generation_id: f33ec3ec-f564-4f41-8f19-19c991cddfa4
+  pristine_commit_hash: 333a816ca85fee01f72c90041ff87db2ea72f229
+  pristine_tree_hash: 06a5cedcfd9efb2f5e13873be35519ba633fd28b
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -526,20 +526,20 @@ trackedFiles:
     pristine_git_object: 38c97abec155ed93a9335901fc5ad9e9ba1fed2c
   internal/provider/portallisting_data_source.go:
     id: 41a349e01d19
-    last_write_checksum: sha1:c6ccdf93ded27156f649fdd0c1753f5b99d451a1
-    pristine_git_object: 03adcb03a1a2ebfe25a4bb3d1a0a5a28f0cfb1f2
+    last_write_checksum: sha1:d0443d3fdec8f72875aa7cee201cf04684a27c88
+    pristine_git_object: 7859673411ca5fdc6d8a75a0de51dabb5d83874c
   internal/provider/portallisting_data_source_sdk.go:
     id: 5c9c8c55e09b
-    last_write_checksum: sha1:77ec9d099960c0ad1d4cd0e16d6fb45004a07f2e
-    pristine_git_object: 4206628e11c4b74ca13ca845575e32d277ab5536
+    last_write_checksum: sha1:67693262d2be5e08c70fac488c08679d5363e46b
+    pristine_git_object: 4f8da8aed3ea7f6c23ef4d6ed51d0a2d8b1244bc
   internal/provider/portallisting_resource.go:
     id: f8bacb81f57a
-    last_write_checksum: sha1:69fef5c8c62d4a689efc9746411330ea0d7ffeff
-    pristine_git_object: 7dc02cda2c7336913f67f6f5d40164f7fc6b850b
+    last_write_checksum: sha1:98c4c6f7501d792d61a5a2c6b90ecc3b98b779f5
+    pristine_git_object: 0f56d4f4b6520e7c5e6664fc89705d66b177db33
   internal/provider/portallisting_resource_sdk.go:
     id: 6f2b128fad5f
-    last_write_checksum: sha1:1ef97cb4e20deca5ff50e1ef3d57599a1f51bbdf
-    pristine_git_object: a19764187374e060c388150773515eedc78ff51e
+    last_write_checksum: sha1:1ab33d6d695186780d38e105260e4c5f2ea3261a
+    pristine_git_object: 40734401d59ee7468af8d914d24f9c2b73b73270
   internal/provider/portaltheme_data_source.go:
     id: 80580b3303ce
     last_write_checksum: sha1:ae08ba0755efb72d4f8adfe2e0568fa40311de4d
@@ -1075,8 +1075,8 @@ trackedFiles:
     pristine_git_object: f22fadc14faa5f2222179f1165b3f4959ffbed97
   internal/provider/types/portal_listing_api_entry.go:
     id: 3946883ad641
-    last_write_checksum: sha1:2757c80756eb0b97dc96b0d3799bfa6dddfed832
-    pristine_git_object: 3fde99b4817d99f1ebd489ba5a2db0ec4d4f4824
+    last_write_checksum: sha1:546357b58bcde7c2e18df6432fe3b86b2c28268a
+    pristine_git_object: 89f424bad00951ae3baa9052adfc1117f46bffb1
   internal/provider/types/portal_navigation_path.go:
     id: 565e16b3a737
     last_write_checksum: sha1:45488f31931895e7ff8f08e76aaa5b31cf02a020
@@ -1184,12 +1184,12 @@ trackedFiles:
     pristine_git_object: f022732c424aa65a20161938b74b140436058f90
   internal/sdk/apidocumentations.go:
     id: 86e2f935a768
-    last_write_checksum: sha1:baabbaf7cff6e6c2d5ec9066037aa9f0ccabde25
-    pristine_git_object: f74d2d2b52ff38b69303ea4848e46b1337a982e0
+    last_write_checksum: sha1:59a39916e1f802373ef81f3d3148a26263472c43
+    pristine_git_object: 859d941eec888f0bf1c5d54a20c595f455159599
   internal/sdk/apilinks.go:
     id: 6710256c5198
-    last_write_checksum: sha1:86aa5189518f024352076dd6736e5947bd6f1c43
-    pristine_git_object: 669d4047864f94802dda1186bc3d6807c11f6d0a
+    last_write_checksum: sha1:21407893bb0d8bae4fc3b34b4e913dd895383d15
+    pristine_git_object: 488ce6828ce13c3c0c8afa847ee78ad0f07a763a
   internal/sdk/apis.go:
     id: a39b4e1e4851
     last_write_checksum: sha1:d95279fa588998286ace8a5c2950005633b5c142
@@ -1316,20 +1316,20 @@ trackedFiles:
     pristine_git_object: 99bb3d250b7b064f52171f9ffa8d5b0b6090683b
   internal/sdk/models/operations/createorupdateapidocumentation.go:
     id: 5e7cc3ac92f4
-    last_write_checksum: sha1:02e19355fa666197c1c70d6ff9a4fce59dfd34c1
-    pristine_git_object: cbc757c2265ff58b9c45ab9651a126f1fd6f70ca
+    last_write_checksum: sha1:738b15b6e8d189b80fb1f0c4986e1f9315fda44e
+    pristine_git_object: ed2b9b89151cbc4eb1fa120f848577a33abfa221
   internal/sdk/models/operations/createorupdateapilink.go:
     id: 77ddf656afdc
-    last_write_checksum: sha1:cd6a018f54f32cea59c7e589e5a64adb2434f508
-    pristine_git_object: 1bcb57654ff6e1ca63999b8e156390484ce7a168
+    last_write_checksum: sha1:67bfac45ed837da3ec2f54ef628d14cd32cbfd7b
+    pristine_git_object: f7ffe89c0a93738b7ffd90cef6b43cb96a56d3a6
   internal/sdk/models/operations/createorupdateapis.go:
     id: 5d2f4552edfd
     last_write_checksum: sha1:87d9be00e3b993403c1abfe807605a4b5d17cd70
     pristine_git_object: 685815d80642d8c27c5b6c3d39054087bf6585cd
   internal/sdk/models/operations/createorupdateapisubscriptions.go:
     id: 92e4a5c690b3
-    last_write_checksum: sha1:1e79d92bc5864613755672604b8e24b0762e583d
-    pristine_git_object: 15b979bdf3f49d59fa9ba0dfd900f6ed7e5e4ed0
+    last_write_checksum: sha1:55f519174e61973d332a4c36270dae5d9f42a168
+    pristine_git_object: f043706c5220b1bd8df9427fe6582501f2e67b74
   internal/sdk/models/operations/createorupdateapplications.go:
     id: abfc8c92b8d2
     last_write_checksum: sha1:be151c745c49565216519a37f47f643bc8000fe6
@@ -1396,16 +1396,16 @@ trackedFiles:
     pristine_git_object: 93236d46766f49c0f8d13ceb0733831620e6e88f
   internal/sdk/models/operations/deleteapidocumentation.go:
     id: 6a2d522580d4
-    last_write_checksum: sha1:c2cf2fe0a584f999e57ec05d282bff92ab83fee7
-    pristine_git_object: 189e3a4bdec7ad934bf6a4bb94539b14edb3f61a
+    last_write_checksum: sha1:afa57e5ffdb3e77e8377fd97150d9e52126f98ce
+    pristine_git_object: aa921bb678062083dda02a3da1e4b932213ae7a4
   internal/sdk/models/operations/deleteapilink.go:
     id: 0e071e119d89
-    last_write_checksum: sha1:1e357880cd67b029eb7bd6914ffcef08ec507e60
-    pristine_git_object: 436d2f9d242a9b4a89635c14f429889e1a735521
+    last_write_checksum: sha1:83d9c3146ed264bd2197e1847a0f24d442dea7ed
+    pristine_git_object: 6d60fbd4d99d3de344d246ef7cf9e1b5e1a24783
   internal/sdk/models/operations/deleteapisubscription.go:
     id: 97bf06ebebf1
-    last_write_checksum: sha1:8134cb39143f6307fa2d18bf142cfe96f4796987
-    pristine_git_object: 6dd2d0b8a294bc1a1b4fd4950b49dc1e7d285e44
+    last_write_checksum: sha1:abc0b854d3c02d7dcdd14b47e6194d972bbd79dd
+    pristine_git_object: 862b98c0a9951d07c963fa84afac849a628360c6
   internal/sdk/models/operations/deleteapplication.go:
     id: 2a25b08fb4aa
     last_write_checksum: sha1:6c7b6836f47e5d87b1cf339dd155aa5a3221c424
@@ -1472,16 +1472,16 @@ trackedFiles:
     pristine_git_object: 404778622ca6f35c5ef0aab74b50082e34297928
   internal/sdk/models/operations/getapidocumentation.go:
     id: cfe36a58ece6
-    last_write_checksum: sha1:ae24e7da0978873ccd213f61160f97c7b81b3388
-    pristine_git_object: aef795cd96fd0b04f69e37e66d06f762076578f2
+    last_write_checksum: sha1:d4f51403e0838a5aca937278ed5aca4da2c92c31
+    pristine_git_object: 3d13cf4d9916adc7d84039dc18d24ed4db2e6e68
   internal/sdk/models/operations/getapilink.go:
     id: ffc7b70060ef
-    last_write_checksum: sha1:e2699803966c53d98068e229a00b4cfd867ea642
-    pristine_git_object: 963707b1fb365a77ccc74d85cf7283281df3bd9d
+    last_write_checksum: sha1:fbbe107fb9081245f6b1e262ef634885c8d98f6c
+    pristine_git_object: 72d00db734da63b43934a6ef24180dbb811595af
   internal/sdk/models/operations/getapisubscription.go:
     id: 1397776d0e22
-    last_write_checksum: sha1:ca01d0d2900254390179c16e0fbfe6768b9907f3
-    pristine_git_object: 9316e8faac41e830c10983faeae493918674461d
+    last_write_checksum: sha1:8d6379444ad2d94476ec6ff43ea148307cdc12fb
+    pristine_git_object: 7c5e31f83012661df997eca23566906f80e4773c
   internal/sdk/models/operations/getapplication.go:
     id: 42beb30dc36f
     last_write_checksum: sha1:f2935b21b0f7ad3d3c82021dd0c635ccf76a74a9
@@ -2029,8 +2029,8 @@ trackedFiles:
     pristine_git_object: 247422e87aa757633a35ccb33e11ba2bf4143d9d
   internal/sdk/models/shared/portallistingapientry.go:
     id: dc2a826815ed
-    last_write_checksum: sha1:3c5d60cfb9692bd21af6469dbeb9f2df03319fe7
-    pristine_git_object: 465e39523dd2b4f0d4d1ffe8e74b1c3ec0772fa1
+    last_write_checksum: sha1:e0c9081a28f54f8b357ac9605606589ef46d50d4
+    pristine_git_object: a53f2a0cbaf3dd4dba09732e16c96610df8f5611
   internal/sdk/models/shared/portallistingspec.go:
     id: d23486dfea24
     last_write_checksum: sha1:d6e3a5a449181028e1e2af456c3d954ecf1aa4c6
@@ -2794,6 +2794,7 @@ examples:
           apiHrid: "my_demo_api"
         query:
           dryRun: true
+          hridContainsApiUUID: false
       requestBody:
         application/json: {"hrid": "demo_api", "name": "Getting Started", "type": "GRAVITEE_MARKDOWN", "content": "<value>", "location": "/projects/alpha/docs", "area": "TOP_NAVBAR"}
       responses:
@@ -2811,6 +2812,8 @@ examples:
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           apiHrid: "my_demo_api"
           hrid: "my_demo_api"
+        query:
+          hridContainsApiUUID: false
       responses:
         "200":
           application/json: {"hrid": "demo_api", "name": "Getting Started", "type": "GRAVITEE_MARKDOWN", "content": "<value>", "location": "/projects/alpha/docs", "area": "TOP_NAVBAR"}
@@ -2826,6 +2829,8 @@ examples:
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           apiHrid: "my_demo_api"
           hrid: "my_demo_api"
+        query:
+          hridContainsApiUUID: false
       responses:
         "401":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key", "invalidValue": {}}]}
@@ -2929,6 +2934,7 @@ examples:
           apiHrid: "my_demo_api"
         query:
           dryRun: true
+          hridContainsApiUUID: false
       requestBody:
         application/json: {"hrid": "demo_api", "name": "External Docs", "href": "https://docs.example.com", "location": "/projects/alpha"}
       responses:
@@ -2946,6 +2952,8 @@ examples:
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           apiHrid: "my_demo_api"
           hrid: "my_demo_api"
+        query:
+          hridContainsApiUUID: false
       responses:
         "200":
           application/json: {"hrid": "demo_api", "name": "External Docs", "href": "https://docs.example.com", "location": "/projects/alpha"}
@@ -2961,6 +2969,8 @@ examples:
           envId: "a44e0d1b-9fa9-4d64-8b76-3634623a2e27"
           apiHrid: "my_demo_api"
           hrid: "my_demo_api"
+        query:
+          hridContainsApiUUID: false
       responses:
         "401":
           application/json: {"httpStatus": 400, "message": "Bad request", "technicalCode": "invalid.import.definition", "details": [{"message": "Bad request", "location": "updateApi.properties[0].key", "invalidValue": {}}]}

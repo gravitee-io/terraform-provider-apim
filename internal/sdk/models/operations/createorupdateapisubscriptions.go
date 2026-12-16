@@ -53,8 +53,8 @@ type CreateOrUpdateAPISubscriptionsRequest struct {
 	// created before migration to the automation API and should not be used for new resources.
 	//
 	HridContainsUUID *bool `default:"false" queryParam:"style=form,explode=true,name=hridContainsUUID"`
-	// When true, the apiHrid path value (and, on create or update, the spec's planHrid) is treated as an
-	// existing UUID rather than a human-readable identifier. This is to support backward compatibility for
+	// When true, the apiHrid path value (and, on a subscription's create or update, the spec's planHrid) is
+	// treated as an existing UUID rather than a human-readable identifier. This is to support backward compatibility for
 	// resources created before migration to the automation API and should not be used for new resources.
 	//
 	HridContainsAPIUUID *bool `default:"false" queryParam:"style=form,explode=true,name=hridContainsApiUUID"`

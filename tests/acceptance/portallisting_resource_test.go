@@ -2,6 +2,7 @@ package acceptance_test
 
 import (
 	"fmt"
+	"regexp"
 	"strconv"
 	"testing"
 
@@ -44,6 +45,60 @@ func TestPortalListingResource_minimal(t *testing.T) {
 				ImportState:       true,
 				ImportStateIdFunc: importStateIDFunc(resourceAddress, []string{"environment_id", "hrid", "organization_id", "portal_hrid"}, nil),
 				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+// An API created before 4.12 has no HRID: the listing names it by its id.
+func TestPortalListingResource_apiId(t *testing.T) {
+	utils.SkipFor(t, utils.ApimV4_9, utils.ApimV4_10, utils.ApimV4_11, utils.ApimV4_12)
+	t.Parallel()
+	lockPortalAcceptanceTest(t)
+
+	resourceAddress := "apim_portal_listing.test"
+	variables := func(apiHridContainsUUID bool) config.Variables {
+		return config.Variables{
+			"environment_id":         config.StringVariable("DEFAULT"),
+			"hrid":                   config.StringVariable("test-" + acctest.RandString(10)),
+			"organization_id":        config.StringVariable("DEFAULT"),
+			"api_hrid_contains_uuid": config.BoolVariable(apiHridContainsUUID),
+		}
+	}
+	byId := variables(true)
+
+	resource.Test(t, resource.TestCase{
+		Steps: []resource.TestStep{
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          config.TestNameDirectory(),
+				ConfigVariables:          variables(false),
+				ExpectError:              regexp.MustCompile("Set this flag to true or leave it unset"),
+				PlanOnly:                 true,
+			},
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          config.TestNameDirectory(),
+				ConfigVariables:          byId,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrPair(resourceAddress, "apis.0.api_hrid", "apim_apiv4.test", "id"),
+					resource.TestCheckResourceAttr(resourceAddress, "apis.0.api_hrid_contains_uuid", "true"),
+				),
+			},
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          config.TestNameDirectory(),
+				ConfigVariables:          byId,
+				PlanOnly:                 true,
+			},
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          config.TestNameDirectory(),
+				ConfigVariables:          byId,
+				ResourceName:             resourceAddress,
+				ImportState:              true,
+				ImportStateIdFunc:        importStateIDFunc(resourceAddress, []string{"environment_id", "hrid", "organization_id", "portal_hrid"}, nil),
+				ImportStateVerify:        true,
 			},
 		},
 	})

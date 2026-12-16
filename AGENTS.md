@@ -97,6 +97,7 @@ Files listed in `.genignore` are **not** overwritten by Speakeasy even though si
 | `internal/planmodifiers/mapplanmodifier/response_template.go` | Custom plan modifier |
 | `internal/planmodifiers/objectplanmodifier/disable_encryption_when_omitted.go` | Custom plan modifier |
 | `internal/validators/listvalidators/sorted_by*.go` | Custom validators: lists the platform reports in its own order |
+| `internal/validators/boolvalidators/true_or_unset.go` | Custom validator: flags the platform reports only when true |
 | `internal/listkeys/` | Reads the identifying attributes of a list's elements, for the validators and modifiers above |
 | `internal/sdk/internal/hooks/registration.go` | Generated once, then free to edit |
 | `hack/`, `Makefile`, CI config | Project infrastructure |
