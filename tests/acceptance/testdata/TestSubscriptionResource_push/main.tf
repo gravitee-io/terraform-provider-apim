@@ -115,6 +115,9 @@ resource "apim_subscription" "test" {
         initialDelaySeconds = 10
         maxDelaySeconds     = 30
         retryOption         = "Retry On Fail"
+        // Expression Language conditions with quotes and braces: they must round-trip unchanged
+        validityCondition = "{T(System).currentTimeMillis() - #message.metadata['sourceTimestamp'] < 86400000}"
+        retryCondition    = "{#webhookResponse.status >= 500 or #webhookResponse.headers['X-Retry'][0] == \"true\"}"
       }
     })
   }
