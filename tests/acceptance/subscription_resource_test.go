@@ -1,6 +1,8 @@
 package acceptance_test
 
 import (
+	"encoding/json"
+	"fmt"
 	"regexp"
 	"testing"
 	"time"
@@ -10,6 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/helper/acctest"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
 // Verifies the create, read, import, and delete lifecycle of the
@@ -422,6 +425,26 @@ func TestSubscriptionResource_push(t *testing.T) {
 	t.Parallel()
 
 	randomId := "test-" + acctest.RandString(10)
+	resourceAddress := "apim_subscription.test"
+
+	variables := func(maxAttempts int) config.Variables {
+		return config.Variables{
+			"hrid":         config.StringVariable(randomId),
+			"max_attempts": config.IntegerVariable(maxAttempts),
+		}
+	}
+	// An import starts from an empty state, so it holds what APIM stored rather than the planned value.
+	verifyStoredRetry := func(maxAttempts int) resource.TestStep {
+		return resource.TestStep{
+			ProtoV6ProviderFactories: testProviders(),
+			ConfigDirectory:          config.TestNameDirectory(),
+			ConfigVariables:          variables(maxAttempts),
+			ResourceName:             resourceAddress,
+			ImportState:              true,
+			ImportStateIdFunc:        importStateIDFunc(resourceAddress, []string{"environment_id", "hrid", "api_hrid", "organization_id"}, nil),
+			ImportStateCheck:         checkStoredWebhookRetry(maxAttempts),
+		}
+	}
 
 	resource.Test(t, resource.TestCase{
 		Steps: []resource.TestStep{
@@ -429,11 +452,52 @@ func TestSubscriptionResource_push(t *testing.T) {
 			{
 				ProtoV6ProviderFactories: testProviders(),
 				ConfigDirectory:          config.TestNameDirectory(),
-				ConfigVariables: config.Variables{
-					"hrid": config.StringVariable(randomId),
+				ConfigVariables:          variables(3),
+			},
+			verifyStoredRetry(3),
+			// Verifies that the conditions survive an update of another retry field.
+			{
+				ProtoV6ProviderFactories: testProviders(),
+				ConfigDirectory:          config.TestNameDirectory(),
+				ConfigVariables:          variables(5),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(resourceAddress, plancheck.ResourceActionUpdate),
+					},
 				},
 			},
+			verifyStoredRetry(5),
 			// Testing framework implicitly verifies resource delete.
 		},
 	})
+}
+
+// checkStoredWebhookRetry verifies that the imported webhook subscription has the given maxAttempts, and the retry
+// conditions of testdata/TestSubscriptionResource_push exactly as written.
+func checkStoredWebhookRetry(maxAttempts int) resource.ImportStateCheckFunc {
+	return func(states []*terraform.InstanceState) error {
+		if len(states) != 1 {
+			return fmt.Errorf("expected 1 imported subscription, got %d", len(states))
+		}
+
+		var stored struct {
+			Retry struct {
+				MaxAttempts       int    `json:"maxAttempts"`
+				ValidityCondition string `json:"validityCondition"`
+				RetryCondition    string `json:"retryCondition"`
+			} `json:"retry"`
+		}
+		if err := json.Unmarshal([]byte(states[0].Attributes["consumer_configuration.entrypoint_configuration"]), &stored); err != nil {
+			return fmt.Errorf("reading the imported entrypoint_configuration: %w", err)
+		}
+
+		expected := stored
+		expected.Retry.MaxAttempts = maxAttempts
+		expected.Retry.ValidityCondition = `{T(System).currentTimeMillis() - #message.metadata['sourceTimestamp'] < 86400000}`
+		expected.Retry.RetryCondition = `{#webhookResponse.status >= 500 or #webhookResponse.headers['X-Retry'][0] == "true"}`
+		if stored != expected {
+			return fmt.Errorf("unexpected stored retry: got %+v, want %+v", stored.Retry, expected.Retry)
+		}
+		return nil
+	}
 }

@@ -7,6 +7,10 @@ variable "hrid" {
   type = string
 }
 
+variable "max_attempts" {
+  type = number
+}
+
 resource "apim_apiv4" "test" {
   hrid    = var.hrid
   name    = "[Terraform] Simple Webhook API"
@@ -111,7 +115,7 @@ resource "apim_subscription" "test" {
         // defaults
         retryOnFail         = true
         retryStrategy       = "LINEAR"
-        maxAttempts         = 3
+        maxAttempts         = var.max_attempts
         initialDelaySeconds = 10
         maxDelaySeconds     = 30
         retryOption         = "Retry On Fail"
