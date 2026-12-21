@@ -6,10 +6,10 @@ APIM_SERVER_URL ?= http://localhost:30083/automation
 APIM_OAS_BRANCH=master
 # Tag of gravitee-gamma-module-aim the AI Management fragment is taken from. Bumped by hand:
 # APIM master may pin an older aim than the one this provider is generated against.
-AIM_OAS_REF ?= 6.0.0
+AIM_OAS_REF ?= 6.2.1
 # Tag of gravitee-gamma-module-authz the AuthZ fragment is taken from. Bumped by hand, as
 # AIM_OAS_REF.
-AUTHZ_OAS_REF ?= 3.25.3
+AUTHZ_OAS_REF ?= 3.25.4
 
 .PHONY: speakeasy
 speakeasy: ## Run speakeasy generation with curated examples and docs

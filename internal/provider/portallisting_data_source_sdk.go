@@ -22,6 +22,7 @@ func (r *PortalListingDataSourceModel) RefreshFromSharedPortalListingState(ctx c
 			var apis tfTypes.PortalListingAPIEntry
 
 			apis.APIHrid = types.StringValue(apisItem.APIHrid)
+			apis.APIHridContainsUUID = types.BoolPointerValue(apisItem.APIHridContainsUUID)
 			apis.Location = types.StringValue(apisItem.Location)
 			apis.Order = types.Int64PointerValue(apisItem.Order)
 			if apisItem.Visibility != nil {

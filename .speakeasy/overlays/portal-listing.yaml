@@ -10,6 +10,10 @@ actions:
     update:
       $ref: "#/components/schemas/DeclaredPortalVisibility"
       x-speakeasy-param-computed: false
+  - target: $.components.schemas.PortalListingApiEntry.properties.apiHridContainsUUID
+    description: APIM reports the flag only when true, so a configured false would come back unset
+    update:
+      x-speakeasy-plan-validators: TrueOrUnset
 
   # Entity management
   - target: $.components.schemas.PortalListingSpec

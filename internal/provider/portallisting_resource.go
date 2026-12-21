@@ -12,6 +12,7 @@ import (
 	speakeasy_stringplanmodifier "github.com/gravitee-io/terraform-provider-apim/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/gravitee-io/terraform-provider-apim/internal/provider/types"
 	"github.com/gravitee-io/terraform-provider-apim/internal/sdk"
+	custom_boolvalidators "github.com/gravitee-io/terraform-provider-apim/internal/validators/boolvalidators"
 	speakeasy_objectvalidators "github.com/gravitee-io/terraform-provider-apim/internal/validators/objectvalidators"
 	speakeasy_stringvalidators "github.com/gravitee-io/terraform-provider-apim/internal/validators/stringvalidators"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
@@ -77,6 +78,15 @@ func (r *PortalListingResource) Schema(ctx context.Context, req resource.SchemaR
 							Description: `Human-readable ID of the API to publish. Not Null`,
 							Validators: []validator.String{
 								speakeasy_stringvalidators.NotNull(),
+							},
+						},
+						"api_hrid_contains_uuid": schema.BoolAttribute{
+							Optional: true,
+							MarkdownDescription: `When true, apiHrid is treated as the existing UUID of an API rather than a human-readable identifier,` + "\n" +
+								`and the API's navigation item takes its path from the API's name. This is to support APIs created` + "\n" +
+								`before migration to the automation API and should not be used for new APIs.`,
+							Validators: []validator.Bool{
+								custom_boolvalidators.TrueOrUnset(),
 							},
 						},
 						"location": schema.StringAttribute{
